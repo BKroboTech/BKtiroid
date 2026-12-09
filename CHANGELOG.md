@@ -7,6 +7,20 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.4.0] - 2026-12-10
+
+### Eklendi
+- **Kutu ve tedarik (F24)**: İlacım'da "Doz / Kutu ve tedarik" sekmeleri. Tablet başına kalan adet, uyarı limiti (varsayılan 10) ve doz planına göre "≈ kaç gün yeter". "Stoğu düzelt" ile sayılan adet ve limit girilir. Doz kaydı stoktan düşer; "Geri al" ve kayıt silme stoğa geri ekler. Hiç sayılmamış veya sıfırın altına düşmüş stok "Stok bilgisi eksik" olarak gösterilir.
+- **Tedarik girişi (F25)**: tablet, adet, tarih ve saat (otomatik, düzenlenebilir), eczane (daha önce girilenlerden öneri), fiyat ve para birimi, not. Adet stoğa eklenir. Son tedarikler listesi; yanlış girilen tedarik silinebilir.
+- **İlaç raporu (F26)**: başlangıç, bitiş, rapor no ve not; kalan gün. Bitişe 30 gün kala (ayarlanabilir) uyarı.
+- **Bugün ekranında uyarı şeridi**: limitte olan kutu ("8 tablet kaldı · ≈8 gün yeter") ve bitmek üzere ya da süresi dolmuş rapor.
+- Ayarlar'da "Kutu ve tedarik" bağlantısı; kutu, belge ve kalem simgeleri.
+- Geçiş `0004_supply`: `inventory`, `supplies`, `pharmacies`, `prescriptions`.
+- PHPUnit: stok, ≈ gün, uyarı limiti, rapor uyarısı ve fiyat ayrıştırma kuralları; gerçek veritabanında doz–stok bağlantısı, tedarik, uyarılar ve doğrulama.
+
+### Notlar
+- Günlük stok ve rapor bildirimleri push/cron ile v0.6.0'da.
+
 ## [0.3.0] - 2026-12-10
 
 ### Eklendi
@@ -81,7 +95,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.3.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.0.0...v0.1.0

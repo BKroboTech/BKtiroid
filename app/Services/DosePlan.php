@@ -136,6 +136,24 @@ final class DosePlan
     }
 
     /**
+     * Average tablets of one strength used per day (F24 "≈ days"): the mean over the
+     * plan's cycle (1 day, 7 weekdays or the A/B pair).
+     */
+    public function averageDailyQuantity(int $strengthId): float
+    {
+        $sum = 0;
+        foreach ($this->sets as $tablets) {
+            foreach ($tablets as $t) {
+                if ($t['strength_id'] === $strengthId) {
+                    $sum += $t['qty'];
+                }
+            }
+        }
+
+        return $this->sets === [] ? 0.0 : $sum / count($this->sets);
+    }
+
+    /**
      * The plan in effect on $date from a list sorted by effective_from (any order accepted).
      *
      * @param list<self> $plans

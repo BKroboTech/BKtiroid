@@ -525,3 +525,48 @@ a.day:focus-visible, .heat:focus-visible, .week-row:focus-visible { outline: 3px
 .timeline__date { font-size: var(--fs-12); color: var(--muted); }
 .timeline__what { font-weight: var(--fw-bold); }
 .timeline__note { font-size: var(--fs-12); color: var(--muted); }
+
+/* ---------- Box and supply (F24–F26) ---------- */
+.segmented--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.med-tabs { margin-bottom: var(--space-4); }
+.med-tabs .segmented__item { min-height: 40px; font-size: var(--fs-13); }
+.stock-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.stock-card { background: var(--surface); border-radius: 20px; padding: var(--space-3) var(--space-4); box-shadow: inset 0 0 0 2px var(--surface), var(--shadow-card); }
+.stock-card p { margin: 0; }
+.stock-card__eyebrow { font-size: var(--fs-12); font-weight: var(--fw-bold); color: var(--primary-ink); }
+.stock-card__count { font-size: var(--fs-26); font-weight: var(--fw-black); line-height: 1.25; }
+.stock-card__count span { font-size: var(--fs-13); font-weight: var(--fw-semibold); }
+.stock-card__line { font-size: var(--fs-12); color: var(--muted); }
+.stock-card__days { color: var(--ink); font-weight: var(--fw-semibold); }
+.stock-card__missing { color: var(--warn-ink); font-weight: var(--fw-semibold); }
+.stock-card--low { background: var(--warn-bg); box-shadow: inset 0 0 0 2px var(--accent); }
+.stock-card--low .stock-card__eyebrow, .stock-card--low .stock-card__line { color: var(--warn-ink); }
+.text-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); margin: var(--space-2) 0; font-size: var(--fs-13); font-weight: var(--fw-semibold); color: var(--primary-ink); }
+.text-link .icon { width: 18px; height: 18px; }
+.btn--tall { min-height: 52px; margin-bottom: var(--space-4); }
+.btn--small { min-height: var(--tap-min); padding: 0 var(--space-4); font-size: var(--fs-13); }
+.rx-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.rx-card__head p { margin: 0; }
+.rx-card .actions { margin-top: var(--space-3); }
+.badge--info { background: var(--bg); color: var(--primary-ink); white-space: nowrap; }
+.badge--warn { background: var(--warn-bg); color: var(--warn-ink); box-shadow: inset 0 0 0 2px var(--accent); white-space: nowrap; }
+.supply-list { list-style: none; margin: 0; padding: 0; }
+.supply { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.supply:last-child { border-bottom: 0; }
+.supply p { margin: 0; }
+.supply__text { flex: 1; min-width: 0; }
+.supply__what { font-weight: var(--fw-semibold); }
+.supply__meta { font-size: var(--fs-12); color: var(--muted); overflow-wrap: anywhere; }
+.supply__price { font-weight: var(--fw-bold); white-space: nowrap; }
+.stock-row { border: 0; margin: 0; padding: 0 0 var(--space-3); border-bottom: 1px solid var(--line); }
+.stock-row__title { font-weight: var(--fw-bold); margin-bottom: var(--space-2); padding: 0; }
+@media (min-width: 480px) { .stock-row .form__row--2 { grid-template-columns: 1fr 1fr; } }
+.form__row--price { grid-template-columns: 2fr 1fr; }
+
+/* Stock / prescription strip on the Today screen (F24, F26) */
+.warn-strip { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.warn-strip__item { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; padding: var(--space-3) var(--space-4); border-radius: 18px; background: var(--warn-bg); color: var(--warn-ink); text-decoration: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.warn-strip__item:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.warn-strip__text { flex: 1; display: grid; }
+.warn-strip__title { font-weight: var(--fw-bold); }
+.warn-strip__detail { font-size: var(--fs-12); }

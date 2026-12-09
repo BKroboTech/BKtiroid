@@ -48,6 +48,7 @@ $totalTemplate = t('dose.mcg', ['value' => '{total}']);
 ?>
 <a class="back-link" href="/settings"><?= icon('chevron-left') ?><span><?= e(t('nav.settings')) ?></span></a>
 <h1 class="h1"><?= e(t('medication.title')) ?></h1>
+<?php $active = 'dose'; require __DIR__ . '/../partials/med_tabs.php'; ?>
 
 <?php if ($flash): ?><p class="alert alert--ok" role="status"><?= e(t($flash)) ?></p><?php endif; ?>
 <?php if ($error): ?><p class="alert alert--error" role="alert"><?= e(t($error)) ?></p><?php endif; ?>
