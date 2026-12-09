@@ -4,12 +4,14 @@
 .env.*
 !.env.example
 /install.lock
+/config/install.lock
 /install/install.lock
 
 # --- Runtime data (user health data, backups, logs) ---
 /storage/**
 !/storage/*/
 !/storage/**/.gitkeep
+!/storage/.htaccess
 
 # --- Dependencies (installed in CI, shipped with release zip) ---
 /vendor/
@@ -31,3 +33,6 @@ desktop.ini
 
 # --- Claude Code local settings ---
 .claude/settings.local.json
+
+# --- Local dev launcher (machine-specific paths) ---
+/.claude/launch.json

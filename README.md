@@ -6,7 +6,7 @@
 <p align="center"><strong>Tiroid Takip Defteri</strong> · Thyroid Tracker · Schilddrüsen-Tagebuch</p>
 <p align="center"><em>by BKroboTech</em></p>
 
-> **Geliştirme aşamasında (v0.0.0).** Henüz kullanıma hazır değildir.
+> **Geliştirme aşamasında (v0.1.0).** Henüz kullanıma hazır değildir.
 
 ## Ne işe yarar?
 

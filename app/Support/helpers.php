@@ -1,0 +1,59 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Support\App;
+use App\Support\Csrf;
+use App\Support\Paths;
+use App\Support\Version;
+
+/**
+ * Template helpers. Always escape output with e().
+ */
+
+if (!function_exists('e')) {
+    function e(string|int|float|null $value): string
+    {
+        return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+    }
+}
+
+if (!function_exists('t')) {
+    /** @param array<string, string|int|float> $params */
+    function t(string $key, array $params = []): string
+    {
+        return App::i18n()->t($key, $params);
+    }
+}
+
+if (!function_exists('csrf_field')) {
+    function csrf_field(): string
+    {
+        return '<input type="hidden" name="' . Csrf::FIELD . '" value="' . e(Csrf::token()) . '">';
+    }
+}
+
+if (!function_exists('asset')) {
+    /** Public asset URL with a cache-busting version parameter. */
+    function asset(string $path): string
+    {
+        return '/assets/' . ltrim($path, '/') . '?v=' . rawurlencode(Version::current());
+    }
+}
+
+if (!function_exists('icon')) {
+    /** Inline line-style SVG icon from app/Views/icons/{name}.svg (trusted, repository files only). */
+    function icon(string $name, string $class = 'icon'): string
+    {
+        if (preg_match('/^[a-z0-9\-]+$/', $name) !== 1) {
+            return '';
+        }
+        $file = Paths::root('app/Views/icons/' . $name . '.svg');
+        if (!is_file($file)) {
+            return '';
+        }
+        $svg = trim((string) file_get_contents($file));
+
+        return (string) preg_replace('/^<svg\b/', '<svg class="' . e($class) . '" aria-hidden="true" focusable="false"', $svg, 1);
+    }
+}
