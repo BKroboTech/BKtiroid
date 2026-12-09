@@ -1,0 +1,33 @@
+# --- Secrets & local configuration (never commit) ---
+/config/config.php
+.env
+.env.*
+!.env.example
+/install.lock
+/install/install.lock
+
+# --- Runtime data (user health data, backups, logs) ---
+/storage/**
+!/storage/*/
+!/storage/**/.gitkeep
+
+# --- Dependencies (installed in CI, shipped with release zip) ---
+/vendor/
+/node_modules/
+
+# --- Tooling caches ---
+/.phpunit.cache/
+/.phpunit.result.cache
+/coverage/
+*.log
+
+# --- Editors / OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
