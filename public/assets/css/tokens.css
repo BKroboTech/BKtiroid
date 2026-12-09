@@ -23,6 +23,14 @@
   --line: #E3EDF6;
   --nav: #14233F;
 
+  /* --- Status cards (Bugün) --- */
+  --on-primary: #FFFFFF;        /* text on --done-bg */
+  --on-primary-muted: #D6E8F7;
+  --highlight: #FFC48A;         /* "Evet." and chips on dark surfaces */
+  --done-bg: #0B72B9;
+  --done-deco: #1683CC;
+  --done-chip: #08528A;
+
   /* --- Typography (SPEC §5.2) — Poppins is self-hosted, no Google Fonts --- */
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --fw-regular: 400;
@@ -85,6 +93,9 @@
     --miss: #E5534B;
     --line: #1C3354;
     --nav: #12233D;
+    --done-bg: #0B5E99;
+    --done-deco: #0F6DAF;
+    --done-chip: #08467A;
     --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
     --shadow-nav: 0 8px 24px rgba(0, 0, 0, 0.5);
   }
@@ -105,6 +116,9 @@
   --miss: #E5534B;
   --line: #1C3354;
   --nav: #12233D;
+  --done-bg: #0B5E99;
+  --done-deco: #0F6DAF;
+  --done-chip: #08467A;
   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
   --shadow-nav: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
