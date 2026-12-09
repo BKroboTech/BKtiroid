@@ -489,6 +489,7 @@ Metinler dil dosyalarından gelir; ilaç adı, doz ve sayılar değişkendir.
 - Şifre: `password_hash` (Argon2id, yoksa bcrypt).
 - PIN: 4 hane, hash'li saklanır; **5 hatalı denemede** kademeli bekleme, 10'da şifre zorunlu.
 - Hatırlanan cihaz: uzun ömürlü rastgele token (hash'i saklanır), kullanıcı ayarlardan iptal edebilir.
+- *(v0.1.0'da uygulanan ayrıntılar)* Şifre en az 10 karakter. Bekleme süresi 5. hatalı denemede 30 sn'den başlar, her denemede ikiye katlanır, en fazla 15 dk; şifre girişinde de aynı bekleme uygulanır (şifre hiçbir zaman kilitlenmez). Başarılı şifre girişi PIN sayacını sıfırlar. Hatırlanan cihaz çerezi 365 gün geçerlidir. Açık oturum **15 dk hareketsizlikten sonra kilitlenir** (`lock_after_minutes` ayarı) ve PIN sorulur. "Kilitle" oturumu kapatır, cihaz hatırlanmaya devam eder; "Çıkış yap" cihazı da unutur.
 
 ### 10.3 Dosya yükleme
 - İzinli türler: PDF, JPG, PNG (HEIC sunucuda desteklenirse JPG'ye çevrilir). MIME + uzantı + içerik kontrolü. Boyut sınırı (varsayılan 10 MB).
@@ -526,14 +527,14 @@ Uygulamada (Hakkında, ilk kullanım, PDF altbilgisi, README): "BKtiroid tıbbi 
 ## 12. Kurulum sihirbazı ve yapılandırma
 
 ### 12.1 Sihirbaz adımları (`/install`)
-1. **Ortam kontrolü**: PHP sürümü, eklentiler (pdo_mysql, openssl, curl, mbstring, gmp, zip, gd/imagick), `storage/` yazma izni, HTTPS. Her biri yeşil/kırmızı.
+1. **Ortam kontrolü**: PHP sürümü, eklentiler (pdo_mysql, openssl, curl, mbstring, gmp, zip, gd/imagick), `storage/` yazma izni, HTTPS. Her biri yeşil/kırmızı. *(v0.1.0)* Kırmızı = engelleyici (PHP ≥ 8.2, pdo_mysql, openssl, mbstring, json, session, `storage/` ve `config/` yazılabilir). Turuncu = uyarı, kurulum devam eder ama ilgili özellik çalışmaz (curl, gmp, zip, gd/imagick, Argon2id, HTTPS).
 2. **Veritabanı**: sunucu, ad, kullanıcı, şifre → bağlantı testi → geçişleri çalıştır.
 3. **Uygulama**: site adresi (ör. `https://tiroid.bahadirkondur.com`), dil, saat dilimi.
 4. **Kullanıcı**: ad (isteğe bağlı), e-posta, şifre, PIN.
 5. **E-posta**: `mail()` veya SMTP bilgileri + test e-postası (atlanabilir).
 6. **Bildirim anahtarları**: VAPID otomatik üretilir.
 7. **Cron**: hosting paneline eklenecek hazır satır + web-cron URL'si.
-8. **Bitiş**: `config/config.php` yazılır, sihirbaz **kilitlenir** (`install.lock`), kullanıcı girişe yönlendirilir.
+8. **Bitiş**: `config/config.php` yazılır, sihirbaz **kilitlenir** (`config/install.lock`), kullanıcı girişe yönlendirilir.
 
 ### 12.2 `config.example.php` (yer tutucular)
 Veritabanı bilgileri, `APP_URL`, `APP_KEY` (rastgele), varsayılan dil/saat dilimi, SMTP, VAPID public/private, cron token, dosya boyutu sınırı.
