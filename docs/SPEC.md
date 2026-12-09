@@ -92,6 +92,7 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 - Ana ekranda, kullanıcının seçtiği tablet dozları buton olarak görünür (ör. 50, 100, 150).
 - Bir butona dokunmak = o tabletten 1 adet alındı kaydı. Birden fazla butona dokunulabilir; günün toplamı otomatik hesaplanır ("Bugün 200 mcg").
 - **Tarih ve saat otomatik kaydedilir.** Kullanıcı "Saati düzenle" ile alım saatini değiştirebilir (ör. 07:00'de içip 08:00'de girdiyse).
+- *(v0.2.0'da uygulanan ayrıntılar)* Bugün ekranı A2 taslağına göre: günlük doz, hangi tabletten kaç adet alındığı olarak girilir (ör. 150 × 1 + 50 × 1 = 200 mcg); her tablet kontrol listesinde bir satırdır. "Aldım" henüz işaretlenmemiş tüm planlı tabletleri kaydeder. Plan dışı tablet "Başka tablet ekle" çiplerinden kaydedilir. "Saati düzenle" yalnızca bugünün kayıtlarını değiştirir, gelecekteki saat girilemez (`source = 'edit'`). Seri ve gün hesabı için takip başlangıcı, ilk ilaç seçildiği gündür (`tracking_started_on` ayarı).
 
 **F02 — Bugünün durum kartı (görsel)**
 - Ekranın en dikkat çekici öğesi. Dolan bir halka (günün hedef dozuna göre yüzde), büyük toplam doz yazısı, durum etiketi.
@@ -102,6 +103,7 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 **F03 — Çift doz koruması**
 - Aynı gün, aynı tablet dozu ikinci kez eklenmek istenirse onay penceresi: "Bugün bu tableti zaten kaydettin (08:12). Yine de eklensin mi?"
 - Günün toplamı hedef dozu aşacaksa ayrıca uyarı.
+- *(v0.2.0)* Planda aynı tabletten birden fazla varsa (ör. 2 × 100) plan içindeki tekrar sorulmaz; onay, plandaki adet aşıldığında istenir.
 
 **F04 — Geri alma**
 - Son eklenen kayıt "Geri al" ile silinebilir. Bugünün kayıtları tek tek silinebilir. Silme işlemi kutu stoğunu da geri artırır.
@@ -183,6 +185,7 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 
 **F21 — Tablet dozları seçimi**
 - Gelen dozlardan kullanıcı elindekileri işaretler; **ana ekranda sadece işaretlenenler görünür.** Listede olmayan doz elle eklenebilir.
+- *(v0.2.0)* Günlük dozda kullanılan tablet işareti kaldırılamaz (önce günlük doz değiştirilir). İlaç değiştirilince eski ilaç `ended_on` ile kapanır, aynı dozdaki tablet işaretleri yeni ilaca taşınır ve günlük doz yeniden girilir. v0.2.0 yalnızca "her gün aynı" planı yazar; haftalık / gün aşırı plan F22 ile (v0.3.0) gelir.
 
 **F22 — Doz planı (güne göre farklı doz)**
 - Varsayılan: her gün aynı hedef doz (ör. 200 mcg).
@@ -430,7 +433,7 @@ Not: Tahlil "<0,2" gibi değerler `comparator` alanıyla saklanır.
 4. **Şu anki kesinti**: dünden geriye ardışık *atlandı* gün sayısı (+ bugün de alınmadıysa ve son uyarı saati geçtiyse bugün de sayılır).
 5. **En uzun kesinti**: seçili dönemdeki en uzun ardışık *atlandı* dizisi.
 6. **Düzenlilik %**: (tam doz + farklı doz günleri) / takip edilen gün sayısı.
-7. **Çift doz**: aynı `local_date` + aynı `strength_id` için ikinci kayıtta onay iste; toplam hedefi aşacaksa ayrıca uyar.
+7. **Çift doz**: aynı `local_date` + aynı `strength_id` için ikinci kayıtta onay iste; toplam hedefi aşacaksa ayrıca uyar. (Plan aynı tabletten birden fazla içeriyorsa onay, plandaki adet aşılınca istenir.)
 8. **Stok**: doz kaydı → ilgili `inventory.count` −quantity; kayıt silme → +quantity; tedarik → +adet. Stok negatif olabilir (kullanıcı stok girmemiş olabilir) ama arayüzde "stok bilgisi eksik" gösterilir.
 9. **Uyarı limiti**: `count ≤ warn_limit` → ana ekranda şerit + günde en fazla 1 bildirim.
 10. **≈ gün tahmini**: stok / (plandaki o dozun ortalama günlük kullanımı).
@@ -541,6 +544,7 @@ Veritabanı bilgileri, `APP_URL`, `APP_KEY` (rastgele), varsayılan dil/saat dil
 
 ### 12.3 Güncelleme
 Yeni sürüm yüklendiğinde, ilk girişte bekleyen geçişler algılanır → otomatik yedek → geçişler uygulanır → sürüm notu gösterilir.
+*(v0.2.0)* Bekleyen geçişler ilk istekte otomatik uygulanır (`storage/cache/schema.version` işaret dosyası, dosya kilidi). Otomatik yedek adımı F32 (v0.8.0), sürüm notu ekranı sonraki sürümlerde eklenecek.
 
 ---
 
