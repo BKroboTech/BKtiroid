@@ -9,10 +9,12 @@ use App\Repositories\DosePlanRepository;
 use App\Repositories\MedicationRepository;
 use App\Repositories\SettingsRepository;
 use App\Support\LocalTime;
+use DateTimeZone;
 
 /**
- * "Bugün" screen logic: dose logging, double-dose guard, undo, time edit, streak
- * (F01–F04, F12). Only today's entries can be changed here; older days arrive with F13.
+ * Dose logging for today and the edit window (F01–F04, F12, F13).
+ * Days inside the edit window (today and the previous N−1 days) can be changed;
+ * older days are read-only. Entries added for past days are marked 'backfill'.
  */
 final class DoseService
 {
@@ -27,28 +29,49 @@ final class DoseService
     ) {
     }
 
+    /** @param array<string, mixed> $user */
+    public function todayDate(array $user): string
+    {
+        return LocalTime::today($this->tz($user), $this->utcNow);
+    }
+
+    /** Edit window in days, today included (SPEC §8.12). @param array<string, mixed> $user */
+    public function editWindow(array $user): int
+    {
+        return max(1, (int) ($this->settings->get((int) $user['id'], 'edit_window_days') ?? 7));
+    }
+
+    /** @param array<string, mixed> $user */
+    public function isEditable(array $user, string $date): bool
+    {
+        $today = $this->todayDate($user);
+
+        return LocalTime::isDate($date) && $date <= $today && LocalTime::daysBetween($date, $today) < $this->editWindow($user);
+    }
+
     /**
-     * Everything the Today screen needs.
+     * State of one day: plan, entries, checklist rows, card state.
      *
      * @param array<string, mixed> $user
      * @return array<string, mixed>
      */
-    public function today(array $user): array
+    public function day(array $user, string $date): array
     {
         $uid = (int) $user['id'];
-        $tz = (string) ($user['timezone'] ?? '');
+        $tz = $this->tz($user);
         $now = LocalTime::now($tz, $this->utcNow);
         $today = $now->format('Y-m-d');
 
         $medication = $this->medications->active($uid);
         $strengths = $medication === null ? [] : $this->medications->strengths((int) $medication['id'], true);
-        $plan = $this->plans->effectiveOn($uid, $today);
-        if ($plan !== null && $medication !== null && (int) ($plan['medication_id'] ?? 0) !== (int) $medication['id']) {
-            $plan = null; // plan belongs to a previous medication; a new one is needed
+        $plan = $this->plans->effectiveOn($uid, $date);
+        if ($date === $today && $plan !== null && $medication !== null && $plan->medicationId !== (int) $medication['id']) {
+            $plan = null; // plan of a previous medication; a new one is needed
         }
-        $target = $plan === null ? null : (int) $plan['data']['target_ug'];
+        $tablets = $plan?->tabletsFor($date) ?? [];
+        $target = $plan === null ? null : DosePlan::total($tablets);
 
-        $entries = $this->logs->forDate($uid, $today);
+        $entries = $this->logs->forDate($uid, $date);
         $total = 0;
         $units = []; // strength id => list of single-tablet units
         foreach ($entries as $entry) {
@@ -58,11 +81,10 @@ final class DoseService
             }
         }
 
-        // Planned tablet rows (one row per tablet), matched with today's units.
         $rows = [];
         $plannedCount = 0;
         $takenPlanned = 0;
-        foreach ($plan['data']['tablets'] ?? [] as $tablet) {
+        foreach ($tablets as $tablet) {
             for ($k = 0; $k < $tablet['qty']; $k++) {
                 $units[$tablet['strength_id']] ??= [];
                 $unit = array_shift($units[$tablet['strength_id']]);
@@ -78,16 +100,10 @@ final class DoseService
             }
         }
 
-        $firstTaken = $entries === [] ? null : LocalTime::fromUtc((string) $entries[0]['taken_at'], $tz)->format('H:i');
+        $firstTaken = null;
         foreach ($entries as $entry) {
             $t = LocalTime::fromUtc((string) $entry['taken_at'], $tz)->format('H:i');
-            $firstTaken = $t < $firstTaken ? $t : $firstTaken;
-        }
-
-        $trackingStart = $this->settings->get($uid, self::TRACKING_START_KEY);
-        $streak = 0;
-        if ($trackingStart !== null && LocalTime::isDate($trackingStart)) {
-            $streak = DoseRules::streak($today, $trackingStart, $this->logs->totalsByDate($uid, $trackingStart, $today));
+            $firstTaken = $firstTaken === null || $t < $firstTaken ? $t : $firstTaken;
         }
 
         $setup = null;
@@ -95,18 +111,23 @@ final class DoseService
             $setup = 'medication';
         } elseif ($strengths === []) {
             $setup = 'strengths';
-        } elseif ($plan === null) {
+        } elseif ($plan === null && $date === $today) {
             $setup = 'plan';
         }
 
+        $trackingStart = $this->trackingStart($uid);
+
         return [
+            'date' => $date,
             'today' => $today,
             'now' => $now,
             'medication' => $medication,
             'strengths' => $strengths,
             'plan' => $plan,
+            'tablets' => $tablets,
             'target_ug' => $target,
             'total_ug' => $total,
+            'status' => DoseRules::dayStatus($date, $today, $trackingStart, $total, $target),
             'card' => DoseRules::cardState($total, $target),
             'progress' => DoseRules::progressPercent($total, $target),
             'rows' => $rows,
@@ -115,28 +136,54 @@ final class DoseService
             'taken_planned' => $takenPlanned,
             'first_taken' => $firstTaken,
             'entries' => $entries,
-            'streak' => $streak,
             'setup' => $setup,
+            'editable' => $this->isEditable($user, $date),
+            'edit_window' => $this->editWindow($user),
             'reminder_time' => (string) $this->settings->get($uid, 'reminder_time'),
         ];
     }
 
     /**
-     * Logs one tablet of $strengthId. Returns ['status' => 'ok'|'confirm'|'invalid', ...].
-     * Without $confirmed, a duplicate or over-target entry is not saved (F03).
+     * Everything the Today screen needs (day state + streak).
      *
      * @param array<string, mixed> $user
      * @return array<string, mixed>
      */
-    public function take(array $user, int $strengthId, bool $confirmed): array
+    public function today(array $user): array
+    {
+        $state = $this->day($user, $this->todayDate($user));
+        $uid = (int) $user['id'];
+        $trackingStart = $this->trackingStart($uid);
+        $state['streak'] = $trackingStart === null ? 0
+            : DoseRules::streak($state['today'], $trackingStart, $this->logs->totalsByDate($uid, $trackingStart, $state['today']));
+
+        return $state;
+    }
+
+    /**
+     * Logs one tablet of $strengthId on $date (default today). Returns
+     * ['status' => 'ok'|'confirm'|'invalid', ...]. Without $confirmed, a duplicate or
+     * over-target entry is not saved (F03). $time ("HH:MM") is used for past days.
+     *
+     * @param array<string, mixed> $user
+     * @return array<string, mixed>
+     */
+    public function take(array $user, int $strengthId, bool $confirmed, ?string $date = null, ?string $time = null): array
     {
         $uid = (int) $user['id'];
-        $tz = (string) ($user['timezone'] ?? '');
-        $state = $this->today($user);
+        $date ??= $this->todayDate($user);
+        if (!$this->isEditable($user, $date)) {
+            return ['status' => 'invalid'];
+        }
+        $state = $this->day($user, $date);
         $medication = $state['medication'];
         $strength = $this->medications->findStrength($uid, $strengthId);
         if ($medication === null || $strength === null || (int) $strength['medication_id'] !== (int) $medication['id']) {
             return ['status' => 'invalid'];
+        }
+        $takenAt = $this->takenAt($user, $date, $time, $state['reminder_time']);
+        if ($takenAt === null) {
+            return ['status' => 'invalid_time'];
         }
         $ug = (int) $strength['strength_ug'];
 
@@ -145,11 +192,11 @@ final class DoseService
         foreach ($state['entries'] as $entry) {
             if ((int) ($entry['strength_id'] ?? 0) === $strengthId) {
                 $logged += (int) $entry['quantity'];
-                $lastTime = LocalTime::fromUtc((string) $entry['taken_at'], $tz)->format('H:i');
+                $lastTime = LocalTime::fromUtc((string) $entry['taken_at'], $this->tz($user))->format('H:i');
             }
         }
         $planned = 0;
-        foreach ($state['plan']['data']['tablets'] ?? [] as $tablet) {
+        foreach ($state['tablets'] as $tablet) {
             $planned += $tablet['strength_id'] === $strengthId ? $tablet['qty'] : 0;
         }
 
@@ -162,29 +209,37 @@ final class DoseService
                 'last_time' => $lastTime,
                 'new_total' => $state['total_ug'] + $ug,
                 'target_ug' => $state['target_ug'],
+                'date' => $date,
+                'time' => $time,
             ];
         }
 
-        $this->add($uid, (int) $medication['id'], $strengthId, $ug, $state['today']);
+        $this->add($user, (int) $medication['id'], $strengthId, $ug, $date, $takenAt);
 
         return ['status' => 'ok'];
     }
 
     /**
-     * "Aldım": logs every planned tablet that is not logged yet. Returns how many were added.
+     * "Aldım" / "Plana göre alındı": logs every planned tablet of $date that is not
+     * logged yet. Returns how many were added.
      *
      * @param array<string, mixed> $user
      */
-    public function takeAll(array $user): int
+    public function takeAll(array $user, ?string $date = null, ?string $time = null): int
     {
-        $state = $this->today($user);
-        if ($state['medication'] === null) {
+        $date ??= $this->todayDate($user);
+        if (!$this->isEditable($user, $date)) {
+            return 0;
+        }
+        $state = $this->day($user, $date);
+        $takenAt = $this->takenAt($user, $date, $time, $state['reminder_time']);
+        if ($state['medication'] === null || $takenAt === null) {
             return 0;
         }
         $added = 0;
         foreach ($state['rows'] as $row) {
             if (!$row['taken']) {
-                $this->add((int) $user['id'], (int) $state['medication']['id'], $row['strength_id'], $row['ug'], $state['today']);
+                $this->add($user, (int) $state['medication']['id'], $row['strength_id'], $row['ug'], $date, $takenAt);
                 $added++;
             }
         }
@@ -200,52 +255,54 @@ final class DoseService
     public function undoLast(array $user): bool
     {
         $uid = (int) $user['id'];
-        $last = $this->logs->lastAdded($uid, LocalTime::today((string) ($user['timezone'] ?? ''), $this->utcNow));
+        $last = $this->logs->lastAdded($uid, $this->todayDate($user));
 
         return $last !== null && $this->logs->delete($uid, (int) $last['id']);
     }
 
     /**
-     * Removes one of today's entries (F04).
+     * Removes an entry of a day inside the edit window (F04, F13).
      *
      * @param array<string, mixed> $user
+     * @return string|null the entry's date when deleted
      */
-    public function delete(array $user, int $logId): bool
+    public function delete(array $user, int $logId): ?string
     {
         $uid = (int) $user['id'];
         $entry = $this->logs->find($uid, $logId);
-        $today = LocalTime::today((string) ($user['timezone'] ?? ''), $this->utcNow);
-        if ($entry === null || (string) $entry['local_date'] !== $today) {
-            return false;
+        if ($entry === null || !$this->isEditable($user, (string) $entry['local_date'])) {
+            return null;
         }
 
-        return $this->logs->delete($uid, $logId);
+        return $this->logs->delete($uid, $logId) ? (string) $entry['local_date'] : null;
     }
 
     /**
-     * "Saati düzenle": sets the time of today's entries. Times must not be in the future.
+     * "Saati düzenle": sets the time of entries of one day in the edit window.
+     * Times must not be in the future.
      *
      * @param array<string, mixed> $user
      * @param array<int, string> $times log id => "HH:MM"
      * @return bool false when any time is invalid (nothing is saved then)
      */
-    public function updateTimes(array $user, array $times): bool
+    public function updateTimes(array $user, array $times, ?string $date = null): bool
     {
         $uid = (int) $user['id'];
-        $tz = (string) ($user['timezone'] ?? '');
-        $now = LocalTime::now($tz, $this->utcNow);
-        $today = $now->format('Y-m-d');
-        $nowUtc = $now->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+        $tz = $this->tz($user);
+        $date ??= $this->todayDate($user);
+        if (!$this->isEditable($user, $date)) {
+            return false;
+        }
+        $nowUtc = $this->nowUtc();
 
         $updates = [];
         foreach ($times as $id => $hhmm) {
             $entry = $this->logs->find($uid, (int) $id);
-            $utc = LocalTime::localToUtc($today, $hhmm, $tz);
-            if ($entry === null || (string) $entry['local_date'] !== $today || $utc === null || $utc > $nowUtc) {
+            $utc = LocalTime::localToUtc($date, $hhmm, $tz);
+            if ($entry === null || (string) $entry['local_date'] !== $date || $utc === null || $utc > $nowUtc) {
                 return false;
             }
-            $current = LocalTime::fromUtc((string) $entry['taken_at'], $tz)->format('H:i');
-            if ($current !== $hhmm) {
+            if (LocalTime::fromUtc((string) $entry['taken_at'], $tz)->format('H:i') !== $hhmm) {
                 $updates[(int) $id] = $utc;
             }
         }
@@ -256,10 +313,45 @@ final class DoseService
         return true;
     }
 
-    private function add(int $userId, int $medicationId, int $strengthId, int $ug, string $today): void
+    public function trackingStart(int $userId): ?string
     {
-        $nowUtc = (new \DateTimeImmutable($this->utcNow ?? 'now', new \DateTimeZone('UTC')))->format('Y-m-d H:i:s');
-        $this->logs->add($userId, $medicationId, $strengthId, $ug, 1, $today, $nowUtc, 'tap');
+        $value = $this->settings->get($userId, self::TRACKING_START_KEY);
+
+        return $value !== null && LocalTime::isDate($value) ? $value : null;
+    }
+
+    /** UTC time for a new entry: now for today, $time (or the reminder time) for past days. */
+    private function takenAt(array $user, string $date, ?string $time, string $reminder): ?string
+    {
+        if ($date === $this->todayDate($user) && ($time === null || $time === '')) {
+            return $this->nowUtc();
+        }
+        $utc = LocalTime::localToUtc($date, $time !== null && $time !== '' ? $time : $reminder, $this->tz($user));
+
+        return $utc !== null && $utc <= $this->nowUtc() ? $utc : null;
+    }
+
+    private function add(array $user, int $medicationId, int $strengthId, int $ug, string $date, string $takenAtUtc): void
+    {
+        $uid = (int) $user['id'];
+        $today = $this->todayDate($user);
+        $this->logs->add($uid, $medicationId, $strengthId, $ug, 1, $date, $takenAtUtc, $date === $today ? 'tap' : 'backfill');
+        $start = $this->trackingStart($uid);
+        if ($start === null || $date < $start) {
+            // A backfilled day before tracking began extends tracking to that day (F13).
+            $this->settings->set($uid, self::TRACKING_START_KEY, $date);
+        }
+    }
+
+    private function nowUtc(): string
+    {
+        return (new \DateTimeImmutable($this->utcNow ?? 'now', new DateTimeZone('UTC')))->format('Y-m-d H:i:s');
+    }
+
+    /** @param array<string, mixed> $user */
+    private function tz(array $user): string
+    {
+        return (string) ($user['timezone'] ?? '');
     }
 
     /**

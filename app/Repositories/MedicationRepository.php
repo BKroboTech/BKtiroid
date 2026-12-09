@@ -24,6 +24,18 @@ final class MedicationRepository
         );
     }
 
+    /** @return array<string, mixed>|null */
+    public function find(int $userId, int $id): ?array
+    {
+        return $this->db->first('SELECT * FROM medications WHERE id = ? AND user_id = ?', [$id, $userId]);
+    }
+
+    /** @return list<array<string, mixed>> oldest first */
+    public function history(int $userId): array
+    {
+        return $this->db->all('SELECT * FROM medications WHERE user_id = ? ORDER BY started_on, id', [$userId]);
+    }
+
     /**
      * Starts a new medication and ends the previous one (brand change keeps history).
      *

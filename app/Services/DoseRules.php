@@ -80,20 +80,87 @@ final class DoseRules
     }
 
     /**
-     * Target for a date (SPEC §8.1): the plan with the latest effective_from ≤ date.
+     * Status of every day in [$from, $to] (SPEC §8.1–8.2). The target of a day comes
+     * from the plan in effect on that day, so a planned lower dose is not "different".
      *
-     * @param list<array{effective_from: string, target_ug: int}> $plans
+     * @param list<DosePlan> $plans
+     * @param array<string, int> $totalsByDate
+     * @return array<string, array{status: string, total: int, target: ?int}>
      */
-    public static function targetFor(string $date, array $plans): ?int
+    public static function days(string $from, string $to, string $today, ?string $trackingStart, array $plans, array $totalsByDate): array
     {
-        $best = null;
-        foreach ($plans as $plan) {
-            if ($plan['effective_from'] <= $date && ($best === null || $plan['effective_from'] > $best['effective_from'])) {
-                $best = $plan;
-            }
+        $out = [];
+        for ($d = $from; $d <= $to; $d = LocalTime::addDays($d, 1)) {
+            $plan = DosePlan::effectiveOn($plans, $d);
+            $target = $plan?->targetFor($d);
+            $total = $totalsByDate[$d] ?? 0;
+            $out[$d] = ['status' => self::dayStatus($d, $today, $trackingStart, $total, $target), 'total' => $total, 'target' => $target];
         }
 
-        return $best === null ? null : (int) $best['target_ug'];
+        return $out;
+    }
+
+    /**
+     * Period summary (F11, SPEC §8.5–8.6): taken / skipped / tracked days, longest gap,
+     * regularity % and average daily dose (over days with a dose). Today counts only
+     * once something is logged; future and untracked days are ignored.
+     *
+     * @param array<string, array{status: string, total: int, target: ?int}> $days in date order
+     * @return array{full: int, different: int, taken: int, skipped: int, tracked: int, longest_gap: int, regularity: ?int, average_ug: ?int}
+     */
+    public static function summarize(array $days): array
+    {
+        $full = $different = $skipped = $gap = $longest = $sum = 0;
+        foreach ($days as $day) {
+            switch ($day['status']) {
+                case self::FULL:
+                case self::DIFFERENT:
+                    $day['status'] === self::FULL ? $full++ : $different++;
+                    $sum += $day['total'];
+                    $gap = 0;
+                    break;
+                case self::SKIPPED:
+                    $skipped++;
+                    $gap++;
+                    $longest = max($longest, $gap);
+                    break;
+            }
+        }
+        $taken = $full + $different;
+        $tracked = $taken + $skipped;
+
+        return [
+            'full' => $full,
+            'different' => $different,
+            'taken' => $taken,
+            'skipped' => $skipped,
+            'tracked' => $tracked,
+            'longest_gap' => $longest,
+            'regularity' => $tracked === 0 ? null : (int) round($taken * 100 / $tracked),
+            'average_ug' => $taken === 0 ? null : (int) round($sum / $taken),
+        ];
+    }
+
+    /**
+     * Current gap (SPEC §8.4): consecutive skipped days counting back from yesterday,
+     * plus today when nothing is logged and the final alert time has passed.
+     *
+     * @param array<string, int> $totalsByDate
+     */
+    public static function currentGap(string $today, ?string $trackingStart, array $totalsByDate, bool $finalAlertPassed): int
+    {
+        if ($trackingStart === null || $trackingStart > $today) {
+            return 0;
+        }
+        $count = ($totalsByDate[$today] ?? 0) <= 0 && $finalAlertPassed ? 1 : 0;
+        if (($totalsByDate[$today] ?? 0) > 0) {
+            return 0;
+        }
+        for ($d = LocalTime::addDays($today, -1); $d >= $trackingStart && ($totalsByDate[$d] ?? 0) <= 0; $d = LocalTime::addDays($d, -1)) {
+            $count++;
+        }
+
+        return $count;
     }
 
     /**
