@@ -1,0 +1,15 @@
+{
+  "_meta.locale": "de",
+  "_meta.name": "Deutsch",
+  "app.name": "BKtiroid",
+  "app.tagline": "Schilddrüsen-Tagebuch",
+  "app.byline": "by BKroboTech",
+  "app.disclaimer": "BKtiroid gibt keine medizinischen Ratschläge. Entscheidungen über Dosis und Behandlung trifft Ihr Arzt.",
+  "nav.today": "Heute",
+  "nav.calendar": "Kalender",
+  "nav.quick_add": "Schnell hinzufügen",
+  "nav.labs": "Laborwerte",
+  "nav.doctor": "Arzt",
+  "nav.settings": "Einstellungen",
+  "common.offline": "Keine Internetverbindung"
+}

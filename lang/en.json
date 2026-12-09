@@ -1,0 +1,15 @@
+{
+  "_meta.locale": "en",
+  "_meta.name": "English",
+  "app.name": "BKtiroid",
+  "app.tagline": "Thyroid Tracker",
+  "app.byline": "by BKroboTech",
+  "app.disclaimer": "BKtiroid does not give medical advice. Dosage and treatment decisions belong to your doctor.",
+  "nav.today": "Today",
+  "nav.calendar": "Calendar",
+  "nav.quick_add": "Quick add",
+  "nav.labs": "Lab tests",
+  "nav.doctor": "Doctor",
+  "nav.settings": "Settings",
+  "common.offline": "You are offline"
+}

@@ -1,0 +1,15 @@
+{
+  "_meta.locale": "tr",
+  "_meta.name": "Türkçe",
+  "app.name": "BKtiroid",
+  "app.tagline": "Tiroid Takip Defteri",
+  "app.byline": "by BKroboTech",
+  "app.disclaimer": "BKtiroid tıbbi tavsiye vermez. Doz ve tedavi kararları doktorunuza aittir.",
+  "nav.today": "Bugün",
+  "nav.calendar": "Takvim",
+  "nav.quick_add": "Hızlı ekle",
+  "nav.labs": "Tahliller",
+  "nav.doctor": "Doktor",
+  "nav.settings": "Ayarlar",
+  "common.offline": "Çevrimdışısın"
+}
