@@ -124,6 +124,30 @@ $dash = round($circ * $state['progress'] / 100, 2);
     </ul>
   </section>
 
+  <?php if (($warnings ?? []) !== []): ?>
+    <section class="warn-strip" aria-label="<?= e(t('supply.warn.title')) ?>">
+      <?php foreach ($warnings as $w): ?>
+        <a class="warn-strip__item" href="/supply">
+          <?= icon($w['type'] === 'stock' ? 'box' : 'file') ?>
+          <span class="warn-strip__text">
+            <?php if ($w['type'] === 'stock'): ?>
+              <span class="warn-strip__title"><?= e(t('supply.warn.stock_title', ['ug' => $w['ug']])) ?></span>
+              <span class="warn-strip__detail"><?= e($w['days'] !== null
+                  ? t('supply.warn.stock_text', ['count' => $w['count'], 'days' => $w['days']])
+                  : t('supply.warn.stock_text_nodays', ['count' => $w['count']])) ?></span>
+            <?php else: ?>
+              <?php $left = (int) $w['days_left']; ?>
+              <span class="warn-strip__title"><?= e(t('supply.warn.rx_title')) ?></span>
+              <span class="warn-strip__detail"><?= e($left < 0 ? t('supply.warn.rx_expired', ['date' => format_date((string) $w['ends_on'])])
+                  : ($left === 0 ? t('supply.warn.rx_today') : t('supply.warn.rx_text', ['days' => $left, 'date' => format_date((string) $w['ends_on'])]))) ?></span>
+            <?php endif; ?>
+          </span>
+          <?= icon('chevron-right') ?>
+        </a>
+      <?php endforeach; ?>
+    </section>
+  <?php endif; ?>
+
   <section class="card" id="add" aria-labelledby="add-title">
     <h2 class="h3" id="add-title"><?= e(t('today.add.title')) ?></h2>
     <p class="muted small"><?= e(t('today.add.text')) ?></p>

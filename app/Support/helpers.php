@@ -86,3 +86,17 @@ if (!function_exists('mcg')) {
         return t('dose.mcg', ['value' => $ug]);
     }
 }
+
+if (!function_exists('money')) {
+    /**
+     * Localised price, e.g. "₺84,90" (TR), "84,90 ₺" (DE), "₺84.90" (EN).
+     * Separators and the pattern come from the lang file.
+     */
+    function money(string|float $amount, string $currency): string
+    {
+        $symbols = ['TRY' => '₺', 'EUR' => '€', 'USD' => '$', 'GBP' => '£'];
+        $value = number_format((float) $amount, 2, t('number.decimal'), t('number.thousands'));
+
+        return t('money.format', ['symbol' => $symbols[$currency] ?? $currency, 'amount' => $value]);
+    }
+}

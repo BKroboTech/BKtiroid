@@ -6,9 +6,13 @@ namespace App\Controllers;
 
 use App\Repositories\DoseLogRepository;
 use App\Repositories\DosePlanRepository;
+use App\Repositories\InventoryRepository;
 use App\Repositories\MedicationRepository;
+use App\Repositories\PrescriptionRepository;
 use App\Repositories\SettingsRepository;
+use App\Repositories\SupplyRepository;
 use App\Services\DoseService;
+use App\Services\SupplyService;
 use App\Support\App;
 use App\Support\Kernel;
 use App\Support\Request;
@@ -30,6 +34,7 @@ final class TodayController
             'title' => t('nav.today'),
             'user' => $user,
             'state' => $state,
+            'warnings' => $state['setup'] === null ? $this->supply()->warnings($user) : [],
             'flash' => Session::flash('today'),
             'nav' => 'today',
         ]));
@@ -139,6 +144,20 @@ final class TodayController
         return (array) Kernel::auth()->user();
     }
 
+    private function supply(): SupplyService
+    {
+        $db = App::db();
+
+        return new SupplyService(
+            new MedicationRepository($db),
+            new DosePlanRepository($db),
+            new InventoryRepository($db),
+            new SupplyRepository($db),
+            new PrescriptionRepository($db),
+            new SettingsRepository($db),
+        );
+    }
+
     private function service(): DoseService
     {
         $db = App::db();
@@ -148,6 +167,8 @@ final class TodayController
             new DosePlanRepository($db),
             new DoseLogRepository($db),
             new SettingsRepository($db),
+            null,
+            new InventoryRepository($db),
         );
     }
 }
