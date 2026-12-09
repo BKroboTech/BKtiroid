@@ -208,15 +208,18 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 - Her tablet dozu için kutuda kalan adet tutulur. Doz kaydı stoktan düşer, geri alma stoğa ekler.
 - Her doz için **uyarı limiti** (adet; varsayılan 10). Kalan adet limite ulaşınca uyarı başlar (ana ekranda şerit + günlük bir bildirim).
 - Ayrıca "≈ kaç gün yeter" tahmini (doz planına göre) gösterilir.
+- *(v0.4.0)* Stok, etkin ilacın tablet dozu başına tutulur (`inventory`). Kullanıcı "Stoğu düzelt" ile kutudaki adedi sayıp girer; bundan sonra her doz kaydı (geriye dönük olanlar dahil) stoktan düşer, kayıt silme ve "Geri al" geri ekler. Stok, kullanıcı hiç saymadan ve tedarik girmeden ya da sıfırın altına düştüğünde "Stok bilgisi eksik" olarak gösterilir ve uyarı üretmez. ≈ gün = stok / o tabletin plandaki ortalama günlük adedi (haftalık planda 7 günün, A/B'de iki günün ortalaması), aşağı yuvarlanır. Bugün ekranındaki şerit yalnızca planda kullanılan tabletler için çıkar. İlaç markası değişince yeni ilacın tabletleri stoksuz başlar. Günlük stok bildirimi F05–F08 ile (v0.6.0) gelir.
 
 **F25 — Tedarik girişi**
 - "Tedarik ekle": tablet dozu, adet, **tarih ve saat otomatik** (düzenlenebilir), **eczane adı**, **fiyat** (+ para birimi, varsayılan TRY), not.
 - Eczane adı daha önce girilenlerden önerilir (otomatik tamamlama).
 - Tedarik geçmişi listelenir.
+- *(v0.4.0)* Tedarik tarihi ve saati gelecekte olamaz. Fiyat "84,90", "84.90" veya "1.234,50" biçiminde girilebilir; para birimi TRY, EUR, USD, GBP (varsayılan son kullanılan, ilk seferde TRY). Yanlış girilen tedarik silinebilir; adedi stoktan geri düşülür. Eczane önerileri son kullanılandan başlayarak listelenir.
 
 **F26 — İlaç raporu**
 - Raporun **başlangıç ve bitiş tarihi** (isteğe bağlı rapor no / not).
 - Bitişe 30 gün kala (ayarlanabilir) "raporu yenilet" uyarısı. Kutu ve tedarik ekranında kalan gün sayısı görünür.
+- *(v0.4.0)* Ekranda bitişi en geç olan rapor gösterilir; "Yeni rapor" ile yenisi eklenir, eskisi kayıtta kalır. Uyarı günü (`prescription_warn_days`, 0–365) rapor formundan değiştirilir. Uyarı, bitişe N gün kala başlar; bitiş günü "Bugün son gün", sonrasında "Süresi doldu" yazar.
 
 ### G. Doktor
 **F27 — Doktor sayfası**
