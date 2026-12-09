@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Controllers\AuthController;
+use App\Controllers\CalendarController;
 use App\Controllers\CronController;
 use App\Controllers\MedicationController;
 use App\Controllers\SettingsController;
@@ -21,6 +22,14 @@ return static function (Router $r): void {
     $r->post('/dose/{id}/delete', [TodayController::class, 'delete']);
     $r->get('/dose/time', [TodayController::class, 'editTime']);
     $r->post('/dose/time', [TodayController::class, 'saveTime']);
+
+    // F10, F11, F13 — calendar, summaries, day detail and history editing.
+    $r->get('/calendar', [CalendarController::class, 'index']);
+    $r->get('/calendar/day/{date}', [CalendarController::class, 'day']);
+    $r->post('/calendar/day/{date}/take', [CalendarController::class, 'take']);
+    $r->post('/calendar/day/{date}/take-all', [CalendarController::class, 'takeAll']);
+    $r->get('/calendar/day/{date}/time', [CalendarController::class, 'editTime']);
+    $r->post('/calendar/day/{date}/time', [CalendarController::class, 'saveTime']);
 
     // F20, F21 — medication, tablets in hand, daily dose.
     $r->get('/medication', [MedicationController::class, 'index']);

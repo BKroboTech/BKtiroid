@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Repositories\ChangeEventRepository;
 use App\Repositories\DosePlanRepository;
 use App\Repositories\MedicationRepository;
 use App\Repositories\SettingsRepository;
@@ -22,6 +23,7 @@ final class MedicationService
         private DosePlanRepository $plans,
         private SettingsRepository $settings,
         private MedicationCatalog $catalog,
+        private ChangeEventRepository $events,
         private ?string $utcNow = null,
     ) {
     }
@@ -65,6 +67,16 @@ final class MedicationService
             }
         }
         $id = $this->medications->start($uid, $catalogKey, $name, $ingredient, $startedOn, $strengths);
+        if ($previous !== null) {
+            $this->events->record(
+                $uid,
+                ChangeEventRepository::MEDICATION,
+                $startedOn,
+                ['name' => (string) $previous['name']],
+                ['name' => $name],
+                null
+            );
+        }
         foreach ($this->medications->strengths($id) as $s) {
             if (in_array((int) $s['strength_ug'], $keepEnabled, true)) {
                 $this->medications->setEnabled((int) $s['id'], true);
@@ -110,44 +122,77 @@ final class MedicationService
     }
 
     /**
-     * Saves the daily dose: number of tablets per enabled strength, effective today.
+     * Saves a dose plan (F22) from $effectiveFrom on and records the change (F23).
+     * The app never suggests a dose: the user enters what their doctor prescribed.
      *
-     * @param array<int, int> $quantities strength id => tablets per day
+     * @param array<string, array<int, int>> $quantities set key ('all' | '1'…'7' | 'a','b') => strength id => tablets
      * @return string|null error key
      */
-    public function saveDailyPlan(array $user, array $quantities): ?string
+    public function savePlan(array $user, string $type, array $quantities, string $effectiveFrom, ?string $note): ?string
     {
         $uid = (int) $user['id'];
         $active = $this->medications->active($uid);
         if ($active === null) {
             return 'medication.error.choose';
         }
-        $tablets = [];
-        foreach ($this->medications->strengths((int) $active['id'], true) as $s) {
-            $qty = $quantities[(int) $s['id']] ?? 0;
-            if ($qty < 0 || $qty > self::MAX_TABLETS_PER_STRENGTH) {
-                return 'medication.error.plan';
-            }
-            if ($qty > 0) {
-                $tablets[] = ['strength_id' => (int) $s['id'], 'ug' => (int) $s['strength_ug'], 'qty' => $qty];
-            }
+        if (!in_array($type, DosePlan::TYPES, true)) {
+            return 'medication.error.plan';
         }
-        if ($tablets === []) {
-            return 'medication.error.plan_empty';
-        }
-        usort($tablets, static fn (array $a, array $b): int => $b['ug'] <=> $a['ug']);
         $today = LocalTime::today((string) ($user['timezone'] ?? ''), $this->utcNow);
-        $this->plans->saveDaily($uid, (int) $active['id'], $today, $tablets);
+        if (!LocalTime::isDate($effectiveFrom) || LocalTime::daysBetween($today, $effectiveFrom) > 366) {
+            return 'medication.error.plan_date';
+        }
+        $note = trim((string) $note);
+        if (mb_strlen($note) > 255) {
+            return 'medication.error.note';
+        }
+
+        $keys = match ($type) {
+            DosePlan::DAILY => ['all'],
+            DosePlan::WEEKLY => array_map('strval', range(1, 7)),
+            DosePlan::ALTERNATE => ['a', 'b'],
+        };
+        $strengths = $this->medications->strengths((int) $active['id'], true);
+        $sets = [];
+        foreach ($keys as $key) {
+            $tablets = [];
+            foreach ($strengths as $s) {
+                $qty = $quantities[$key][(int) $s['id']] ?? 0;
+                if ($qty < 0 || $qty > self::MAX_TABLETS_PER_STRENGTH) {
+                    return 'medication.error.plan';
+                }
+                if ($qty > 0) {
+                    $tablets[] = ['strength_id' => (int) $s['id'], 'ug' => (int) $s['strength_ug'], 'qty' => $qty];
+                }
+            }
+            if ($tablets === []) {
+                return 'medication.error.plan_empty';
+            }
+            usort($tablets, static fn (array $a, array $b): int => $b['ug'] <=> $a['ug']);
+            $sets[$key] = $tablets;
+        }
+
+        $plan = new DosePlan($type, $effectiveFrom, $sets, (int) $active['id'], $note === '' ? null : $note);
+        $previous = $this->plans->effectiveOn($uid, LocalTime::addDays($effectiveFrom, -1));
+        $this->plans->save($uid, $plan);
+
+        if ($previous !== null && $previous->summary() === $plan->summary()) {
+            $this->events->forget($uid, ChangeEventRepository::PLAN, $effectiveFrom);
+        } else {
+            $this->events->record($uid, ChangeEventRepository::PLAN, $effectiveFrom, $previous?->summary(), $plan->summary(), $plan->note);
+        }
 
         return null;
     }
 
+    /** True when the plan in effect today, or a later one, uses this strength. */
     private function inCurrentPlan(array $user, int $strengthId): bool
     {
         $today = LocalTime::today((string) ($user['timezone'] ?? ''), $this->utcNow);
-        $plan = $this->plans->effectiveOn((int) $user['id'], $today);
-        foreach ($plan['data']['tablets'] ?? [] as $t) {
-            if ($t['strength_id'] === $strengthId) {
+        $current = $this->plans->effectiveOn((int) $user['id'], $today);
+        foreach ($this->plans->all((int) $user['id']) as $plan) {
+            $relevant = $plan->effectiveFrom > $today || ($current !== null && $plan->effectiveFrom === $current->effectiveFrom);
+            if ($relevant && in_array($strengthId, $plan->strengthIds(), true)) {
                 return true;
             }
         }

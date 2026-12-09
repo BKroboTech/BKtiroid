@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration;
 
+use App\Repositories\ChangeEventRepository;
 use App\Repositories\DoseLogRepository;
 use App\Repositories\DosePlanRepository;
 use App\Repositories\MedicationRepository;
@@ -49,7 +50,7 @@ final class TodayFlowTest extends TestCase
 
     private function meds(string $now = self::NOW): MedicationService
     {
-        return new MedicationService($this->medications, new DosePlanRepository($this->db), new SettingsRepository($this->db), new MedicationCatalog(), $now);
+        return new MedicationService($this->medications, new DosePlanRepository($this->db), new SettingsRepository($this->db), new MedicationCatalog(), new ChangeEventRepository($this->db), $now);
     }
 
     private function doses(string $now = self::NOW): DoseService
@@ -68,7 +69,7 @@ final class TodayFlowTest extends TestCase
         }
         self::assertNull($this->meds()->toggleStrength($this->user, $ids[150]));
         self::assertNull($this->meds()->toggleStrength($this->user, $ids[50]));
-        self::assertNull($this->meds()->saveDailyPlan($this->user, [$ids[150] => 1, $ids[50] => 1]));
+        self::assertNull($this->meds()->savePlan($this->user, 'daily', ['all' => [$ids[150] => 1, $ids[50] => 1]], '2026-12-09', null));
 
         return $ids;
     }
@@ -81,7 +82,7 @@ final class TodayFlowTest extends TestCase
         $first = $this->medications->strengths((int) $medId)[0];
         $this->meds()->toggleStrength($this->user, (int) $first['id']);
         self::assertSame('plan', $this->doses()->today($this->user)['setup']);
-        self::assertSame('medication.error.plan_empty', $this->meds()->saveDailyPlan($this->user, []));
+        self::assertSame('medication.error.plan_empty', $this->meds()->savePlan($this->user, 'daily', [], '2026-12-09', null));
     }
 
     public function testChooseValidatesInput(): void
@@ -172,22 +173,22 @@ final class TodayFlowTest extends TestCase
         self::assertSame('medication.error.custom_strength', $this->meds()->addCustomStrength($this->user, '88, 100'));
     }
 
-    public function testDeleteAndEditTimeOnlyForToday(): void
+    public function testDeleteAndEditTimeRespectWindowAndClock(): void
     {
         $ids = $this->setUpEuthyrox200();
         $uid = (int) $this->user['id'];
-        $old = $this->logs->add($uid, null, $ids[150], 150, 1, '2026-12-08', '2026-12-08 04:00:00', 'tap');
-        self::assertFalse($this->doses()->delete($this->user, $old));
+        $old = $this->logs->add($uid, null, $ids[150], 150, 1, '2026-12-01', '2026-12-01 04:00:00', 'tap');
+        self::assertNull($this->doses()->delete($this->user, $old), 'Outside the 7-day window.');
 
         $this->doses()->take($this->user, $ids[150], false);
         $todayId = (int) $this->logs->forDate($uid, '2026-12-09')[0]['id'];
         self::assertFalse($this->doses()->updateTimes($this->user, [$todayId => '08:00']), 'Future time is rejected.');
-        self::assertFalse($this->doses()->updateTimes($this->user, [$old => '07:00']), 'Yesterday is read-only here.');
+        self::assertFalse($this->doses()->updateTimes($this->user, [$old => '07:00']), 'Another day\'s entry is rejected.');
         self::assertTrue($this->doses()->updateTimes($this->user, [$todayId => '07:00']));
         $row = $this->logs->find($uid, $todayId);
         self::assertSame('2026-12-09 04:00:00', (string) $row['taken_at']);
         self::assertSame('edit', (string) $row['source']);
-        self::assertTrue($this->doses()->delete($this->user, $todayId));
+        self::assertSame('2026-12-09', $this->doses()->delete($this->user, $todayId));
     }
 
     public function testStreakAndLocalDayBoundary(): void

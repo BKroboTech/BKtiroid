@@ -61,7 +61,7 @@ if (!function_exists('icon')) {
 if (!function_exists('format_date')) {
     /**
      * Localised date from "Y-m-d" using lang patterns:
-     * 'long' → "Çarşamba, 9 Aralık", 'full' → "9 Aralık 2026".
+     * 'long' → "Çarşamba, 9 Aralık", 'short' → "9 Aralık", 'full' → "9 Aralık 2026".
      */
     function format_date(string $ymd, string $style = 'full'): string
     {
@@ -70,7 +70,7 @@ if (!function_exists('format_date')) {
             return $ymd;
         }
 
-        return t('date.format.' . ($style === 'long' ? 'long' : 'full'), [
+        return t('date.format.' . (in_array($style, ['long', 'short'], true) ? $style : 'full'), [
             'weekday' => t('date.weekday.' . $d->format('N')),
             'day' => $d->format('j'),
             'month' => t('date.month.' . $d->format('n')),

@@ -7,6 +7,24 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.3.0] - 2026-12-10
+
+### Eklendi
+- **Doz planı (F22)**: her gün aynı, haftanın günlerine göre veya gün aşırı (A/B) plan; her satırda tablet adetleri ve canlı toplam. Plan bir geçerlilik başlangıç tarihi ve isteğe bağlı notla kaydedilir; takvim her günü o günün plandaki hedefine göre hesaplar.
+- **Değişiklik zaman çizelgesi (F23)**: İlacım'da bugünkü hedef, "Bu doz: … tarihinden beri · N gün", ilaç başlangıcı; doz planı ve ilaç markası değişiklikleri (eski → yeni, tarih, not). Değişiklik yoksa "Değişim yok".
+- **Takvim (F10)**: Hafta / Ay / Yıl görünümleri, renkli günler (tam doz, farklı doz, atlandı, henüz alınmadı, takip dışı), bugün vurgusu, önceki/sonraki dönem, son 5 haftalık ısı haritası.
+- **Özetler (F11)**: düzenlilik halkası, alınan / atlanan gün, en uzun kesinti, ortalama doz; seri ve şu anki kesinti kutuları.
+- **Geçmiş düzenleme (F13)**: gün sayfasından son 7 günde kayıt ekleme (plana göre ya da tek tablet, saatle), saat düzenleme ve silme; geriye dönük kayıtlar `backfill` olarak işaretlenir. Daha eski günler salt okunur.
+- Geçiş `0003_change_events`.
+- PHPUnit: haftalık ve A/B plan, dönem özeti, şu anki kesinti, takvim dönemleri ve ay ızgarası; gerçek veritabanında plan doğrulaması, zaman çizelgesi, geriye dönük kayıt ve takvim özeti.
+
+### Değişti
+- "Günlük doz" bölümü "Doz planı" oldu. Bugün ekranı ve çift doz kuralı günün plandaki hedefini kullanır.
+- Alt menüde Takvim etkin.
+
+### Notlar
+- Doz önerisi yapılmaz; plan, doktorun belirlediği dozun girilmesi içindir.
+
 ## [0.2.0] - 2026-12-09
 
 ### Eklendi
@@ -63,7 +81,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.2.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.0.0...v0.1.0
 [0.0.0]: https://github.com/BKroboTech/BKtiroid/releases/tag/v0.0.0

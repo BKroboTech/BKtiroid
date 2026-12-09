@@ -47,6 +47,9 @@ final class TodayController
                 'user' => $user,
                 'result' => $result,
                 'strength_id' => $strengthId,
+                'action' => '/dose/take',
+                'time' => '',
+                'cancel' => '/',
                 'nav' => 'today',
             ]));
         }
@@ -75,7 +78,14 @@ final class TodayController
 
     public function delete(Request $request): Response
     {
-        if ($this->service()->delete($this->user(), (int) $request->param('id'))) {
+        $user = $this->user();
+        $date = $this->service()->delete($user, (int) $request->param('id'));
+        if ($date !== null && $date !== $this->service()->todayDate($user)) {
+            Session::flash('day', 'today.flash.deleted');
+
+            return Response::redirect('/calendar/day/' . $date);
+        }
+        if ($date !== null) {
             Session::flash('today', 'today.flash.deleted');
         }
 
@@ -95,6 +105,9 @@ final class TodayController
             'user' => $user,
             'state' => $state,
             'error' => Session::flash('today_time'),
+            'action' => '/dose/time',
+            'back' => '/',
+            'back_label' => t('nav.today'),
             'nav' => 'today',
         ]));
     }

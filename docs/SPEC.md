@@ -135,6 +135,7 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
   - Kırmızı: atlandı (hiç kayıt yok)
   - Gri: gelecek / takip başlangıcından önce
 - Bugün ayrıca çerçeveyle vurgulanır. Güne dokununca o günün ayrıntısı (saat, tabletler, toplam) ve "Düzenle".
+- *(v0.3.0)* Henüz alınmamış bugün "Henüz alınmadı" (turuncu çerçeve) olarak gösterilir ve özetlere katılmaz. Haftalar Pazartesi'den başlar. Yıl görünümünde aya dokununca o ay açılır. Ay görünümünün altında son 5 haftalık ısı haritası (R4 taslağı) yer alır.
 
 **F11 — Özetler (seçili dönem için)**
 - Alınan gün / toplam gün (ör. 8/9)
@@ -143,6 +144,7 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 - **En uzun kesinti** (dönem içindeki en uzun ardışık atlanan gün sayısı)
 - Ortalama günlük doz
 - Düzenlilik yüzdesi
+- *(v0.3.0)* Düzenlilik = alınan gün / takip edilen gün (bugün henüz alınmadıysa sayılmaz). Ortalama doz yalnızca ilaç alınan günler üzerinden hesaplanır. "Şu anki kesinti" dünden geriye sayılır; bugün, son uyarı saati (`final_alert_time`) geçtiyse ve hâlâ kayıt yoksa eklenir.
 
 **F12 — Seri sayacı**
 - Arka arkaya hedef dozun alındığı gün sayısı. "Farklı doz" günü seriyi bozmaz ama "atlanan gün" bozar.
@@ -150,6 +152,7 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 **F13 — Geçmiş düzenleme**
 - Son 7 gün (ayarlanabilir sabit; varsayılan 7) düzenlenebilir: kayıt eklenebilir, saat değiştirilebilir, silinebilir. Daha eski günler salt okunur.
 - Geriye dönük eklenen kayıtlar `source = 'backfill'` olarak işaretlenir.
+- *(v0.3.0)* Düzenleme penceresi `edit_window_days` ayarıdır (bugün dahil son 7 gün). Gün sayfasında: "Plana göre alındı olarak işaretle" (saatle), tek tablet ekleme, saat düzenleme ve silme. Saat verilmezse hatırlatma saati kullanılır; bugün için gelecekteki saat girilemez. Çift doz onayı (§8) geçmiş günlerde de aynı kuralla istenir. Takip başlangıcından önceki bir güne kayıt eklenirse takip başlangıcı o güne çekilir.
 
 ### D. Tahliller
 **F14 — Elle tahlil girişi**
@@ -191,12 +194,14 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 - Varsayılan: her gün aynı hedef doz (ör. 200 mcg).
 - Haftanın günlerine göre farklı hedef (ör. Pzt–Cum 200, Cmt–Paz 150) veya "gün aşırı" (A/B dönüşümlü) planı tanımlanabilir.
 - Plan bir başlangıç tarihiyle kaydedilir. Takvim ve düzenlilik hesapları **o günün plandaki hedefine göre** yapılır; planlı düşük doz "farklı doz" sayılmaz.
+- *(v0.3.0)* Her plan, tablet bileşimi olarak saklanır: her gün aynı (`all`), haftanın günleri (ISO 1 = Pzt … 7 = Paz) veya A/B. A günü, planın başlangıç günüdür; aradaki gün farkı çiftse A, tekse B. Her gün (ve A/B'nin her biri) için en az bir tablet gerekir. Başlangıç tarihi geçmiş olabilir (en fazla 1 yıl ileri); aynı tarihli plan yeniden kaydedilirse üzerine yazılır. Gelecekte başlayacak bir planda kullanılan tablet işareti de kaldırılamaz.
 
 **F23 — Doz ve ilaç değişikliği bilgisi**
 - Her doz planının ve ilacın **başlangıç tarihi** tutulur. Ekranda: "200 mcg/gün — 14 Kasım 2026'dan beri · 25 gün".
 - Değişiklikler zaman çizelgesi olarak listelenir (eski → yeni, tarih, not; ör. "TSH yüksek, doktor artırdı").
 - İlaç markası değişirse (ör. Euthyrox → Levotiron) bu da aynı çizelgede kayıt altına alınır.
 - Hiç değişiklik yoksa **"Değişim yok"** yazar; ilk başlangıç tarihi yine görünür.
+- *(v0.3.0)* Değişiklikler `change_events` tablosunda tutulur (`plan` / `medication`, eski ve yeni değer JSON). Plan kaydedildiğinde, bir önceki günün planıyla hedefler farklıysa olay yazılır; aynıysa yazılmaz. Aynı gün aynı türden ikinci olay öncekinin yerine geçer. v0.2.0'da kaydedilmiş planlar için çizelgede başlangıç satırı ilk plandan üretilir.
 
 ### F. Kutu ve tedarik
 **F24 — Stok ve uyarı limiti**
