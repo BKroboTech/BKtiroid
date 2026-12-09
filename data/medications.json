@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "note": "Starting catalog (SPEC §19). Strengths must be verified against the TİTCK registry before release; verified_on stays null until then.",
+  "medications": [
+    {
+      "id": "euthyrox",
+      "name": "Euthyrox",
+      "ingredient": "levothyroxine_sodium",
+      "country": "TR",
+      "strengths_ug": [25, 50, 75, 100, 125, 150, 175, 200],
+      "source": "TİTCK (doğrulanacak)",
+      "verified_on": null
+    },
+    {
+      "id": "levotiron",
+      "name": "Levotiron",
+      "ingredient": "levothyroxine_sodium",
+      "country": "TR",
+      "strengths_ug": [25, 50, 75, 100],
+      "source": "TİTCK (doğrulanacak; ek dozlar olabilir)",
+      "verified_on": null
+    }
+  ]
+}
