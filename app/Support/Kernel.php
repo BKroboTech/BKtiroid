@@ -56,6 +56,7 @@ final class Kernel
         if ($isInstallPath) {
             return $this->error(404);
         }
+        SchemaUpdater::ensureCurrent(static fn (): Database => App::db());
 
         $match = $this->router->match($request->method(), $path);
         if ($match['status'] === 404) {
