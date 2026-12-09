@@ -1,0 +1,12 @@
+<?php
+/** @var string|null $nav */
+$active = $nav ?? '';
+$soon = t('common.soon');
+?>
+<nav class="tabbar" aria-label="<?= e(t('nav.label')) ?>">
+  <a class="tabbar__item<?= $active === 'today' ? ' is-active' : '' ?>" href="/"<?= $active === 'today' ? ' aria-current="page"' : '' ?>><?= icon('home') ?><span><?= e(t('nav.today')) ?></span></a>
+  <span class="tabbar__item is-soon" aria-disabled="true" title="<?= e($soon) ?>"><?= icon('calendar') ?><span><?= e(t('nav.calendar')) ?></span></span>
+  <a class="tabbar__add" href="/#add" aria-label="<?= e(t('nav.quick_add')) ?>"><?= icon('plus') ?></a>
+  <span class="tabbar__item is-soon" aria-disabled="true" title="<?= e($soon) ?>"><?= icon('chart') ?><span><?= e(t('nav.labs')) ?></span></span>
+  <span class="tabbar__item is-soon" aria-disabled="true" title="<?= e($soon) ?>"><?= icon('stethoscope') ?><span><?= e(t('nav.doctor')) ?></span></span>
+</nav>

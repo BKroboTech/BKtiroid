@@ -7,6 +7,28 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.2.0] - 2026-12-09
+
+### Eklendi
+- **İlaç kataloğu (F20)**: `data/medications.json` (Euthyrox, Levotiron; dozlar TİTCK ile henüz doğrulanmadı, `verified_on: null`). Listeden seçim veya elle ekleme (ad + dozlar), ilaca başlama tarihi. İlaç değiştirilince eski ilaç geçmişte kalır.
+- **Tablet dozları (F21)**: "Elimdeki tabletler" ile ana ekranda görünecek dozların seçimi, listede olmayan dozun elle eklenmesi.
+- **Günlük doz**: hangi tabletten kaç adet alındığı girilir, hedef doz otomatik toplanır (her gün aynı plan; haftalık plan v0.3.0'da). Uygulama doz önermez.
+- **Bugün ekranı (F01–F04)**: "Sıradaki doz" kartı (hatırlatma saati, ilerleme halkası, "Aldım"), tamamlanınca "İçtin mi? Evet." kartı, hedefin üstünde uyarı kartı; tablet kontrol listesi (dokun, işaretle; alım saati), plan dışı tablet ekleme, "Saati düzenle", "Geri al" (son kayıt) ve kayıt silme.
+- **Çift doz koruması (F03)**: aynı tablet ikinci kez veya hedefi aşacak şekilde eklenirken onay ekranı.
+- **Seri (F12)**: arka arkaya ilaç alınan gün sayısı; farklı doz seriyi bozmaz, atlanan gün bozar.
+- Alt menü (Bugün · Takvim · + · Tahliller · Doktor; henüz olmayan bölümler "Yakında"), Ayarlar sayfası (İlacım, Kilitle, Çıkış yap).
+- Geçiş `0002_medication_doses`: `medications`, `medication_strengths`, `dose_plans`, `dose_logs`. Güncellemede bekleyen geçişler ilk istekte otomatik uygulanır.
+- Kullanıcının saat dilimine göre "gün" hesabı (`LocalTime`), dile göre tarih biçimi (TR/EN/DE).
+- PHPUnit: gün durumu, kart durumu, seri, hedef doz, çift doz kuralları, saat dilimi/gün sınırı, katalog; gerçek veritabanında ilaç kurulumu ve Bugün akışı.
+
+### Değişti
+- Geçici karşılama sayfası kaldırıldı; giriş sonrası Bugün ekranı açılır. Kilitle / Çıkış yap Ayarlar'a taşındı.
+
+### Notlar
+- Doz kaydının kutu stoğuna etkisi (F04, §8.8) kutu/tedarik ile birlikte v0.4.0'da eklenecek.
+- "10 dk ertele" ve kahvaltı sayacı v0.6.0'da (F05, F07); stok uyarı şeridi v0.4.0'da.
+- Geçmiş günlerin düzenlenmesi v0.3.0'da (F13); bu sürümde yalnızca bugünün kayıtları değiştirilebilir.
+
 ## [0.1.0] - 2026-12-09
 
 ### Eklendi
@@ -41,6 +63,7 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.1.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.0.0...v0.1.0
 [0.0.0]: https://github.com/BKroboTech/BKtiroid/releases/tag/v0.0.0

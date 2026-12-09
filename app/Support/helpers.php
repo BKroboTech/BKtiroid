@@ -57,3 +57,32 @@ if (!function_exists('icon')) {
         return (string) preg_replace('/^<svg\b/', '<svg class="' . e($class) . '" aria-hidden="true" focusable="false"', $svg, 1);
     }
 }
+
+if (!function_exists('format_date')) {
+    /**
+     * Localised date from "Y-m-d" using lang patterns:
+     * 'long' → "Çarşamba, 9 Aralık", 'full' → "9 Aralık 2026".
+     */
+    function format_date(string $ymd, string $style = 'full'): string
+    {
+        $d = DateTimeImmutable::createFromFormat('!Y-m-d', $ymd);
+        if ($d === false) {
+            return $ymd;
+        }
+
+        return t('date.format.' . ($style === 'long' ? 'long' : 'full'), [
+            'weekday' => t('date.weekday.' . $d->format('N')),
+            'day' => $d->format('j'),
+            'month' => t('date.month.' . $d->format('n')),
+            'year' => $d->format('Y'),
+        ]);
+    }
+}
+
+if (!function_exists('mcg')) {
+    /** Dose label, e.g. "200 mcg". */
+    function mcg(int $ug): string
+    {
+        return t('dose.mcg', ['value' => $ug]);
+    }
+}

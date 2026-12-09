@@ -1,22 +1,21 @@
 <?php
-/** @var array<string, mixed> $user */
 /** @var string $version */
-$name = trim((string) ($user['name'] ?? ''));
 ?>
-<header class="topbar">
-  <img class="topbar__icon" src="/assets/icons/icon-192.png" width="44" height="44" alt="">
-  <div>
-    <p class="topbar__greeting"><?= e($name !== '' ? t('home.greeting_name', ['name' => $name]) : t('home.greeting')) ?></p>
-    <p class="muted small"><?= e(t('app.name')) ?> · <?= e(t('app.tagline')) ?></p>
-  </div>
-</header>
+<h1 class="h1"><?= e(t('nav.settings')) ?></h1>
+
+<nav class="card list-card" aria-label="<?= e(t('nav.settings')) ?>">
+  <a class="list-row" href="/medication">
+    <?= icon('pill') ?>
+    <span class="list-row__text">
+      <span class="list-row__title"><?= e(t('medication.title')) ?></span>
+      <span class="list-row__detail"><?= e(t('settings.medication.detail')) ?></span>
+    </span>
+    <?= icon('chevron-right') ?>
+  </a>
+</nav>
 
 <section class="card">
-  <h1 class="h2"><?= e(t('home.placeholder.title')) ?></h1>
-  <p class="muted"><?= e(t('home.placeholder.text')) ?></p>
-</section>
-
-<section class="card">
+  <h2 class="h3"><?= e(t('settings.security.title')) ?></h2>
   <div class="actions">
     <form method="post" action="/lock">
       <?= csrf_field() ?>

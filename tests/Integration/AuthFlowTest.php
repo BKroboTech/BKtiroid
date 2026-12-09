@@ -33,21 +33,7 @@ final class AuthFlowTest extends TestCase
 
     protected function setUp(): void
     {
-        $name = getenv('BKT_TEST_DB_NAME');
-        if (!is_string($name) || $name === '') {
-            self::markTestSkipped('BKT_TEST_DB_NAME not set.');
-        }
-        $this->db = Database::connect([
-            'host' => getenv('BKT_TEST_DB_HOST') ?: '127.0.0.1',
-            'port' => (int) (getenv('BKT_TEST_DB_PORT') ?: 3306),
-            'database' => $name,
-            'username' => getenv('BKT_TEST_DB_USER') ?: 'root',
-            'password' => getenv('BKT_TEST_DB_PASS') ?: '',
-        ]);
-        foreach (['devices', 'settings', 'users', 'schema_migrations'] as $table) {
-            $this->db->pdo()->exec('DROP TABLE IF EXISTS ' . $table);
-        }
-        (new Migrator($this->db, Paths::root('database/migrations')))->migrate();
+        $this->db = TestDatabase::fresh();
 
         $this->users = new UserRepository($this->db);
         $this->userId = $this->users->create([

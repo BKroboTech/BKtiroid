@@ -4,14 +4,33 @@ declare(strict_types=1);
 
 use App\Controllers\AuthController;
 use App\Controllers\CronController;
-use App\Controllers\HomeController;
+use App\Controllers\MedicationController;
+use App\Controllers\SettingsController;
+use App\Controllers\TodayController;
 use App\Support\Router;
 
 /**
  * Route table. Default access is 'user' (signed in and unlocked).
  */
 return static function (Router $r): void {
-    $r->get('/', [HomeController::class, 'index']);
+    // F01–F04, F12 — "Bugün" screen and dose logging.
+    $r->get('/', [TodayController::class, 'index']);
+    $r->post('/dose/take', [TodayController::class, 'take']);
+    $r->post('/dose/take-all', [TodayController::class, 'takeAll']);
+    $r->post('/dose/undo', [TodayController::class, 'undo']);
+    $r->post('/dose/{id}/delete', [TodayController::class, 'delete']);
+    $r->get('/dose/time', [TodayController::class, 'editTime']);
+    $r->post('/dose/time', [TodayController::class, 'saveTime']);
+
+    // F20, F21 — medication, tablets in hand, daily dose.
+    $r->get('/medication', [MedicationController::class, 'index']);
+    $r->get('/medication/choose', [MedicationController::class, 'choose']);
+    $r->post('/medication/choose', [MedicationController::class, 'saveChoice']);
+    $r->post('/medication/strengths', [MedicationController::class, 'addStrength']);
+    $r->post('/medication/strengths/{id}/toggle', [MedicationController::class, 'toggleStrength']);
+    $r->post('/medication/plan', [MedicationController::class, 'savePlan']);
+
+    $r->get('/settings', [SettingsController::class, 'index']);
 
     // F30 — password sign-in on new devices, PIN on remembered devices.
     $r->get('/login', [AuthController::class, 'showLogin'], ['access' => 'guest']);

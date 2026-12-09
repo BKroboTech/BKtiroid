@@ -1,0 +1,140 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use App\Repositories\DoseLogRepository;
+use App\Repositories\DosePlanRepository;
+use App\Repositories\MedicationRepository;
+use App\Repositories\SettingsRepository;
+use App\Services\DoseService;
+use App\Support\App;
+use App\Support\Kernel;
+use App\Support\Request;
+use App\Support\Response;
+use App\Support\Session;
+use App\Support\View;
+
+/**
+ * "Bugün" screen (F01–F04, F12).
+ */
+final class TodayController
+{
+    public function index(Request $request): Response
+    {
+        $user = $this->user();
+        $state = $this->service()->today($user);
+
+        return Response::html(View::render('today/index', [
+            'title' => t('nav.today'),
+            'user' => $user,
+            'state' => $state,
+            'flash' => Session::flash('today'),
+            'nav' => 'today',
+        ]));
+    }
+
+    public function take(Request $request): Response
+    {
+        $user = $this->user();
+        $strengthId = (int) ($request->input('strength_id') ?? 0);
+        $result = $this->service()->take($user, $strengthId, $request->input('confirm') === '1');
+
+        if ($result['status'] === 'confirm') {
+            return Response::html(View::render('today/confirm', [
+                'title' => t('today.confirm.title'),
+                'user' => $user,
+                'result' => $result,
+                'strength_id' => $strengthId,
+                'nav' => 'today',
+            ]));
+        }
+        if ($result['status'] === 'invalid') {
+            Session::flash('today', 'today.flash.invalid');
+        }
+
+        return Response::redirect('/');
+    }
+
+    public function takeAll(Request $request): Response
+    {
+        $this->service()->takeAll($this->user());
+
+        return Response::redirect('/');
+    }
+
+    public function undo(Request $request): Response
+    {
+        if ($this->service()->undoLast($this->user())) {
+            Session::flash('today', 'today.flash.undone');
+        }
+
+        return Response::redirect('/');
+    }
+
+    public function delete(Request $request): Response
+    {
+        if ($this->service()->delete($this->user(), (int) $request->param('id'))) {
+            Session::flash('today', 'today.flash.deleted');
+        }
+
+        return Response::redirect('/');
+    }
+
+    public function editTime(Request $request): Response
+    {
+        $user = $this->user();
+        $state = $this->service()->today($user);
+        if ($state['entries'] === []) {
+            return Response::redirect('/');
+        }
+
+        return Response::html(View::render('today/time', [
+            'title' => t('today.time.title'),
+            'user' => $user,
+            'state' => $state,
+            'error' => Session::flash('today_time'),
+            'nav' => 'today',
+        ]));
+    }
+
+    public function saveTime(Request $request): Response
+    {
+        $user = $this->user();
+        $state = $this->service()->today($user);
+        $times = [];
+        foreach ($state['entries'] as $entry) {
+            $value = $request->input('time_' . (int) $entry['id']);
+            if ($value !== null) {
+                $times[(int) $entry['id']] = $value;
+            }
+        }
+        if (!$this->service()->updateTimes($user, $times)) {
+            Session::flash('today_time', 'today.time.invalid');
+
+            return Response::redirect('/dose/time');
+        }
+        Session::flash('today', 'today.flash.time_saved');
+
+        return Response::redirect('/');
+    }
+
+    /** @return array<string, mixed> */
+    private function user(): array
+    {
+        return (array) Kernel::auth()->user();
+    }
+
+    private function service(): DoseService
+    {
+        $db = App::db();
+
+        return new DoseService(
+            new MedicationRepository($db),
+            new DosePlanRepository($db),
+            new DoseLogRepository($db),
+            new SettingsRepository($db),
+        );
+    }
+}
