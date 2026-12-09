@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Repositories\DoseLogRepository;
 use App\Repositories\DosePlanRepository;
+use App\Repositories\InventoryRepository;
 use App\Repositories\MedicationRepository;
 use App\Repositories\SettingsRepository;
 use App\Support\LocalTime;
@@ -26,6 +27,7 @@ final class DoseService
         private DoseLogRepository $logs,
         private SettingsRepository $settings,
         private ?string $utcNow = null,
+        private ?InventoryRepository $inventory = null,
     ) {
     }
 
@@ -257,7 +259,7 @@ final class DoseService
         $uid = (int) $user['id'];
         $last = $this->logs->lastAdded($uid, $this->todayDate($user));
 
-        return $last !== null && $this->logs->delete($uid, (int) $last['id']);
+        return $last !== null && $this->remove($uid, $last);
     }
 
     /**
@@ -274,7 +276,7 @@ final class DoseService
             return null;
         }
 
-        return $this->logs->delete($uid, $logId) ? (string) $entry['local_date'] : null;
+        return $this->remove($uid, $entry) ? (string) $entry['local_date'] : null;
     }
 
     /**
@@ -331,11 +333,30 @@ final class DoseService
         return $utc !== null && $utc <= $this->nowUtc() ? $utc : null;
     }
 
+    /**
+     * Deletes an entry and puts its tablets back into stock (§8.8).
+     *
+     * @param array<string, mixed> $entry
+     */
+    private function remove(int $userId, array $entry): bool
+    {
+        if (!$this->logs->delete($userId, (int) $entry['id'])) {
+            return false;
+        }
+        if ($entry['strength_id'] !== null) {
+            $this->inventory?->adjust($userId, (int) $entry['strength_id'], (int) $entry['quantity']);
+        }
+
+        return true;
+    }
+
     private function add(array $user, int $medicationId, int $strengthId, int $ug, string $date, string $takenAtUtc): void
     {
         $uid = (int) $user['id'];
         $today = $this->todayDate($user);
         $this->logs->add($uid, $medicationId, $strengthId, $ug, 1, $date, $takenAtUtc, $date === $today ? 'tap' : 'backfill');
+        // Every logged tablet comes out of the box (F24, §8.8).
+        $this->inventory?->adjust($uid, $strengthId, -1);
         $start = $this->trackingStart($uid);
         if ($start === null || $date < $start) {
             // A backfilled day before tracking began extends tracking to that day (F13).

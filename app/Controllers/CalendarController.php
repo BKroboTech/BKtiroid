@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Repositories\DoseLogRepository;
 use App\Repositories\DosePlanRepository;
+use App\Repositories\InventoryRepository;
 use App\Repositories\MedicationRepository;
 use App\Repositories\SettingsRepository;
 use App\Services\CalendarService;
@@ -156,7 +157,7 @@ final class CalendarController
     {
         $db = App::db();
 
-        return new DoseService(new MedicationRepository($db), new DosePlanRepository($db), new DoseLogRepository($db), new SettingsRepository($db));
+        return new DoseService(new MedicationRepository($db), new DosePlanRepository($db), new DoseLogRepository($db), new SettingsRepository($db), null, new InventoryRepository($db));
     }
 
     private function calendar(): CalendarService
