@@ -12,6 +12,21 @@ jobs:
   php:
     name: PHP checks
     runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: bktiroid_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
     steps:
       - uses: actions/checkout@v4
 
@@ -24,10 +39,13 @@ jobs:
           coverage: none
 
       - name: Validate composer.json
-        run: composer validate --no-check-publish --no-check-lock
+        run: composer validate --no-check-publish
 
       - name: Install dependencies
         run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Security advisories
+        run: composer audit --no-interaction
 
       - name: PHP syntax check
         run: |
@@ -41,13 +59,14 @@ jobs:
               || { echo "Invalid JSON: $f"; exit 1; }
           done
 
-      - name: Unit tests
-        run: |
-          if find tests -name '*Test.php' | grep -q .; then
-            vendor/bin/phpunit
-          else
-            echo "No tests yet - skipping."
-          fi
+      - name: Unit and integration tests
+        env:
+          BKT_TEST_DB_HOST: 127.0.0.1
+          BKT_TEST_DB_PORT: "3306"
+          BKT_TEST_DB_NAME: bktiroid_test
+          BKT_TEST_DB_USER: root
+          BKT_TEST_DB_PASS: root
+        run: vendor/bin/phpunit
 
   secrets:
     name: Secret scan
