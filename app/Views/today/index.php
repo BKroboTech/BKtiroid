@@ -7,7 +7,7 @@ $hour = (int) $state['now']->format('G');
 $greeting = $hour >= 5 && $hour < 12 ? 'morning' : ($hour >= 12 && $hour < 18 ? 'day' : 'evening');
 $name = trim((string) ($user['name'] ?? ''));
 $med = $state['medication'];
-$tablets = $state['plan']['data']['tablets'] ?? [];
+$tablets = $state['tablets'];
 $card = $state['card'];
 $circ = 163.36; // 2πr for r = 26
 $dash = round($circ * $state['progress'] / 100, 2);

@@ -30,6 +30,7 @@
   --done-bg: #0B72B9;
   --done-deco: #1683CC;
   --done-chip: #08528A;
+  --on-miss: #FFFFFF;           /* text on --miss */
 
   /* --- Typography (SPEC §5.2) — Poppins is self-hosted, no Google Fonts --- */
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -96,6 +97,7 @@
     --done-bg: #0B5E99;
     --done-deco: #0F6DAF;
     --done-chip: #08467A;
+    --on-miss: #0A1628;
     --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
     --shadow-nav: 0 8px 24px rgba(0, 0, 0, 0.5);
   }
@@ -119,6 +121,7 @@
   --done-bg: #0B5E99;
   --done-deco: #0F6DAF;
   --done-chip: #08467A;
+  --on-miss: #0A1628;
   --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.35);
   --shadow-nav: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
