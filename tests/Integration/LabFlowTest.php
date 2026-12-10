@@ -44,6 +44,9 @@ final class LabFlowTest extends TestCase
 
     protected function tearDown(): void
     {
+        if (!isset($this->dir)) {
+            return; // skipped before setUp finished (no test database)
+        }
         foreach (glob($this->dir . DIRECTORY_SEPARATOR . '*') ?: [] as $f) {
             unlink($f);
         }
