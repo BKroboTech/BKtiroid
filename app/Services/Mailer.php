@@ -18,7 +18,10 @@ final class Mailer
     {
     }
 
-    public function sendText(string $to, string $subject, string $body): void
+    /**
+     * @param array<string, string> $attachments file name => absolute path
+     */
+    public function sendText(string $to, string $subject, string $body, array $attachments = []): void
     {
         $mail = new PHPMailer(true);
         try {
@@ -53,6 +56,9 @@ final class Mailer
             $mail->Subject = $subject;
             $mail->Body = $body;
             $mail->isHTML(false);
+            foreach ($attachments as $name => $path) {
+                $mail->addAttachment($path, $name);
+            }
             $mail->send();
         } catch (MailException $e) {
             throw new RuntimeException('Mail could not be sent: ' . $mail->ErrorInfo, 0, $e);

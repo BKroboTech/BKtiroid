@@ -7,6 +7,22 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.8.0] - 2026-12-10
+
+### Eklendi
+- **Ayarlar › Yedekleme** ekranı.
+- **Aylık e-posta yedeği (F31)**: her ayın 1'inde önceki ayın PDF raporu ve tam yedek, AES-256 şifreli ZIP olarak hesabın e-posta adresine gider. Yedek şifresi belirlenir/değiştirilir/silinir; "Şimdi gönder" düğmesi; son gönderim durumu. Sunucu şifreli ZIP desteklemiyorsa ya da şifre yoksa hiçbir şey gönderilmez.
+- **Tam yedek (F32)**: tüm veriler ve belgeler tek ZIP olarak indirilir; aynı dosyadan (veya şifreli aylık yedekten, şifreyle) geri yüklenir. Geri yükleme onay ister, giriş bilgilerine, cihazlara ve paylaşım linklerine dokunmaz, tek işlemde yapılır ve hata olursa veri değişmez.
+- **Güvenlik yedekleri**: geri yüklemeden ve sürüm güncellemesiyle veritabanı geçişlerinden önce otomatik alınır (`storage/backups/`), son 5 tanesi Ayarlar'dan indirilebilir.
+- **Excel'e aktarma (F33)**: doz kayıtları, tahliller, kilo ve tedarikler ayrı CSV dosyaları olarak tek ZIP'te; UTF-8 BOM, dile göre ayraç, tarih ve ondalık biçimi; formül enjeksiyonuna karşı koruma.
+- **Tema (F34)**: Ayarlar'da Otomatik / Açık / Koyu; seçim hesapta saklanır.
+- Geçiş `0008_backup_log`; simgeler: indir, yükle, arşiv, ay.
+- PHPUnit: şifreli ayar saklama, CSV hücreleri, ay aralığı; gerçek veritabanında dışa aktarma ve geri yükleme, kötü/yeni şemalı/şifreli dosyalar, güvenlik yedeklerinin budanması, CSV içeriği, aylık yedek kuralları (bir kez gönderim, 24 saat bekleme, şifresiz gönderim yok).
+
+### Değişti
+- E-posta gönderimi ek dosya destekliyor.
+- Cron aylık yedeği de çalıştırır (`backups=N`).
+
 ## [0.7.0] - 2026-12-10
 
 ### Eklendi
@@ -154,7 +170,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.7.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.4.0...v0.5.0

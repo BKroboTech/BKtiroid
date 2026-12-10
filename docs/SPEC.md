@@ -256,16 +256,20 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 
 **F31 — Aylık e-posta yedeği**
 - Her ayın 1'inde, önceki ayın rapor PDF'i + tam veri yedeği **şifreli ZIP** olarak kullanıcının e-postasına gönderilir (yedek şifresi ayarlardan belirlenir). Açılıp kapatılabilir.
+- *(v0.8.0)* ZIP AES-256 ile şifrelenir. Sunucu AES'i desteklemiyorsa veya yedek şifresi yoksa **hiçbir şey gönderilmez** (sağlık verisi şifresiz e-postayla çıkmaz); Ayarlar › Yedekleme'de nedeni görünür. Yedek şifresi (en az 8 karakter) cron'un kullanabilmesi için hash'lenmez; veritabanında yalnızca `APP_KEY` ile şifrelenmiş hali (AES-256-GCM) durur ve tam yedeğe girmez. Cron, gönderilmemiş önceki ay için ayın 1'inden itibaren dener; başarısız denemeden sonra 24 saat bekler. ZIP 20 MB'ı geçerse ekler (belge dosyaları) çıkarılır ve e-postada belirtilir. "Şimdi gönder" ile elle tetiklenebilir. Windows'un yerleşik ZIP aracı AES açamaz; 7-Zip vb. gerekir (ekranda not).
 
 **F32 — Dışa / içe aktarma (tam yedek)**
 - Tüm veriler + ekler tek bir dosya (ZIP içinde JSON + ekler) olarak indirilebilir.
 - Aynı dosyadan geri yükleme (içe aktarma) yapılabilir; işlem öncesi uyarı ve otomatik bir güvenlik yedeği alınır. Şema sürümü kontrol edilir.
+- *(v0.8.0)* Dosya: `manifest.json` (uygulama, biçim, sürüm, şema = son geçiş adı, tarih) + `data.json` (kullanıcının tabloları) + `attachments/`. Yedeğe ilaç, doz planları ve kayıtları, değişiklikler, stok, tedarik, eczaneler, raporlar, tahliller, belgeler, kilo, randevular, ayarlar ve profil (ad, dil, tema, saat dilimi) girer. Giriş bilgileri, hatırlanan cihazlar, bildirim abonelikleri, Kestirmeler ve paylaşım linkleri, bildirim geçmişi **girmez** ve geri yüklemede **olduğu gibi kalır**. Geri yükleme kullanıcının mevcut verisini tek işlemde (transaction) siler ve yedekteki kayıtları aynı kimliklerle yazar; belgeler yeniden doğrulanıp yeni adla saklanır. Yedek şeması uygulamanınkinden yeniyse reddedilir; eskiyse yalnızca ortak sütunlar yazılır. Şifreli ZIP (aylık yedek) şifre girilerek de geri yüklenebilir. Geri yükleme öncesi ve sürüm güncellemesiyle geçiş uygulanmadan önce `storage/backups/` altına güvenlik yedeği alınır; son 5 güvenlik yedeği tutulur ve Ayarlar'dan indirilebilir. Ekleri kötüye kullanıma karşı: yalnızca beklenen dosya adları, en çok 2000 dosya ve 500 MB açılmış boyut.
 
 **F33 — Excel (CSV) dışa aktarma**
 - Doz kayıtları, tahliller, kilo, tedarikler ayrı CSV dosyaları (ZIP içinde). UTF-8 BOM ile (Excel Türkçe karakterleri doğru açsın), ayraç dile göre (`;` TR/DE, `,` EN).
+- *(v0.8.0)* Başlıklar ve tarih/ondalık biçimi arayüz dilinde; saatler yerel saat. Değer `=`, `+`, `-`, `@` ile başlayan metin hücrelerinin başına `'` eklenir (formül enjeksiyonuna karşı). Tahlil CSV'si aralık dışı işareti içermez (yorum yok).
 
 **F34 — Tema**
 - Otomatik (sistem ayarı) / Açık / Koyu. Elle seçim kalıcıdır.
+- *(v0.8.0)* Ayarlar ana ekranında "Görünüm" kartı; seçim hesapta (`users.theme`) saklanır, tüm cihazlarda geçerlidir. Giriş/PIN ekranları koyu, paylaşım görünümü sistem ayarını izler.
 
 **F35 — Dil**
 - TR / EN / DE. Tarih, saat, ondalık ayracı ve sayı biçimleri dile göre.
@@ -568,7 +572,7 @@ Veritabanı bilgileri, `APP_URL`, `APP_KEY` (rastgele), varsayılan dil/saat dil
 
 ### 12.3 Güncelleme
 Yeni sürüm yüklendiğinde, ilk girişte bekleyen geçişler algılanır → otomatik yedek → geçişler uygulanır → sürüm notu gösterilir.
-*(v0.2.0)* Bekleyen geçişler ilk istekte otomatik uygulanır (`storage/cache/schema.version` işaret dosyası, dosya kilidi). Otomatik yedek adımı F32 (v0.8.0), sürüm notu ekranı sonraki sürümlerde eklenecek.
+*(v0.2.0)* Bekleyen geçişler ilk istekte otomatik uygulanır (`storage/cache/schema.version` işaret dosyası, dosya kilidi). *(v0.8.0)* Daha önce geçiş uygulanmış bir kurulumda yeni geçişlerden önce her kullanıcı için güvenlik yedeği alınır (F32); yedek alınamazsa loglanır ve güncelleme sürer. Sürüm notu ekranı sonraki sürümlerde eklenecek.
 
 ---
 

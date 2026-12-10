@@ -39,7 +39,7 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 
 ## Yerel geliştirme
 - Bağımlılıklar: `composer install` (Laragon'da zip eklentisi kapalıysa `php -d extension=zip composer.phar install`).
-- Testler: `vendor/bin/phpunit`. Entegrasyon testleri için boş bir test veritabanı: `BKT_TEST_DB_NAME=bktiroid_test` (+ `_HOST`, `_PORT`, `_USER`, `_PASS`). **Bu veritabanındaki tablolar silinir.**
+- Testler: `vendor/bin/phpunit` (Laragon'da yedekleme testleri için `php -d extension=zip vendor/bin/phpunit`). Entegrasyon testleri için boş bir test veritabanı: `BKT_TEST_DB_NAME=bktiroid_test` (+ `_HOST`, `_PORT`, `_USER`, `_PASS`). **Bu veritabanındaki tablolar silinir.**
 - Sunucu: `php -S 127.0.0.1:8088 -t public` + statik dosyaları geçiren bir router; ilk açılışta `/install` sihirbazı çıkar.
 - Görünümler `app/Views/` (kurulum: `install/views/`), metinler `t('anahtar')`, çıktı her zaman `e()` ile.
 
@@ -51,4 +51,4 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 ## Yol haritası (SPEC §15)
 v0.0.0 iskelet ✔ · v0.1.0 router, DB, geçişler, kurulum sihirbazı, şifre+PIN, CSRF ✔ · v0.2.0 ilaç kataloğu + Bugün ekranı ✔
 · v0.3.0 doz planı, takvim ✔ · v0.4.0 kutu/tedarik ✔ · v0.5.0 tahliller ✔ · v0.6.0 push/cron ✔ · v0.7.0 doktor/PDF/paylaşım ✔
-· v0.8.0 yedekleme, tema · v0.9.0 dil, PWA cilası, güvenlik · v1.0.0 belgeler ve release.
+· v0.8.0 yedekleme, tema ✔ · v0.9.0 dil, PWA cilası, güvenlik · v1.0.0 belgeler ve release.

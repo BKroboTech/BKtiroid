@@ -2,7 +2,9 @@
 /** @var string $content */
 /** @var array<string, mixed>|null $user */
 /** @var string|null $nav */
-$themeAttr = isset($user['theme']) && in_array($user['theme'], ['light', 'dark'], true) ? $user['theme'] : null;
+// F34: the account's theme; every signed-in page gets it even if the controller passed no user.
+$themeUser = isset($user['theme']) ? $user : \App\Support\Kernel::auth()->user();
+$themeAttr = isset($themeUser['theme']) && in_array($themeUser['theme'], ['light', 'dark'], true) ? $themeUser['theme'] : null;
 $hasNav = isset($nav) && $nav !== '';
 ?>
 <!doctype html>

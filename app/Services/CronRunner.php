@@ -13,7 +13,8 @@ use Throwable;
 /**
  * Single entry for scheduled jobs, run every 15 minutes (SPEC §9.2).
  * v0.6.0: reminders, snoozes, breakfast timer, stock/prescription and appointment
- * notices. v0.7.0: old share links are purged (expired links stop working at once). A lock file prevents overlapping runs.
+ * notices. v0.7.0: old share links are purged (expired links stop working at once).
+ * v0.8.0: monthly e-mail backup (F31). A lock file prevents overlapping runs.
  */
 final class CronRunner
 {
@@ -33,6 +34,8 @@ final class CronRunner
             $service = $this->notifications ?? NotificationFactory::make();
             $sent = 0;
             $delivered = 0;
+            $backups = 0;
+            $monthly = MonthlyBackup::make();
             foreach ($users->ids() as $id) {
                 $user = $users->find($id);
                 if ($user === null) {
@@ -45,12 +48,17 @@ final class CronRunner
                 } catch (Throwable $e) {
                     Logger::error('Cron user run failed', ['user' => $id, 'error' => $e->getMessage()]);
                 }
+                try {
+                    $backups += $monthly->run($user) === 'sent' ? 1 : 0;
+                } catch (Throwable $e) {
+                    Logger::error('Cron monthly backup failed', ['user' => $id, 'error' => $e->getMessage()]);
+                }
             }
 
             // Share links that ended more than 90 days ago are removed (SPEC §9.2).
             $purged = (new \App\Repositories\ShareLinkRepository(App::db()))->purgeOlderThan(gmdate('Y-m-d H:i:s', time() - 90 * 86400));
 
-            return 'ok sent=' . $sent . ' delivered=' . $delivered . ' links_purged=' . $purged;
+            return 'ok sent=' . $sent . ' delivered=' . $delivered . ' links_purged=' . $purged . ' backups=' . $backups;
         } finally {
             flock($handle, LOCK_UN);
             fclose($handle);

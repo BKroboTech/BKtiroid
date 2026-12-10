@@ -7,7 +7,8 @@ namespace App\Support;
 /**
  * Applies pending migrations after an update (SPEC §12.3). A marker file in
  * storage/cache remembers the newest applied migration, so a normal request only
- * lists the migration folder. The automatic pre-update backup arrives with F32 (v0.8.0).
+ * lists the migration folder. Before an update's migrations run, each user gets a
+ * safety backup in storage/backups (F32); a failed backup is logged and does not block.
  */
 final class SchemaUpdater
 {
@@ -31,7 +32,11 @@ final class SchemaUpdater
         }
         try {
             $database = $db instanceof Database ? $db : $db();
-            $applied = (new Migrator($database, $dir))->migrate();
+            $migrator = new Migrator($database, $dir);
+            if ($migrator->pending() !== [] && $migrator->applied() !== []) {
+                self::backupBeforeUpdate($database);
+            }
+            $applied = $migrator->migrate();
             if ($applied !== []) {
                 Logger::info('Database updated: ' . implode(', ', $applied));
             }
@@ -39,6 +44,20 @@ final class SchemaUpdater
         } finally {
             flock($lock, LOCK_UN);
             fclose($lock);
+        }
+    }
+
+    private static function backupBeforeUpdate(Database $db): void
+    {
+        try {
+            $backups = new \App\Services\BackupService($db, new \App\Services\AttachmentStore());
+            foreach ($db->all('SELECT * FROM users ORDER BY id') as $user) {
+                if ($backups->safety($user, 'update') === null) {
+                    Logger::warning('Pre-update backup failed', ['user' => (int) $user['id']]);
+                }
+            }
+        } catch (\Throwable $e) {
+            Logger::warning('Pre-update backup failed: ' . $e->getMessage());
         }
     }
 }
