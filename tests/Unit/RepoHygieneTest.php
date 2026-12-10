@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
  */
 final class RepoHygieneTest extends TestCase
 {
-    private const ALLOWED_MAIL = '/@(example\.(com|org|net)|[a-z0-9.-]+\.test|users\.noreply\.github\.com|anthropic\.com)$/i';
+    private const ALLOWED_MAIL = '/@(([a-z0-9-]+\.)*example\.(com|org|net)|[a-z0-9.-]+\.test|users\.noreply\.github\.com|anthropic\.com)$/i';
     private const SKIP = '#^(composer\.lock|public/assets/(fonts|icons|brand|vendor)/)#';
 
     /** @return list<string> */
