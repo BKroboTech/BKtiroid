@@ -1,4 +1,4 @@
-// Web push on this device (SPEC §9.1) and the copy button for the Shortcuts URL.
+// Web push on this device (SPEC §9.1).
 const box = document.querySelector('[data-push]');
 
 const b64ToBytes = (b64) => {
@@ -81,16 +81,3 @@ if (box) {
 
   refresh().catch(() => show(box.dataset.textError, true, false));
 }
-
-document.querySelectorAll('[data-copy]').forEach((btn) => {
-  btn.addEventListener('click', async () => {
-    const input = document.querySelector(btn.dataset.copy);
-    input.select();
-    try {
-      await navigator.clipboard.writeText(input.value);
-    } catch (e) {
-      document.execCommand('copy');
-    }
-    btn.querySelector('span').textContent = btn.dataset.copied;
-  });
-});

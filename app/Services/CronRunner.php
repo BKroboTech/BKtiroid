@@ -13,7 +13,7 @@ use Throwable;
 /**
  * Single entry for scheduled jobs, run every 15 minutes (SPEC §9.2).
  * v0.6.0: reminders, snoozes, breakfast timer, stock/prescription and appointment
- * notices. A lock file prevents overlapping runs.
+ * notices. v0.7.0: old share links are purged (expired links stop working at once). A lock file prevents overlapping runs.
  */
 final class CronRunner
 {
@@ -47,7 +47,10 @@ final class CronRunner
                 }
             }
 
-            return 'ok sent=' . $sent . ' delivered=' . $delivered;
+            // Share links that ended more than 90 days ago are removed (SPEC §9.2).
+            $purged = (new \App\Repositories\ShareLinkRepository(App::db()))->purgeOlderThan(gmdate('Y-m-d H:i:s', time() - 90 * 86400));
+
+            return 'ok sent=' . $sent . ' delivered=' . $delivered . ' links_purged=' . $purged;
         } finally {
             flock($handle, LOCK_UN);
             fclose($handle);
