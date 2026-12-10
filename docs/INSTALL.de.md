@@ -121,6 +121,7 @@ Wer aus der eigenen GitHub-Kopie veröffentlicht: `.github/workflows/deploy.yml`
 |---|---|
 | Leere Seite / Fehler 500 | PHP ist älter als 8.2. PHP im Panel aktualisieren. Details: `storage/logs/` |
 | „404" oder kein CSS | `mod_rewrite` ist aus oder `.htaccess` wurde nicht hochgeladen (versteckte Datei). Versteckte Dateien im FTP-Programm anzeigen. |
+| `/install` oder eine Seite zeigt „403 Forbidden" | Die Firewall des Hosters (ModSecurity/Imunify) blockiert evtl. bestimmte Adressen. Deshalb nutzt der Assistent für seine Schritte `/setup/1` … Zeigt eine andere Seite 403, frage beim Hoster nach der blockierenden Regel für diese Domain. |
 | Der Assistent erscheint immer wieder | `config/` ist nicht beschreibbar; `config.php` und `install.lock` konnten nicht geschrieben werden. |
 | Keine Benachrichtigungen | Cron läuft nicht, `curl`/`gmp` fehlt, oder auf dem iPhone wurde die App nicht zum Home-Bildschirm hinzugefügt (iOS 16.4+ nötig). |
 | Benachrichtigungen kommen spät | Cron läuft alle 15 Minuten; ein paar Minuten Verzögerung sind normal. |
