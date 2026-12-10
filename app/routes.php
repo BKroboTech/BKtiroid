@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Controllers\AppointmentController;
 use App\Controllers\AuthController;
+use App\Controllers\BackupController;
 use App\Controllers\CalendarController;
 use App\Controllers\CronController;
 use App\Controllers\DoctorController;
@@ -87,6 +88,15 @@ return static function (Router $r): void {
     $r->post('/appointments/{id}/delete', [AppointmentController::class, 'delete']);
 
     $r->get('/settings', [SettingsController::class, 'index']);
+    $r->post('/settings/theme', [SettingsController::class, 'theme']);
+
+    // F31–F33 — monthly e-mail backup, full export / restore, CSV.
+    $r->get('/settings/backup', [BackupController::class, 'index']);
+    $r->post('/settings/backup/export', [BackupController::class, 'export']);
+    $r->post('/settings/backup/csv', [BackupController::class, 'csv']);
+    $r->post('/settings/backup/import', [BackupController::class, 'import']);
+    $r->post('/settings/backup/monthly', [BackupController::class, 'monthly']);
+    $r->get('/settings/backup/safety/{name}', [BackupController::class, 'safety']);
 
     // F05–F08 — reminder settings, push devices, Shortcuts status URL.
     $r->get('/settings/notifications', [NotificationController::class, 'index']);
