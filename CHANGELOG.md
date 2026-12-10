@@ -7,6 +7,28 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.5.0] - 2026-12-10
+
+### Eklendi
+- **Tahliller ekranı (F17)**: tahlil seçici (çipler), son değer ve "aralık dışı" etiketi, sunucuda çizilen SVG grafik (referans aralığı bandı, aralık dışı noktalar vurgulu), altında aynı zaman ekseninde doz şeridi; tahlil geçmişi, son değerler, sonuç belgeleri ve tahlil oturumları listeleri.
+- **Elle tahlil girişi (F14)**: bir kayıtta en fazla 8 değer, tarih ve saat, laboratuvar, not; "<0,2" gibi karşılaştırmalı değerler. Son girilen referans aralığı öneri olarak gelir. "PDF'ten oku" arayüzde "yakında".
+- **Tahlil oturumu sayfası**: değer ve belge ekleme/silme, tarih–laboratuvar–not düzenleme, oturumu silme.
+- **Sonuç belgesi (F15)**: PDF, JPG, PNG (Imagick varsa HEIC→JPG), en fazla 10 MB; içerik kontrolü, rastgele dosya adı, yalnızca sahibine servis.
+- **Tahlil kataloğu (F16)**: TSH, sT4, sT3, Tg, Anti-Tg, Kalsiyum, PTH, D vitamini (`data/lab_tests.json`); özel tahlil ekleme ve tahlilleri gizleme/gösterme.
+- **Birim eşitleme (F18)**: orijinal değer ve birim saklanır, grafik için tercih edilen birime çevrilmiş değer ayrı tutulur.
+- **Kilo takibi (F19)**: "Kilo" çipi, grafik ve doz şeridi, kayıt ekleme ve silme.
+- Alt menüde Tahliller etkin.
+- Geçiş `0005_labs`: `lab_tests`, `lab_sessions`, `lab_results`, `attachments`, `weights`.
+- PHPUnit: değer ayrıştırma, birim dönüşümü, aralık dışı kuralı, grafik geometrisi, doz şeridi, belge saklama; gerçek veritabanında oturum, sonuç, belge, özel tahlil ve kilo akışları.
+
+### Değişti
+- Grafikler Chart.js yerine sunucu tarafında SVG olarak çizilir (SPEC F17).
+- Güvenlik başlıkları, yanıtın kendi CSP'si varsa onu korur (belge servisi için).
+
+### Notlar
+- Uygulama varsayılan referans aralığı vermez ve değerleri yorumlamaz.
+- Tahliller ekranındaki randevu kartı (F09) v0.6.0'da.
+
 ## [0.4.0] - 2026-12-10
 
 ### Eklendi
@@ -95,7 +117,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.4.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.1.0...v0.2.0
