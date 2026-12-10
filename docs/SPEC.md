@@ -112,20 +112,25 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 - Günün ilk doz kaydıyla birlikte geri sayım başlar ("Kahvaltıya 24 dk").
 - Süre dolunca bildirim: "Kahvaltı yapabilirsin."
 - Süre ayarlardan değiştirilebilir (varsayılan 30 dk; kullanıcı doktorunun önerisine göre ayarlar). Kapatılabilir.
+- *(v0.6.0)* Sayaç günün ilk doz kaydının alım saatinden başlar; Bugün ekranında koyu şerit olarak görünür ("Kahvaltıya 24 dk" → "Kahvaltı yapabilirsin") ve bitişten 1 saat sonra kaybolur. Süre 5–180 dk. Bildirim cron ile gider; kayıt, bekleme bittikten sonra girildiyse ya da cron bitişten 1 saatten fazla geç kaldıysa bildirim gönderilmez. İstemci tarafı zamanlama v0.9.0'a (PWA cilası) bırakıldı.
 
 ### B. Hatırlatma
 **F06 — Hatırlatma bildirimi**
 - Belirlenen saate kadar (varsayılan 07:30) günün kaydı yoksa web push bildirimi gönderilir.
+- *(v0.6.0)* Hatırlatma, hatırlatma saatinden sonraki 3 saat içinde, günün hiç kaydı yoksa ve günün hedef dozu varsa günde bir kez gönderilir. Bildirimler `minishlink/web-push` (+ Guzzle) ile gönderilir; cihaz Ayarlar › Hatırlatma ve bildirimler'den "Bu cihazda bildirimleri aç" ile eklenir. Süresi dolan abonelikler (404/410) silinir. Service worker (`/sw.js`) şimdilik yalnızca bildirim gösterir; önbellek yoktur.
 
 **F07 — Erteleme**
 - "10 dakika sonra hatırlat" seçeneği (süre ayarlanabilir, varsayılan 10 dk). Bildirimden uygulama açılır, ekranda "Ertele" butonu bulunur. (iOS web push'ta bildirim üzerindeki aksiyon butonları desteklenmeyebilir — bkz. Bölüm 17.)
+- *(v0.6.0)* "Ertele" yalnızca Bugün kartında, doz hiç kaydedilmemişken görünür; süre 5–60 dk. Erteleme günün hatırlatmasının yerine geçer, bir kez gönderilir; yeni erteleme bekleyen eskisinin yerine geçer; doz kaydedilince bekleyen erteleme iptal olur. Bildirim bir sonraki cron çalışmasında (en fazla ~15 dk gecikmeyle) gider. Bildirim üzerinde eylem düğmesi yoktur.
 
 **F08 — Sesli son uyarı (iPhone Kestirmeler)**
 - Son uyarı saatinde (varsayılan 09:30) hâlâ kayıt yoksa, iPhone Kestirmeler otomasyonu sunucudaki durum adresini sorgular ve sesli uyarı verir. Ayrıntı: Bölüm 9.3.
+- *(v0.6.0)* Son uyarı saati hatırlatma saatinden sonra olmalıdır; yalnızca Kestirmeler kurulumunda kullanılır (sunucu bu saatte push göndermez).
 
 **F09 — Tahlil ve randevu hatırlatıcısı**
 - "Bir sonraki tahlil" ve "Doktor randevusu" tarihleri (ve isteğe bağlı saat/not) girilir.
 - Varsayılan: 3 gün önce ve aynı gün sabah bildirim. Doktor sayfasında görünür.
+- *(v0.6.0)* Kayıtlar `/appointments` sayfasından (Ayarlar ve Tahliller'deki "Yaklaşan tahlil ve randevu" kartından) eklenir ve silinir; tarih bugünden önce olamaz, saat ve not isteğe bağlıdır. Bildirimler 3 gün önce ve aynı gün, hatırlatma saatinden itibaren günde bir kez gider. Doktor sayfasındaki görünüm v0.7.0'da. Hatırlatma durumu `notifications_log` ile tutulur.
 
 ### C. Geçmiş
 **F10 — Takvim**
@@ -471,6 +476,7 @@ Not: Tahlil "<0,2" gibi değerler `comparator` alanıyla saklanır.
   - Stok / rapor / tahlil-randevu uyarıları → günde bir kez
   - Süresi dolan paylaşım linklerini kapat
   - Ayın 1'i → aylık e-posta yedeği
+- *(v0.6.0)* Stok, rapor ve randevu bildirimleri hatırlatma saatinden itibaren günde bir kez gider. Cron, çalışmadan önce bekleyen veritabanı geçişlerini uygular. Cihazı olmayan kullanıcı için hiçbir şey kaydedilmez. Push hata kayıtlarında abonelik adresi yazılmaz.
 - **Not:** 15 dakikalık cron nedeniyle sunucu bildirimleri en fazla ~15 dk gecikebilir. Kahvaltı sayacı ekranda saniye hassasiyetinde çalışır; sayaç bitiş bildirimi için ek olarak service worker/istemci tarafı zamanlama denenir, yoksa cron'a düşer. Bu gecikme kullanıcı arayüzünde ve belgelerde dürüstçe belirtilir.
 - Cron, web üzerinden de tetiklenebilir olmalıdır (gizli token'lı URL) — cron'u yalnızca URL ile çağırabilen hostingler için.
 
@@ -487,6 +493,7 @@ Metinler dil dosyalarından gelir; ilaç adı, doz ve sayılar değişkendir.
 - Ayarlar'da kullanıcıya özel bir **durum adresi** üretilir: `https://<alan>/api/shortcut/status?t=<token>`.
 - Yanıt (JSON, salt okunur, kişisel veri içermez): `{"date":"2026-12-09","taken":false,"total_ug":0,"target_ug":200}`.
 - Token yalnızca bu uç noktaya erişir; yeniden oluşturulabilir (eskisi geçersiz olur).
+- *(v0.6.0)* Token yalnızca SHA-256 özeti olarak saklandığı için tam adres **yalnızca oluşturulduğu anda** gösterilir (kopyala düğmesiyle); sonra Ayarlar'da yalnızca "etkin · oluşturulma ve son sorgu tarihi", "Yeniden oluştur" ve "Kapat" görünür. `taken`, günün herhangi bir doz kaydı varsa `true` olur; `target_ug` plan yoksa `null`dır. Geçersiz token 403 döner.
 - Kullanım kılavuzunda adım adım kurulum (görselli): Kestirmeler → Otomasyon → Saat (ör. 09:30, her gün, "Hemen çalıştır") → "URL'nin İçeriğini Al" → "Sözlük Değerini Al: taken" → "Eğer taken = false ise" → ses çal / uyarı göster / zamanlayıcı kur.
 - İsteğe bağlı: indirilebilir hazır `.shortcut` dosyası (v1.x).
 
