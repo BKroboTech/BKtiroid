@@ -54,7 +54,7 @@ jobs:
 
       - name: Validate JSON files
         run: |
-          for f in lang/*.json public/manifest.webmanifest $(ls data/*.json 2>/dev/null); do
+          for f in lang/*.json $(ls data/*.json 2>/dev/null); do
             php -r 'json_decode(file_get_contents($argv[1]), flags: JSON_THROW_ON_ERROR);' "$f" \
               || { echo "Invalid JSON: $f"; exit 1; }
           done

@@ -1,0 +1,70 @@
+name: Deploy
+
+# Optional FTP deploy of your own installation (SPEC §13.3). Runs on pushes to
+# main and on version tags, and only when the FTP_SERVER secret is set, so forks
+# and fresh clones never try to deploy.
+#
+# Repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_SERVER_DIR
+# (FTP_SERVER_DIR = the folder that holds app/, public/ … on the server, ending in /).
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' }}
+    steps:
+      - name: Skip (no FTP secrets)
+        if: env.HAS_FTP != 'true'
+        run: echo "FTP_SERVER is not set; nothing to deploy."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_FTP == 'true'
+
+      - name: Set up PHP 8.2
+        if: env.HAS_FTP == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, openssl, curl, gmp, zip, gd
+          tools: composer:v2
+          coverage: none
+
+      - name: Install production dependencies
+        if: env.HAS_FTP == 'true'
+        run: composer install --no-dev --optimize-autoloader --no-interaction --no-progress --prefer-dist
+
+      - name: Upload over FTPS
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          # Never upload or overwrite these (SPEC §13.3): settings, install lock,
+          # user data, and development-only files.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .claude/**
+            tests/**
+            docs/screenshots/**
+            phpunit.xml.dist
+            CLAUDE.md
+            config/config.php
+            config/install.lock
+            storage/**

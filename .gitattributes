@@ -19,3 +19,4 @@
 /.gitignore     export-ignore
 /CLAUDE.md      export-ignore
 /phpunit.xml.dist export-ignore
+/.claude        export-ignore
