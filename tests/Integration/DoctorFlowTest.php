@@ -150,7 +150,7 @@ final class DoctorFlowTest extends TestCase
         self::assertSame(2, (int) $shares[0]['open_count'], 'Document requests do not count as opens.');
         self::assertSame('2026-12-16 10:00', $shares[0]['expires_local']->format('Y-m-d H:i'));
 
-        self::assertSame('missing', $doctor->resolveShare('x' . substr($token, 1), true)['status']);
+        self::assertSame('missing', $doctor->resolveShare(($token[0] === 'x' ? 'y' : 'x') . substr($token, 1), true)['status']);
         self::assertSame('missing', $doctor->resolveShare('../../etc', true)['status']);
         self::assertSame('gone', $this->doctor('2026-12-16 07:00:01')->resolveShare($token, true)['status'], 'Expired after 7 days.');
         self::assertSame([], $this->doctor('2026-12-16 07:00:01')->shares($this->user));
