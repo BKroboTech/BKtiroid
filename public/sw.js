@@ -1,8 +1,63 @@
-// BKtiroid service worker: shows web push notifications (SPEC §9.1).
-// No offline caching yet (PWA polish comes in v0.9.0); pages hold health data and
-// are never cached.
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+// BKtiroid service worker (SPEC §9.1, F36).
+// - Pages are never cached: they hold health data. Without a network the cached
+//   /offline page (no personal data) is shown instead.
+// - Static files (/assets/…) are cached on first use; the cache name follows the
+//   app version (registered as /sw.js?v=X.Y.Z), old caches are removed.
+// - Web push notifications.
+const VERSION = new URL(self.location.href).searchParams.get('v') || 'dev';
+const CACHE = 'bktiroid-' + VERSION;
+const PRECACHE = [
+  '/offline',
+  '/assets/css/fonts.css?v=' + VERSION,
+  '/assets/css/tokens.css?v=' + VERSION,
+  '/assets/css/app.css?v=' + VERSION,
+  '/assets/icons/icon-192.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload', credentials: 'same-origin' })));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((n) => n.startsWith('bktiroid-') && n !== CACHE).map((n) => caches.delete(n)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') {
+    return;
+  }
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) {
+    return;
+  }
+  if (req.mode === 'navigate') {
+    event.respondWith(fetch(req).catch(async () => (await caches.match('/offline')) || Response.error()));
+    return;
+  }
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(req);
+      if (hit) {
+        return hit;
+      }
+      const res = await fetch(req);
+      if (res.ok && res.type === 'basic') {
+        cache.put(req, res.clone());
+      }
+      return res;
+    })());
+  }
+});
 
 self.addEventListener('push', (event) => {
   let data = {};

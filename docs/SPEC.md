@@ -273,9 +273,11 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 
 **F35 — Dil**
 - TR / EN / DE. Tarih, saat, ondalık ayracı ve sayı biçimleri dile göre.
+- *(v0.9.0)* Ayarlar ana ekranında "Dil ve bölge" kartı: dil (hesapta `users.locale`) ve saat dilimi (`users.timezone`, IANA listesi). Giriş ve PIN ekranlarında TR/EN/DE seçici (çerez). Uygulama manifesti de kullanıcının dilinde üretilir.
 
 **F36 — PWA**
 - Manifest, simgeler, tam ekran açılış, servis çalışanı (service worker) ile temel önbellek. Çevrimdışıyken uygulama açılır ve "çevrimdışısın" der; çevrimdışı kayıt **v1.0'da yok** (bkz. Bölüm 17).
+- *(v0.9.0)* Servis çalışanı yalnızca statik dosyaları (CSS, JS, font, simge) ve kişisel veri içermeyen `/offline` sayfasını önbelleğe alır; sayfalar her zaman ağdan gelir, ağ yoksa `/offline` gösterilir. Önbellek adı sürüme bağlıdır, yeni sürümde eskisi silinir. Servis çalışanı giriş yapılmış sayfalarda ve giriş ekranlarında kaydedilir (paylaşım görünümünde değil). Açık sayfada bağlantı koparsa üstte "Çevrimdışısın" şeridi çıkar. Manifest `/manifest.webmanifest` sunucuda üretilir (dil, Bugün / Takvim / Tahliller / Doktor kısayolları). Kahvaltı sayacı sayfa açıkken bitince bildirim izni varsa cihazda bildirim gösterilir; cron bildirimiyle aynı etiketi taşır, ikisi üst üste binmez.
 
 **F37 — Kurulum sihirbazı**
 - Bölüm 12.
@@ -521,6 +523,8 @@ Metinler dil dosyalarından gelir; ilaç adı, doz ve sayılar değişkendir.
 - Hatırlanan cihaz: uzun ömürlü rastgele token (hash'i saklanır), kullanıcı ayarlardan iptal edebilir.
 - *(v0.1.0'da uygulanan ayrıntılar)* Şifre en az 10 karakter. Bekleme süresi 5. hatalı denemede 30 sn'den başlar, her denemede ikiye katlanır, en fazla 15 dk; şifre girişinde de aynı bekleme uygulanır (şifre hiçbir zaman kilitlenmez). Başarılı şifre girişi PIN sayacını sıfırlar. Hatırlanan cihaz çerezi 365 gün geçerlidir. Açık oturum **15 dk hareketsizlikten sonra kilitlenir** (`lock_after_minutes` ayarı) ve PIN sorulur. "Kilitle" oturumu kapatır, cihaz hatırlanmaya devam eder; "Çıkış yap" cihazı da unutur.
 
+- *(v0.9.0)* Ayarlar › Güvenlik: şifre değiştirme (mevcut şifre + yeni şifre, en az 10 karakter; başarılıysa bu cihaz dışındaki hatırlanan cihazlar unutulur), PIN değiştirme (mevcut şifre ile), hatırlanan cihazlar listesi (ad, ekleniş, son görülme; bu cihaz işaretli, diğerleri tek tek unutulabilir). Mevcut şifre denemeleri giriş ekranıyla aynı bekleme kurallarına tabidir.
+
 ### 10.3 Dosya yükleme
 - İzinli türler: PDF, JPG, PNG (HEIC sunucuda desteklenirse JPG'ye çevrilir). MIME + uzantı + içerik kontrolü. Boyut sınırı (varsayılan 10 MB).
 - Dosyalar `storage/uploads` altında, rastgele adla; doğrudan web erişimi yok, yalnızca oturum veya geçerli paylaşım linki ile PHP üzerinden servis edilir.
@@ -539,6 +543,7 @@ Metinler dil dosyalarından gelir; ilaç adı, doz ve sayılar değişkendir.
 - Ekran görüntüleri, test verileri ve örnekler **her zaman sahte/örnek veriyle** hazırlanır.
 - FTP bilgileri yalnızca GitHub **Actions Secrets**'ta tutulur.
 - Depo ileride herkese açılacağı için geçmişe yanlışlıkla gizli bilgi girmesi engellenmeli (ör. pre-commit kontrolü / CI'da gizli bilgi taraması).
+- *(v0.9.0)* CI'da çalışan bir PHPUnit testi depodaki dosyaları tarar: özel anahtar blokları, `config/config.php` / `.env` varlığı, örnek olmayan e-posta adresleri ve yer tutucu dışı şifre/anahtar değerleri. Log'a yazılan hata mesajlarından e-posta adresleri ve SQL "Duplicate entry" değerleri silinir.
 
 ### 10.6 Sorumluluk notu
 Uygulamada (Hakkında, ilk kullanım, PDF altbilgisi, README): "BKtiroid tıbbi tavsiye vermez. Doz ve tedavi kararları doktorunuza aittir."

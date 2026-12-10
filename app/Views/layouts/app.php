@@ -12,10 +12,11 @@ $hasNav = isset($nav) && $nav !== '';
 <head>
 <?php require __DIR__ . '/../partials/head.php'; ?>
 </head>
-<body class="page<?= $hasNav ? ' page--tabs' : '' ?>">
+<body class="page<?= $hasNav ? ' page--tabs' : '' ?>" data-offline-text="<?= e(t('common.offline')) ?>">
 <main class="container">
 <?= $content ?>
 </main>
 <?php if ($hasNav) { require __DIR__ . '/../partials/tabbar.php'; } ?>
+<script type="module" src="<?= e(asset('js/app.js')) ?>"></script>
 </body>
 </html>

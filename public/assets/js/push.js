@@ -43,7 +43,7 @@ if (box) {
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') { await refresh(); return; }
-      const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      const reg = await navigator.serviceWorker.register('/sw.js?v=' + (new URL(import.meta.url).searchParams.get('v') || 'dev'), { scope: '/' });
       await navigator.serviceWorker.ready;
       const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({
         userVisibleOnly: true,

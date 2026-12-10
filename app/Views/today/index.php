@@ -137,7 +137,7 @@ $dash = round($circ * $state['progress'] / 100, 2);
 
   <?php if (($notify['breakfast'] ?? null) !== null): ?>
     <?php $bf = $notify['breakfast']; ?>
-    <section class="breakfast<?= $bf['done'] ? ' is-done' : '' ?>" data-breakfast data-end="<?= e((string) $bf['end_ms']) ?>" data-done-text="<?= e(t('notify.breakfast.ready')) ?>" data-left-text="<?= e(t('notify.breakfast.left', ['minutes' => '{m}'])) ?>" aria-live="polite">
+    <section class="breakfast<?= $bf['done'] ? ' is-done' : '' ?>" data-breakfast data-end="<?= e((string) $bf['end_ms']) ?>" data-done-text="<?= e(t('notify.breakfast.ready')) ?>" data-left-text="<?= e(t('notify.breakfast.left', ['minutes' => '{m}'])) ?>" data-notify-title="<?= e(t('notify.breakfast.title')) ?>" data-notify-body="<?= e(t('notify.breakfast.body', ['minutes' => (string) ($notify['breakfast_minutes'] ?? '')])) ?>" aria-live="polite">
       <?= icon('coffee', 'icon breakfast__icon') ?>
       <span class="breakfast__text">
         <span class="breakfast__title" data-breakfast-title><?= e($bf['done'] ? t('notify.breakfast.ready') : t('notify.breakfast.left', ['minutes' => $bf['minutes_left']])) ?></span>
