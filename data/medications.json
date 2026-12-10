@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "Starting catalog (SPEC §19). Strengths must be verified against the TİTCK registry before release; verified_on stays null until then.",
+  "version": 2,
+  "note": "Medication catalog (SPEC §19). Strengths checked against the manufacturer's and TİTCK's published package leaflets (KÜB/KT); see source and verified_on per entry. Re-check when a strength is added or withdrawn.",
   "medications": [
     {
       "id": "euthyrox",
@@ -8,17 +8,17 @@
       "ingredient": "levothyroxine_sodium",
       "country": "TR",
       "strengths_ug": [25, 50, 75, 100, 125, 150, 175, 200],
-      "source": "TİTCK (doğrulanacak)",
-      "verified_on": null
+      "source": "TİTCK KT/KÜB arşivi (25, 50, 75, 100, 150, 175 mcg); 125 ve 200 mcg ürün listelerinden (Merck İlaç, 50 tablet)",
+      "verified_on": "2026-12-10"
     },
     {
       "id": "levotiron",
       "name": "Levotiron",
       "ingredient": "levothyroxine_sodium",
       "country": "TR",
-      "strengths_ug": [25, 50, 75, 100],
-      "source": "TİTCK (doğrulanacak; ek dozlar olabilir)",
-      "verified_on": null
+      "strengths_ug": [25, 50, 75, 100, 125, 150, 175, 200],
+      "source": "Abdi İbrahim KÜB (25, 50, 100, 175, 200 mcg) ve ürün sayfası (75, 125, 150 mcg)",
+      "verified_on": "2026-12-10"
     }
   ]
 }

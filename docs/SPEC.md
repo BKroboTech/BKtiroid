@@ -52,7 +52,7 @@ için geliştirilen kişisel bir web uygulaması.
 | İmza | "by BKroboTech" (Hakkında sayfası, açılış ekranı, PDF altbilgisi) |
 | Kapsam | **Sadece tiroid ilacı (levotiroksin vb.)**. Vitamin, antibiyotik vb. bu uygulamanın kapsamı dışında; ileride ayrı uygulamalar olacak. |
 | Platform | Web uygulaması (PWA). iPhone'da "Ana Ekrana Ekle" ile uygulama gibi çalışır. Android'de de çalışmalı. |
-| Geliştiricinin kendi kurulumu | `https://tiroid.bahadirkondur.com` (Güzel Hosting, DirectAdmin) — **bu adres koda yazılmaz, ayar dosyasından okunur.** |
+| Geliştiricinin kendi kurulumu | Geliştiricinin kendi alan adında (paylaşımlı hosting, DirectAdmin) — **adres depoya ve koda yazılmaz, ayar dosyasından okunur.** |
 | Dağıtım modeli | Açık kaynak, **herkes kendi sunucusuna kurar** (self-hosted). Merkezi bir hizmet YOK. |
 | Diller | Türkçe (varsayılan), İngilizce, Almanca |
 | Kod deposu | GitHub, **gizli (private)** depo. v1.0 sonrası herkese açılabilir; bu yüzden ilk günden "herkese açıkmış gibi" çalışılır. |
@@ -565,7 +565,7 @@ Uygulamada (Hakkında, ilk kullanım, PDF altbilgisi, README): "BKtiroid tıbbi 
 ### 12.1 Sihirbaz adımları (`/install`)
 1. **Ortam kontrolü**: PHP sürümü, eklentiler (pdo_mysql, openssl, curl, mbstring, gmp, zip, gd/imagick), `storage/` yazma izni, HTTPS. Her biri yeşil/kırmızı. *(v0.1.0)* Kırmızı = engelleyici (PHP ≥ 8.2, pdo_mysql, openssl, mbstring, json, session, `storage/` ve `config/` yazılabilir). Turuncu = uyarı, kurulum devam eder ama ilgili özellik çalışmaz (curl, gmp, zip, gd/imagick, Argon2id, HTTPS).
 2. **Veritabanı**: sunucu, ad, kullanıcı, şifre → bağlantı testi → geçişleri çalıştır.
-3. **Uygulama**: site adresi (ör. `https://tiroid.bahadirkondur.com`), dil, saat dilimi.
+3. **Uygulama**: site adresi (ör. `https://tiroid.example.com`), dil, saat dilimi.
 4. **Kullanıcı**: ad (isteğe bağlı), e-posta, şifre, PIN.
 5. **E-posta**: `mail()` veya SMTP bilgileri + test e-postası (atlanabilir).
 6. **Bildirim anahtarları**: VAPID otomatik üretilir.
@@ -614,7 +614,7 @@ v1.0 ile birlikte hazırlanır (TR öncelikli, EN ve DE):
 4. **CHANGELOG.md**
 5. **LICENSE** — proje herkese açılırken karar verilecek (Bölüm 17).
 
-Geliştiricinin kendi kurulumu (tiroid.bahadirkondur.com) INSTALL rehberi izlenerek yapılır; rehber böylece gerçek kurulumda test edilmiş olur.
+Geliştiricinin kendi kurulumu INSTALL rehberi izlenerek yapılır; rehber böylece gerçek kurulumda test edilmiş olur.
 
 ---
 
@@ -636,6 +636,8 @@ Her adım sonunda: çalışır durumda `develop`, CHANGELOG güncel, tag. Her ta
 | v0.9.0 | Dil desteği EN + DE tamamlama (F35), PWA cilası (F36), erişilebilirlik ve performans geçişi, güvenlik gözden geçirmesi. |
 | v0.9.x | Geliştiricinin kendi telefonunda gerçek kullanım testi, hata düzeltmeleri. |
 | **v1.0.0** | Belgeler (README, INSTALL, USER_GUIDE — TR/EN/DE), örnek veriyle ekran görüntüleri, release zip, GitHub Release. |
+
+*v1.0.0 notu (10 Aralık 2026):* Belgeler, `LICENSE`, `release.yml` ve `deploy.yml` v0.9.x ile birlikte `develop`'a girer. Geliştirici INSTALL'u izleyerek kendi sunucusuna kurar ve telefonda dener; bulunan hatalar v0.9.x olarak düzeltilir. **v1.0.0 etiketi ve GitHub Release bu testten ve ilaç kataloğu doğrulamasından sonra** atılır; ardından `develop` → `main` birleştirilir.
 
 ---
 
@@ -661,13 +663,13 @@ Her adım sonunda: çalışır durumda `develop`, CHANGELOG güncel, tag. Her ta
 
 | Konu | Durum |
 |---|---|
-| İlaç kataloğu dozları | Ek B'deki liste web aramasından derlendi; **TİTCK ilaç listesinden doğrulanmalı.** Her kayıtta kaynak ve tarih tutulmalı. |
+| İlaç kataloğu dozları | **10 Aralık 2026'da** üretici ve TİTCK prospektüslerinden kontrol edildi (Ek B); Levotiron'a 125/150/175/200 eklendi. Geliştirici kutudan/eczaneden son bir kez teyit edecek. Yeni marka eklenirse aynı şekilde kaynak ve tarih tutulur. |
 | DE / EN tıbbi çeviriler | Yayından önce anadili konuşan biri kontrol etmeli. |
 | Birim dönüşüm katsayıları | Ek A'daki katsayılar standart değerlerdir; geliştirme sırasında güvenilir bir kaynakla tekrar doğrulanmalı. |
 | iOS web push aksiyon butonları | Bildirim üzerinde "Ertele" butonu iOS'ta desteklenmeyebilir; desteklenmiyorsa erteleme uygulama içinden yapılır. Geliştirme sırasında test edilmeli. |
 | Kahvaltı sayacı bildirimi | 15 dk'lık cron sınırı; istemci tarafı zamanlamanın iOS'ta güvenilirliği test edilmeli. |
 | Çevrimdışı kayıt | v1.0'da yok. İhtiyaç olursa v1.x'te (kuyruğa alıp senkronize etme). |
-| Lisans | Depo herkese açılırken karar verilecek (aday: MIT). |
+| Lisans | **Karar verildi (10 Aralık 2026):** MIT. `LICENSE` dosyası, telif: Bahadır KONDUR / BKroboTech. |
 | Docker kurulumu | v1.x. |
 | PDF'ten tahlil okuma | v1.x (önce e-Nabız). |
 | Depo adı | **Karar verildi:** `BKroboTech/BKtiroid`. |
@@ -698,8 +700,8 @@ Varsayılan referans aralıkları **laboratuvara göre değişir**; uygulama var
 
 | İlaç | Etken madde | Bilinen tablet dozları (µg) | Doğrulama |
 |---|---|---|---|
-| Euthyrox | Levotiroksin sodyum | 25, 50, 75, 100, 125, 150, 175, 200 | TİTCK ile doğrulanacak |
-| Levotiron | Levotiroksin sodyum | 25, 50, 75, 100 | TİTCK ile doğrulanacak; ek dozlar olabilir |
+| Euthyrox | Levotiroksin sodyum | 25, 50, 75, 100, 125, 150, 175, 200 | 10 Aralık 2026: TİTCK KT/KÜB (25–175, 125 hariç) + ürün listeleri (125, 200) |
+| Levotiron | Levotiroksin sodyum | 25, 50, 75, 100, 125, 150, 175, 200 | 10 Aralık 2026: Abdi İbrahim KÜB (25, 50, 100, 175, 200) + ürün sayfası (75, 125, 150) |
 | (Diğer levotiroksin markaları) | — | — | TİTCK listesinden eklenecek |
 
 Örnek JSON yapısı:

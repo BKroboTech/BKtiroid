@@ -666,9 +666,9 @@ a.value-row:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; 
 /* ---------- Doctor view, share links (F27–F29) ---------- */
 .doctor-card .med-card__dose { font-size: var(--fs-36); }
 .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: var(--space-3) 0; }
-.stat { display: grid; gap: 2px; padding: var(--space-3); border-radius: 16px; background: var(--bg); text-align: center; }
-.stat__value { font-size: var(--fs-26); font-weight: var(--fw-black); color: var(--primary-ink); line-height: 1.1; }
-.stat__label { font-size: var(--fs-12); color: var(--muted); font-weight: var(--fw-semibold); }
+.stat-grid .stat { display: grid; gap: 2px; padding: var(--space-3); border-radius: 16px; background: var(--bg); text-align: center; }
+.stat-grid .stat__value { font-size: var(--fs-26); font-weight: var(--fw-black); color: var(--primary-ink); line-height: 1.1; }
+.stat-grid .stat__label { font-size: var(--fs-12); color: var(--muted); font-weight: var(--fw-semibold); }
 .chips--tight { margin: var(--space-2) 0; }
 .doctor-lab { padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
 .doctor-lab:last-child { border-bottom: 0; padding-bottom: 0; }

@@ -160,8 +160,9 @@ final class TodayFlowTest extends TestCase
         self::assertSame('invalid', $this->doses()->take($this->user, $ids[150], false)['status']);
         $state = $this->doses()->today($this->user);
         self::assertSame('plan', $state['setup'], 'A new medication needs a new daily dose.');
-        // 50 was enabled before and exists for Levotiron, so it stays enabled; 150 does not exist there.
-        self::assertSame([50], array_map(static fn ($s) => (int) $s['strength_ug'], $state['strengths']));
+        // 50 and 150 were enabled before and also exist for Levotiron, so they stay enabled (as new strength rows).
+        self::assertSame([50, 150], array_map(static fn ($s) => (int) $s['strength_ug'], $state['strengths']));
+        self::assertNotContains($ids[150], array_map(static fn ($s) => (int) $s['id'], $state['strengths']));
     }
 
     public function testStrengthInPlanCannotBeDisabled(): void
