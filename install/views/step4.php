@@ -3,7 +3,7 @@
 /** @var int $minPassword */
 /** @var int $step */
 ?>
-<form method="post" action="/install/4" class="form">
+<form method="post" action="/setup/4" class="form">
   <?= csrf_field() ?>
   <label class="field">
     <span class="field__label"><?= e(t('install.user.name')) ?></span>

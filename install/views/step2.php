@@ -3,7 +3,7 @@
 /** @var bool $hasPassword */
 /** @var int $step */
 ?>
-<form method="post" action="/install/2" class="form" autocomplete="off">
+<form method="post" action="/setup/2" class="form" autocomplete="off">
   <?= csrf_field() ?>
   <div class="form__row form__row--2">
     <label class="field">

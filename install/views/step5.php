@@ -3,7 +3,7 @@
 /** @var string $to */
 /** @var int $step */
 ?>
-<form method="post" action="/install/5" class="form" autocomplete="off">
+<form method="post" action="/setup/5" class="form" autocomplete="off">
   <?= csrf_field() ?>
   <fieldset>
     <legend><?= e(t('install.mail.transport')) ?></legend>
@@ -47,7 +47,7 @@
 
   <p class="hint"><?= e(t('install.mail.test_hint', ['email' => $to])) ?></p>
   <div class="actions actions--between">
-    <a class="btn btn--ghost" href="/install/4"><?= icon('chevron-left') ?><span><?= e(t('install.back')) ?></span></a>
+    <a class="btn btn--ghost" href="/setup/4"><?= icon('chevron-left') ?><span><?= e(t('install.back')) ?></span></a>
     <div class="actions">
       <button class="btn btn--ghost" type="submit" name="action" value="skip"><?= e(t('install.mail.skip')) ?></button>
       <button class="btn btn--accent" type="submit" name="action" value="test"><span><?= e(t('install.mail.test')) ?></span><?= icon('chevron-right') ?></button>

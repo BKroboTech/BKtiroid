@@ -563,6 +563,8 @@ Uygulamada (Hakkında, ilk kullanım, PDF altbilgisi, README): "BKtiroid tıbbi 
 ## 12. Kurulum sihirbazı ve yapılandırma
 
 ### 12.1 Sihirbaz adımları (`/install`)
+*Not (10 Aralık 2026):* Giriş adresi `/install`; adımlar `/setup/1` … `/setup/8` adreslerindedir. Bazı hosting güvenlik duvarları `/install/` ile başlayan her adresi engellediği için (geliştiricinin kendi kurulumunda görüldü) adımlar oraya taşındı.
+
 1. **Ortam kontrolü**: PHP sürümü, eklentiler (pdo_mysql, openssl, curl, mbstring, gmp, zip, gd/imagick), `storage/` yazma izni, HTTPS. Her biri yeşil/kırmızı. *(v0.1.0)* Kırmızı = engelleyici (PHP ≥ 8.2, pdo_mysql, openssl, mbstring, json, session, `storage/` ve `config/` yazılabilir). Turuncu = uyarı, kurulum devam eder ama ilgili özellik çalışmaz (curl, gmp, zip, gd/imagick, Argon2id, HTTPS).
 2. **Veritabanı**: sunucu, ad, kullanıcı, şifre → bağlantı testi → geçişleri çalıştır.
 3. **Uygulama**: site adresi (ör. `https://tiroid.example.com`), dil, saat dilimi.

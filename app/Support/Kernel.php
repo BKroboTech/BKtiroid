@@ -43,7 +43,9 @@ final class Kernel
     private function dispatch(Request $request): Response
     {
         $path = $request->path();
-        $isInstallPath = $path === '/install' || str_starts_with($path, '/install/');
+        // Wizard: /install is the entry, steps live under /setup/{n} because some hosting
+        // firewalls block every URL that starts with /install/.
+        $isInstallPath = $path === '/install' || str_starts_with($path, '/install/') || $path === '/setup' || str_starts_with($path, '/setup/');
 
         if (!Paths::isInstalled()) {
             $this->applyGuestLocale($request);

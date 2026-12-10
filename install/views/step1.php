@@ -23,7 +23,7 @@ $icons = ['ok' => 'check', 'warn' => 'alert', 'fail' => 'x'];
   <p class="alert alert--error" role="alert"><?= icon('alert') ?><span><?= e(t('install.env.blocked')) ?></span></p>
 <?php endif; ?>
 
-<form method="post" action="/install/1" class="form">
+<form method="post" action="/setup/1" class="form">
   <?= csrf_field() ?>
   <?php $disabled = !$canContinue; require __DIR__ . '/_nav.php'; ?>
 </form>

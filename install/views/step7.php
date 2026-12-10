@@ -13,7 +13,7 @@
 
 <p class="alert alert--warn"><?= icon('alert') ?><span><?= e(t('install.cron.delay_note')) ?></span></p>
 
-<form method="post" action="/install/7" class="form">
+<form method="post" action="/setup/7" class="form">
   <?= csrf_field() ?>
   <?php require __DIR__ . '/_nav.php'; ?>
 </form>

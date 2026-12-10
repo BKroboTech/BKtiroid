@@ -23,7 +23,7 @@ $locale = \App\Support\App::i18n()->locale();
 
   <nav class="lang-switch" aria-label="<?= e(t('common.language')) ?>">
     <?php foreach (\App\Support\I18n::LOCALES as $code): ?>
-      <a href="/install/<?= e((string) $step) ?>?lang=<?= e($code) ?>"<?= $code === $locale ? ' aria-current="true"' : '' ?>><?= e(strtoupper($code)) ?></a>
+      <a href="/setup/<?= e((string) $step) ?>?lang=<?= e($code) ?>"<?= $code === $locale ? ' aria-current="true"' : '' ?>><?= e(strtoupper($code)) ?></a>
     <?php endforeach; ?>
   </nav>
 

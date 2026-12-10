@@ -11,7 +11,7 @@
   <p class="alert alert--warn"><?= icon('alert') ?><span><?= e($pushError ?? t('install.push.error')) ?></span></p>
 <?php endif; ?>
 <p class="hint"><?= e(t('install.push.help')) ?></p>
-<form method="post" action="/install/6" class="form">
+<form method="post" action="/setup/6" class="form">
   <?= csrf_field() ?>
   <?php require __DIR__ . '/_nav.php'; ?>
 </form>

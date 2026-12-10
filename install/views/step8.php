@@ -23,7 +23,7 @@ $rows = [
   <?php endforeach; ?>
 </ul>
 <p class="hint"><?= e(t('install.finish.help')) ?></p>
-<form method="post" action="/install/8" class="form">
+<form method="post" action="/setup/8" class="form">
   <?= csrf_field() ?>
   <?php $submitLabel = t('install.finish.submit'); require __DIR__ . '/_nav.php'; ?>
 </form>
