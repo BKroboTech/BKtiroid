@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Support\App;
 use App\Support\Database;
+use App\Support\I18n;
 use App\Support\Kernel;
 use App\Support\Request;
 use App\Support\Response;
@@ -29,6 +30,21 @@ final class SettingsController
             'flash' => Session::flash('settings'),
             'nav' => 'settings',
         ]));
+    }
+
+    /** F35 — language and time zone, stored on the account. */
+    public function locale(Request $request): Response
+    {
+        $user = Kernel::auth()->user();
+        $locale = (string) $request->input('locale');
+        $zone = (string) $request->input('timezone');
+        if ($user !== null && I18n::isSupported($locale) && in_array($zone, \DateTimeZone::listIdentifiers(), true)) {
+            App::db()->execute('UPDATE users SET locale = ?, timezone = ?, updated_at = ? WHERE id = ?', [$locale, $zone, Database::now(), (int) $user['id']]);
+            App::i18n()->setLocale($locale);
+            Session::flash('settings', 'settings.locale.saved');
+        }
+
+        return Response::redirect('/settings');
     }
 
     /** F34 — Automatic / Light / Dark, stored on the account. */

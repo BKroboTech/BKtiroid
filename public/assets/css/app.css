@@ -686,3 +686,11 @@ a.value-row:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; 
 .shared-head__brand { margin: 0; font-size: var(--fs-12); font-weight: var(--fw-semibold); color: var(--muted); }
 .share-new { box-shadow: inset 0 0 0 2px var(--accent), var(--shadow-card); }
 .btn--small { min-height: 36px; padding: var(--space-2) var(--space-3); font-size: var(--fs-13); }
+
+/* ---------- Offline (F36), motion ---------- */
+.offline-bar { position: sticky; top: 0; z-index: 50; margin: 0; padding: var(--space-2) var(--space-4); background: var(--warn-bg); color: var(--warn-ink); font-size: var(--fs-13); font-weight: var(--fw-semibold); text-align: center; }
+.offline { display: grid; gap: var(--space-3); justify-items: center; margin-top: var(--space-10); }
+.offline .h1 { margin: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

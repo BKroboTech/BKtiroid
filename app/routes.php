@@ -11,6 +11,8 @@ use App\Controllers\DoctorController;
 use App\Controllers\LabController;
 use App\Controllers\MedicationController;
 use App\Controllers\NotificationController;
+use App\Controllers\PwaController;
+use App\Controllers\SecurityController;
 use App\Controllers\SettingsController;
 use App\Controllers\ShareController;
 use App\Controllers\ShortcutController;
@@ -89,6 +91,13 @@ return static function (Router $r): void {
 
     $r->get('/settings', [SettingsController::class, 'index']);
     $r->post('/settings/theme', [SettingsController::class, 'theme']);
+    $r->post('/settings/locale', [SettingsController::class, 'locale']);
+
+    // SPEC §10.2 — password, PIN, remembered devices.
+    $r->get('/settings/security', [SecurityController::class, 'index']);
+    $r->post('/settings/security/password', [SecurityController::class, 'password']);
+    $r->post('/settings/security/pin', [SecurityController::class, 'pin']);
+    $r->post('/settings/security/devices/{id}/forget', [SecurityController::class, 'forget']);
 
     // F31–F33 — monthly e-mail backup, full export / restore, CSV.
     $r->get('/settings/backup', [BackupController::class, 'index']);
@@ -117,6 +126,10 @@ return static function (Router $r): void {
     $r->post('/logout', [AuthController::class, 'logout']);
 
     // Web-cron entry for hosts that can only call URLs (token-authenticated, SPEC §9.2).
+    // F35–F36 — language-aware manifest and the offline page (no personal data).
+    $r->get('/manifest.webmanifest', [PwaController::class, 'manifest'], ['access' => 'public']);
+    $r->get('/offline', [PwaController::class, 'offline'], ['access' => 'public']);
+
     // F29 — read-only doctor view behind a time-limited link (token-authenticated, SPEC §10.4).
     $r->get('/s/{token}', [ShareController::class, 'show'], ['access' => 'public', 'csrf' => false]);
     $r->get('/s/{token}/file/{id}', [ShareController::class, 'file'], ['access' => 'public', 'csrf' => false]);

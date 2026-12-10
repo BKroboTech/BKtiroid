@@ -8,8 +8,14 @@ $themeAttr = isset($theme) && in_array($theme, ['light', 'dark'], true) ? $theme
 <head>
 <?php require __DIR__ . '/../partials/head.php'; ?>
 </head>
-<body class="page page--auth">
+<body class="page page--auth" data-offline-text="<?= e(t('common.offline')) ?>">
 <main class="auth">
+  <?php $langPath = \App\Support\App::request()->path(); $current = \App\Support\App::i18n()->locale(); ?>
+  <nav class="lang-switch" aria-label="<?= e(t('common.language')) ?>">
+    <?php foreach (\App\Support\I18n::LOCALES as $code): ?>
+      <a href="<?= e($langPath) ?>?lang=<?= e($code) ?>" lang="<?= e($code) ?>"<?= $code === $current ? ' aria-current="true"' : '' ?>><?= e(strtoupper($code)) ?></a>
+    <?php endforeach; ?>
+  </nav>
   <header class="brand">
     <img class="brand__icon" src="/assets/icons/icon-192.png" width="88" height="88" alt="">
     <h1 class="brand__name"><span class="brand__bk">BK</span>tiroid</h1>
@@ -18,5 +24,6 @@ $themeAttr = isset($theme) && in_array($theme, ['light', 'dark'], true) ? $theme
   </header>
 <?= $content ?>
 </main>
+<script type="module" src="<?= e(asset('js/app.js')) ?>"></script>
 </body>
 </html>

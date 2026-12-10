@@ -95,7 +95,7 @@ final class NotificationService
     /**
      * @param array<string, mixed> $user
      * @param array<string, mixed> $day DoseService::today()
-     * @return array{snooze: string|null, snooze_minutes: int, breakfast: array{end: string, end_ms: int, done: bool, minutes_left: int}|null}
+     * @return array{snooze: string|null, snooze_minutes: int, breakfast: array{end: string, end_ms: int, done: bool, minutes_left: int}|null, breakfast_minutes: int}
      */
     public function todayInfo(array $user, array $day): array
     {
@@ -122,7 +122,7 @@ final class NotificationService
             }
         }
 
-        return ['snooze' => $snooze, 'snooze_minutes' => $s['snooze_minutes'], 'breakfast' => $breakfast];
+        return ['snooze' => $snooze, 'snooze_minutes' => $s['snooze_minutes'], 'breakfast' => $breakfast, 'breakfast_minutes' => $s['breakfast_wait_minutes']];
     }
 
     /**
