@@ -2,6 +2,7 @@
 /** @var array<string, mixed> $user */
 /** @var array<string, mixed> $state */
 /** @var string|null $flash */
+/** @var array<string, mixed>|null $notify NotificationService::todayInfo() */
 $composition = require __DIR__ . '/../partials/composition.php';
 $hour = (int) $state['now']->format('G');
 $greeting = $hour >= 5 && $hour < 12 ? 'morning' : ($hour >= 12 && $hour < 18 ? 'day' : 'evening');
@@ -63,6 +64,16 @@ $dash = round($circ * $state['progress'] / 100, 2);
         <?= csrf_field() ?>
         <button class="btn btn--dark btn--block btn--lg" type="submit"><?= icon('check') ?><span><?= e(t('today.take_all')) ?></span></button>
       </form>
+      <?php if ($card === 'not_taken' && $notify !== null): ?>
+        <?php if ($notify['snooze'] !== null): ?>
+          <p class="dose-card__snoozed" role="status"><?= icon('bell') ?><span><?= e(t('notify.snoozed_until', ['time' => $notify['snooze']])) ?></span></p>
+        <?php else: ?>
+          <form method="post" action="/dose/snooze">
+            <?= csrf_field() ?>
+            <button class="btn btn--ghost-dark btn--block" type="submit"><?= icon('bell') ?><span><?= e(t('notify.snooze', ['minutes' => $notify['snooze_minutes']])) ?></span></button>
+          </form>
+        <?php endif; ?>
+      <?php endif; ?>
     </section>
   <?php else: ?>
     <section class="dose-card <?= $card === 'over' ? 'dose-card--over' : 'dose-card--done' ?>" aria-live="polite">
@@ -123,6 +134,18 @@ $dash = round($circ * $state['progress'] / 100, 2);
       <?php endforeach; ?>
     </ul>
   </section>
+
+  <?php if (($notify['breakfast'] ?? null) !== null): ?>
+    <?php $bf = $notify['breakfast']; ?>
+    <section class="breakfast<?= $bf['done'] ? ' is-done' : '' ?>" data-breakfast data-end="<?= e((string) $bf['end_ms']) ?>" data-done-text="<?= e(t('notify.breakfast.ready')) ?>" data-left-text="<?= e(t('notify.breakfast.left', ['minutes' => '{m}'])) ?>" aria-live="polite">
+      <?= icon('coffee', 'icon breakfast__icon') ?>
+      <span class="breakfast__text">
+        <span class="breakfast__title" data-breakfast-title><?= e($bf['done'] ? t('notify.breakfast.ready') : t('notify.breakfast.left', ['minutes' => $bf['minutes_left']])) ?></span>
+        <span class="breakfast__detail"><?= e(t('notify.breakfast.until', ['time' => $bf['end']])) ?></span>
+      </span>
+    </section>
+    <script type="module" src="<?= e(asset('js/breakfast.js')) ?>"></script>
+  <?php endif; ?>
 
   <?php if (($warnings ?? []) !== []): ?>
     <section class="warn-strip" aria-label="<?= e(t('supply.warn.title')) ?>">

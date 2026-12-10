@@ -7,6 +7,29 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.6.0] - 2026-12-10
+
+### Eklendi
+- **Web push (F06)**: Ayarlar › Hatırlatma ve bildirimler'de "Bu cihazda bildirimleri aç / kapat", bildirim alan cihazlar listesi ve test bildirimi. Service worker (`/sw.js`) bildirimi gösterir, dokununca ilgili sayfayı açar. iPhone için "Ana Ekrana Ekle" ve iOS 16.4+ notu.
+- **Hatırlatma (F06)**: günün kaydı yoksa hatırlatma saatinde "Sabah dozu zamanı · Euthyrox 200 mcg (150 + 50) · aç karnına".
+- **Erteleme (F07)**: Bugün kartında "10 dk ertele"; ertelenen hatırlatmanın saati kartta görünür.
+- **Kahvaltı bekleme sayacı (F05)**: ilk doz kaydıyla başlayan koyu şerit ("Kahvaltıya 24 dk") ve süre bitince "Kahvaltı yapabilirsin" bildirimi; süre ve açık/kapalı ayarı.
+- **Kestirmeler durum adresi (F08)**: `/api/shortcut/status?t=…` (salt okunur JSON, kişisel veri yok); oluştur, kopyala, yeniden oluştur, kapat; adım adım kurulum.
+- **Tahlil ve randevu hatırlatıcısı (F09)**: `/appointments` sayfası, Tahliller'de "Yaklaşan tahlil ve randevu" kartı; 3 gün önce ve aynı gün bildirim.
+- **Cron**: hatırlatma, erteleme, kahvaltı, stok, rapor ve randevu bildirimleri; aynı bildirim aynı gün bir kez (`notifications_log`).
+- Ayarlar'da "Hatırlatma ve bildirimler" ile "Tahlil ve randevular" bağlantıları; zil ve kahve simgeleri.
+- Geçiş `0006_notifications`: `push_subscriptions`, `notifications_log`, `snoozes`, `appointments`, `shortcut_tokens`.
+- Bağımlılıklar: `minishlink/web-push`, `guzzlehttp/guzzle`.
+- PHPUnit: hatırlatma penceresi, erteleme, kahvaltı, günlük bildirimler, cihaz adı; gerçek veritabanında ayarlar, cihaz kaydı, tekrar etmeyen bildirimler, süresi dolan cihaz, randevu ve Kestirmeler token akışı.
+
+### Değişti
+- Cron (CLI) çalışmadan önce bekleyen veritabanı geçişlerini uygular.
+- `[hidden]` öğeler her zaman gizlenir (düğme stilleri bunu ezmiyordu).
+
+### Notlar
+- Bildirimler 15 dakikalık cron ile gider; birkaç dakika gecikebilir. Kahvaltı sayacı ekranda dakika hassasiyetinde güncellenir.
+- Durum adresi güvenlik için yalnızca oluşturulduğu anda gösterilir.
+
 ## [0.5.0] - 2026-12-10
 
 ### Eklendi
@@ -117,7 +140,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.5.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.2.0...v0.3.0

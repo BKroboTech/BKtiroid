@@ -3,6 +3,7 @@
 /** @var array{date: string, time: string} $now */
 /** @var string|null $flash */
 /** @var string|null $error */
+/** @var list<array<string, mixed>> $appointments */
 $s = $p['series'];
 $sel = $p['selected'];
 $unit = $p['weight'] ? t('weight.unit') : (string) $s['unit'];
@@ -126,6 +127,29 @@ $unit = $p['weight'] ? t('weight.unit') : (string) $s['unit'];
     </section>
   <?php endif; ?>
 <?php endif; ?>
+
+<section class="card" aria-labelledby="appt-title">
+  <div class="card-head">
+    <h2 class="h3" id="appt-title"><?= e(t('appointment.card_title')) ?></h2>
+    <a class="text-link" href="/appointments"><?= icon('plus') ?><span><?= e(t('appointment.manage')) ?></span></a>
+  </div>
+  <?php if (($appointments ?? []) === []): ?>
+    <p class="muted small"><?= e(t('appointment.none')) ?></p>
+  <?php else: ?>
+    <ul class="value-list">
+      <?php foreach ($appointments as $ap): ?>
+        <li class="value-row">
+          <?= icon($ap['kind'] === 'lab' ? 'chart' : 'stethoscope') ?>
+          <span class="value-row__text">
+            <span class="value-row__name"><?= e(t('appointment.kind.' . $ap['kind'])) ?></span>
+            <span class="value-row__meta"><?= e(format_date((string) $ap['local_date'])) ?><?= $ap['local_time'] !== null ? ' · ' . e((string) $ap['local_time']) : '' ?></span>
+          </span>
+          <span class="value-row__value"><?= e((int) $ap['days'] === 0 ? t('appointment.today') : ((int) $ap['days'] === 1 ? t('appointment.tomorrow') : t('appointment.in_days', ['days' => (int) $ap['days']]))) ?></span>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  <?php endif; ?>
+</section>
 
 <?php if ($p['latest'] !== []): ?>
   <section class="card" aria-labelledby="latest-title">

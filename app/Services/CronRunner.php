@@ -4,15 +4,23 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Repositories\UserRepository;
+use App\Support\App;
+use App\Support\Logger;
 use App\Support\Paths;
+use Throwable;
 
 /**
  * Single entry for scheduled jobs, run every 15 minutes (SPEC §9.2).
- * Jobs (reminders, snoozes, stock/prescription alerts, share-link expiry,
- * monthly backup) are added from v0.6.0 on. A lock file prevents overlapping runs.
+ * v0.6.0: reminders, snoozes, breakfast timer, stock/prescription and appointment
+ * notices. A lock file prevents overlapping runs.
  */
 final class CronRunner
 {
+    public function __construct(private ?NotificationService $notifications = null)
+    {
+    }
+
     public function run(): string
     {
         $lockFile = Paths::storage('cache/cron.lock');
@@ -21,8 +29,25 @@ final class CronRunner
             return 'busy';
         }
         try {
-            // No scheduled jobs yet (v0.1.0).
-            return 'ok';
+            $users = new UserRepository(App::db());
+            $service = $this->notifications ?? NotificationFactory::make();
+            $sent = 0;
+            $delivered = 0;
+            foreach ($users->ids() as $id) {
+                $user = $users->find($id);
+                if ($user === null) {
+                    continue;
+                }
+                try {
+                    $r = $service->run($user);
+                    $sent += $r['sent'];
+                    $delivered += $r['delivered'];
+                } catch (Throwable $e) {
+                    Logger::error('Cron user run failed', ['user' => $id, 'error' => $e->getMessage()]);
+                }
+            }
+
+            return 'ok sent=' . $sent . ' delivered=' . $delivered;
         } finally {
             flock($handle, LOCK_UN);
             fclose($handle);

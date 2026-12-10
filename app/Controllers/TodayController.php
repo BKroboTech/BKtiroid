@@ -12,6 +12,7 @@ use App\Repositories\PrescriptionRepository;
 use App\Repositories\SettingsRepository;
 use App\Repositories\SupplyRepository;
 use App\Services\DoseService;
+use App\Services\NotificationFactory;
 use App\Services\SupplyService;
 use App\Support\App;
 use App\Support\Kernel;
@@ -35,6 +36,7 @@ final class TodayController
             'user' => $user,
             'state' => $state,
             'warnings' => $state['setup'] === null ? $this->supply()->warnings($user) : [],
+            'notify' => $state['setup'] === null ? NotificationFactory::make()->todayInfo($user, $state) : null,
             'flash' => Session::flash('today'),
             'nav' => 'today',
         ]));
@@ -68,6 +70,17 @@ final class TodayController
     public function takeAll(Request $request): Response
     {
         $this->service()->takeAll($this->user());
+
+        return Response::redirect('/');
+    }
+
+    /** F07 — remind again in N minutes (delivered by the next cron run). */
+    public function snooze(Request $request): Response
+    {
+        $until = NotificationFactory::make()->snooze($this->user());
+        if ($until !== null) {
+            Session::flash('today', 'notify.flash.snoozed');
+        }
 
         return Response::redirect('/');
     }

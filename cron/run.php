@@ -19,4 +19,7 @@ if (!\App\Support\Paths::isInstalled()) {
     exit(1);
 }
 
+// Apply pending migrations first, like the web front controller does.
+\App\Support\SchemaUpdater::ensureCurrent(static fn (): \App\Support\Database => \App\Support\App::db());
+
 echo (new \App\Services\CronRunner())->run(), PHP_EOL;

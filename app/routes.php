@@ -2,12 +2,15 @@
 
 declare(strict_types=1);
 
+use App\Controllers\AppointmentController;
 use App\Controllers\AuthController;
 use App\Controllers\CalendarController;
 use App\Controllers\CronController;
 use App\Controllers\LabController;
 use App\Controllers\MedicationController;
+use App\Controllers\NotificationController;
 use App\Controllers\SettingsController;
+use App\Controllers\ShortcutController;
 use App\Controllers\SupplyController;
 use App\Controllers\TodayController;
 use App\Support\Router;
@@ -20,6 +23,7 @@ return static function (Router $r): void {
     $r->get('/', [TodayController::class, 'index']);
     $r->post('/dose/take', [TodayController::class, 'take']);
     $r->post('/dose/take-all', [TodayController::class, 'takeAll']);
+    $r->post('/dose/snooze', [TodayController::class, 'snooze']);
     $r->post('/dose/undo', [TodayController::class, 'undo']);
     $r->post('/dose/{id}/delete', [TodayController::class, 'delete']);
     $r->get('/dose/time', [TodayController::class, 'editTime']);
@@ -69,7 +73,22 @@ return static function (Router $r): void {
     $r->post('/labs/weight', [LabController::class, 'addWeight']);
     $r->post('/labs/weight/{id}/delete', [LabController::class, 'deleteWeight']);
 
+    // F09 — next lab test and doctor appointments.
+    $r->get('/appointments', [AppointmentController::class, 'index']);
+    $r->post('/appointments', [AppointmentController::class, 'add']);
+    $r->post('/appointments/{id}/delete', [AppointmentController::class, 'delete']);
+
     $r->get('/settings', [SettingsController::class, 'index']);
+
+    // F05–F08 — reminder settings, push devices, Shortcuts status URL.
+    $r->get('/settings/notifications', [NotificationController::class, 'index']);
+    $r->post('/settings/notifications', [NotificationController::class, 'save']);
+    $r->post('/settings/notifications/test', [NotificationController::class, 'test']);
+    $r->post('/settings/notifications/shortcut', [NotificationController::class, 'regenerateShortcut']);
+    $r->post('/settings/notifications/shortcut/revoke', [NotificationController::class, 'revokeShortcut']);
+    $r->post('/push/subscribe', [NotificationController::class, 'subscribe']);
+    $r->post('/push/unsubscribe', [NotificationController::class, 'unsubscribe']);
+    $r->post('/push/{id}/delete', [NotificationController::class, 'deleteDevice']);
 
     // F30 — password sign-in on new devices, PIN on remembered devices.
     $r->get('/login', [AuthController::class, 'showLogin'], ['access' => 'guest']);
@@ -80,5 +99,7 @@ return static function (Router $r): void {
     $r->post('/logout', [AuthController::class, 'logout']);
 
     // Web-cron entry for hosts that can only call URLs (token-authenticated, SPEC §9.2).
+    // F08 — read-only status for the iPhone Shortcuts automation (token-authenticated, SPEC §9.3).
+    $r->get('/api/shortcut/status', [ShortcutController::class, 'status'], ['access' => 'public', 'csrf' => false]);
     $r->get('/cron/run', [CronController::class, 'run'], ['access' => 'public', 'csrf' => false]);
 };
