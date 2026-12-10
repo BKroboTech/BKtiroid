@@ -7,6 +7,25 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.9.0] - 2026-12-10
+
+### Eklendi
+- **Dil ve bölge (F35)**: Ayarlar'da TR / EN / DE ve saat dilimi seçimi (hesapta saklanır). Giriş ve PIN ekranlarında dil seçici.
+- **Güvenlik ayarları**: Ayarlar › Güvenlik'te şifre değiştirme (diğer hatırlanan cihazlar unutulur), PIN değiştirme (mevcut şifreyle), hatırlanan cihazlar listesi ve tek tek unutma. Mevcut şifre denemeleri giriş ekranıyla aynı bekleme kurallarına tabi.
+- **PWA cilası (F36)**:
+  - Servis çalışanı statik dosyaları sürüme bağlı önbellekte tutar. Sayfalar hiçbir zaman önbelleğe alınmaz; ağ yoksa kişisel veri içermeyen "Çevrimdışısın" sayfası açılır.
+  - Bağlantı koptuğunda sayfanın üstünde şerit çıkar.
+  - Uygulama manifesti kullanıcının dilinde üretilir; Bugün / Takvim / Tahliller / Doktor kısayolları var.
+  - Koyu temada tarayıcı çubuğu rengi.
+  - Kahvaltı sayacı sayfa açıkken bitince cihazda bildirim gösterir.
+- `prefers-reduced-motion` desteği.
+- Depo hijyeni testi: izlenen dosyalarda özel anahtar, gerçek e-posta adresi, gizli değer ve `config.php` / `.env` taraması (CI'da çalışır).
+- PHPUnit: şifre/PIN değiştirme, bekleme, cihaz unutma, log maskeleme, depo taraması.
+
+### Değişti
+- Log'a yazılan hata mesajlarından e-posta adresleri ve SQL "Duplicate entry" değerleri silinir.
+- `public/manifest.webmanifest` dosyası kaldırıldı; manifest artık sunucuda üretiliyor.
+
 ## [0.8.0] - 2026-12-10
 
 ### Eklendi
@@ -170,7 +189,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.8.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.5.0...v0.6.0
