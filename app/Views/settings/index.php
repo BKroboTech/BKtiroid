@@ -12,6 +12,22 @@
     </span>
     <?= icon('chevron-right') ?>
   </a>
+  <a class="list-row" href="/settings/notifications">
+    <?= icon('bell') ?>
+    <span class="list-row__text">
+      <span class="list-row__title"><?= e(t('notify.title')) ?></span>
+      <span class="list-row__detail"><?= e(t('settings.notify.detail')) ?></span>
+    </span>
+    <?= icon('chevron-right') ?>
+  </a>
+  <a class="list-row" href="/appointments">
+    <?= icon('calendar') ?>
+    <span class="list-row__text">
+      <span class="list-row__title"><?= e(t('appointment.title')) ?></span>
+      <span class="list-row__detail"><?= e(t('settings.appointment.detail')) ?></span>
+    </span>
+    <?= icon('chevron-right') ?>
+  </a>
   <a class="list-row" href="/supply">
     <?= icon('box') ?>
     <span class="list-row__text">

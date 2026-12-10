@@ -34,6 +34,7 @@ final class LabController
             'user' => $user,
             'p' => $page,
             'now' => $this->service()->now($user),
+            'appointments' => array_slice(\App\Services\NotificationFactory::make()->appointments($user)['upcoming'], 0, 2),
             'flash' => Session::flash('labs'),
             'error' => Session::flash('labs_error'),
             'nav' => 'labs',
