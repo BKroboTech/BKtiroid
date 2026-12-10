@@ -7,7 +7,9 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
-v1.0.0 hazırlığı. Etiket, geliştiricinin kendi sunucusundaki gerçek kullanım testinden sonra atılacak.
+## [1.0.0] - 2026-12-10
+
+İlk kararlı sürüm. Geliştiricinin kendi paylaşımlı hostinginde (DirectAdmin) kurulum rehberi izlenerek kuruldu ve denendi.
 
 ### Eklendi
 - Belgeler (TR / EN / DE): `docs/INSTALL*.md` kurulum rehberi (DirectAdmin, cPanel, Plesk, cron, SSL, güncelleme, sorun giderme) ve `docs/USER_GUIDE*.md` kullanım rehberi.
@@ -23,6 +25,7 @@ v1.0.0 hazırlığı. Etiket, geliştiricinin kendi sunucusundaki gerçek kullan
 ### Düzeltildi
 - Kurulum sihirbazı, `/install/` adreslerini engelleyen hosting güvenlik duvarlarında 403 veriyordu; adımlar `/setup/{n}` adreslerine taşındı. Kök `.htaccess` `/install` adresini de engelliyordu.
 - CI, kaldırılan `public/manifest.webmanifest` dosyasını doğrulamaya çalışıyordu.
+- CI gizli bilgi taraması, testteki Web Push örnek anahtarını (RFC 8291) sır sanıyordu; `.gitleaksignore` ile istisna eklendi.
 - Takvim'deki "Seri" kutusunun yazısı açık temada okunmuyordu (doktor sayfası stilleri genel `.stat` sınıfını eziyordu).
 
 ## [0.9.0] - 2026-12-10
@@ -207,7 +210,8 @@ v1.0.0 hazırlığı. Etiket, geliştiricinin kendi sunucusundaki gerçek kullan
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.9.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.6.0...v0.7.0
