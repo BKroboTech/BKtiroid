@@ -13,7 +13,7 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 
 ## Teknoloji
 - Sade **PHP 8.2+**, framework yok; tek giriş `public/index.php`. **MySQL/MariaDB**, PDO + hazırlanmış ifadeler, `utf8mb4`.
-- Sunucuda üretilen HTML + sade JS (ES modülleri), build adımı yok. Chart.js, dompdf, minishlink/web-push, PHPMailer.
+- Sunucuda üretilen HTML + sade JS (ES modülleri), build adımı yok. Grafikler sunucu tarafı SVG; dompdf, minishlink/web-push, PHPMailer.
 - Hedef: paylaşımlı hosting (DirectAdmin) — **SSH/Composer/Node yok**, `vendor/` CI'da kurulup yüklenir. Cron en sık 15 dk.
 - Zaman damgaları UTC; "gün" hesapları kullanıcının saat dilimindeki yerel tarihe göre (varsayılan `Europe/Istanbul`).
 
@@ -37,12 +37,18 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 12. Uygulama simgesi **kilitli**: `public/assets/icons/` dosyaları değiştirilmez, yeniden çizilmez. BKroboTech logosu yalnızca imza için.
 13. Her kilometre taşı sonunda: CHANGELOG + `VERSION` güncel, tag, geliştiriciye özet ve test adımları; **onay alınmadan sonraki taşa geçilmez** (SPEC §15).
 
+## Yerel geliştirme
+- Bağımlılıklar: `composer install` (Laragon'da zip eklentisi kapalıysa `php -d extension=zip composer.phar install`).
+- Testler: `vendor/bin/phpunit` (Laragon'da yedekleme testleri için `php -d extension=zip vendor/bin/phpunit`). Entegrasyon testleri için boş bir test veritabanı: `BKT_TEST_DB_NAME=bktiroid_test` (+ `_HOST`, `_PORT`, `_USER`, `_PASS`). **Bu veritabanındaki tablolar silinir.**
+- Sunucu: `php -S 127.0.0.1:8088 -t public` + statik dosyaları geçiren bir router; ilk açılışta `/install` sihirbazı çıkar.
+- Görünümler `app/Views/` (kurulum: `install/views/`), metinler `t('anahtar')`, çıktı her zaman `e()` ile.
+
 ## Git ve sürüm
 - Uzak depo: `https://github.com/BKroboTech/BKtiroid.git`. Dallar: `main` (yayındaki), `develop`, `feature/F01-…`.
 - SemVer, `v0.0.0`'dan başlar; sürüm tek yerde: `VERSION`. Her taşta git tag (`v0.x.0`).
 - CHANGELOG: Keep a Changelog, Türkçe.
 
 ## Yol haritası (SPEC §15)
-v0.0.0 iskelet ✔ · v0.1.0 router, DB, geçişler, kurulum sihirbazı, şifre+PIN, CSRF · v0.2.0 ilaç kataloğu + Bugün ekranı
-· v0.3.0 doz planı, takvim · v0.4.0 kutu/tedarik · v0.5.0 tahliller · v0.6.0 push/cron · v0.7.0 doktor/PDF/paylaşım
-· v0.8.0 yedekleme, tema · v0.9.0 dil, PWA cilası, güvenlik · v1.0.0 belgeler ve release.
+v0.0.0 iskelet ✔ · v0.1.0 router, DB, geçişler, kurulum sihirbazı, şifre+PIN, CSRF ✔ · v0.2.0 ilaç kataloğu + Bugün ekranı ✔
+· v0.3.0 doz planı, takvim ✔ · v0.4.0 kutu/tedarik ✔ · v0.5.0 tahliller ✔ · v0.6.0 push/cron ✔ · v0.7.0 doktor/PDF/paylaşım ✔
+· v0.8.0 yedekleme, tema ✔ · v0.9.0 dil, PWA cilası, güvenlik ✔ · v1.0.0 belgeler ve release ✔.

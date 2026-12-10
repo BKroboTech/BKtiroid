@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "Lab test catalog (SPEC §18, Ek A). value_in_unit = value_in_preferred_unit × factor. Factors are standard conversion values and must be re-checked against a reliable source before release; verified_on stays null until then. No default reference ranges: they differ per laboratory, the app suggests the user's last entered range instead.",
+  "tests": [
+    {"code": "TSH",  "unit": "mIU/L", "units": {"mIU/L": 1, "µIU/mL": 1}, "decimals": 2},
+    {"code": "FT4",  "unit": "ng/dL", "units": {"ng/dL": 1, "pmol/L": 12.87}, "decimals": 2},
+    {"code": "FT3",  "unit": "pg/mL", "units": {"pg/mL": 1, "pmol/L": 1.536}, "decimals": 2},
+    {"code": "TG",   "unit": "ng/mL", "units": {"ng/mL": 1, "µg/L": 1}, "decimals": 2},
+    {"code": "TGAB", "unit": "IU/mL", "units": {"IU/mL": 1, "kIU/L": 1}, "decimals": 1},
+    {"code": "CA",   "unit": "mg/dL", "units": {"mg/dL": 1, "mmol/L": 0.2495}, "decimals": 2},
+    {"code": "PTH",  "unit": "pg/mL", "units": {"pg/mL": 1, "ng/L": 1, "pmol/L": 0.106}, "decimals": 1},
+    {"code": "VITD", "unit": "ng/mL", "units": {"ng/mL": 1, "nmol/L": 2.496}, "decimals": 1}
+  ],
+  "source": "SPEC Ek A (doğrulanacak)",
+  "verified_on": null
+}
