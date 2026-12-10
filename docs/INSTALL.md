@@ -123,6 +123,7 @@ otomatik yükleme yapar (depo sırları: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASS
 |---|---|
 | Beyaz sayfa / 500 hatası | PHP sürümü 8.2'den eski. Panelden PHP sürümünü yükseltin. Ayrıntı: `storage/logs/` |
 | "404" veya CSS yüklenmiyor | `mod_rewrite` kapalı ya da `.htaccess` yüklenmedi (gizli dosya). FTP programında gizli dosyaları gösterin. |
+| `/install` veya bir sayfa "403 Forbidden" veriyor | Hosting güvenlik duvarı (ModSecurity/Imunify) bazı adresleri engelliyor olabilir. Sihirbaz bu yüzden `/setup/1` … adreslerini kullanır. Başka bir sayfada 403 görürseniz hostinginizden o alan adı için engellenen kuralı sorun. |
 | Sihirbaz tekrar açılıyor | `config/` yazılabilir değil; `config.php` ve `install.lock` yazılamadı. |
 | Bildirim gelmiyor | Cron çalışmıyor, `curl`/`gmp` eksik, ya da iPhone'da uygulama ana ekrana eklenmedi (iOS 16.4+ gerekir). |
 | Bildirimler gecikiyor | Cron 15 dakikada bir çalışır; birkaç dakikalık gecikme normaldir. |

@@ -5,7 +5,7 @@
 ?>
 <div class="actions actions--between">
   <?php if ($step > 1): ?>
-    <a class="btn btn--ghost" href="/install/<?= e((string) ($step - 1)) ?>"><?= icon('chevron-left') ?><span><?= e(t('install.back')) ?></span></a>
+    <a class="btn btn--ghost" href="/setup/<?= e((string) ($step - 1)) ?>"><?= icon('chevron-left') ?><span><?= e(t('install.back')) ?></span></a>
   <?php else: ?>
     <span></span>
   <?php endif; ?>

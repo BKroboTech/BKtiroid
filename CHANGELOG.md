@@ -21,6 +21,7 @@ v1.0.0 hazırlığı. Etiket, geliştiricinin kendi sunucusundaki gerçek kullan
 - SPEC'ten geliştiricinin alan adı çıkarıldı.
 
 ### Düzeltildi
+- Kurulum sihirbazı, `/install/` adreslerini engelleyen hosting güvenlik duvarlarında 403 veriyordu; adımlar `/setup/{n}` adreslerine taşındı. Kök `.htaccess` `/install` adresini de engelliyordu.
 - CI, kaldırılan `public/manifest.webmanifest` dosyasını doğrulamaya çalışıyordu.
 - Takvim'deki "Seri" kutusunun yazısı açık temada okunmuyordu (doktor sayfası stilleri genel `.stat` sınıfını eziyordu).
 

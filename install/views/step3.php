@@ -5,7 +5,7 @@
 /** @var bool $isHttps */
 /** @var int $step */
 ?>
-<form method="post" action="/install/3" class="form">
+<form method="post" action="/setup/3" class="form">
   <?= csrf_field() ?>
   <label class="field">
     <span class="field__label"><?= e(t('install.app.url')) ?></span>

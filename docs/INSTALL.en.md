@@ -122,6 +122,7 @@ If you deploy from your own GitHub copy, `.github/workflows/deploy.yml` uploads 
 |---|---|
 | Blank page / error 500 | PHP is older than 8.2. Upgrade PHP in the panel. Details: `storage/logs/` |
 | "404" or no CSS | `mod_rewrite` is off, or `.htaccess` was not uploaded (hidden file). Show hidden files in your FTP program. |
+| `/install` or a page shows "403 Forbidden" | The host's firewall (ModSecurity/Imunify) may block some URLs. This is why the wizard uses `/setup/1` … for its steps. If another page shows 403, ask your host which rule blocks it for this domain. |
 | The wizard keeps coming back | `config/` is not writable; `config.php` and `install.lock` could not be written. |
 | No notifications | Cron is not running, `curl`/`gmp` is missing, or on iPhone the app was not added to the home screen (iOS 16.4+ needed). |
 | Notifications are late | Cron runs every 15 minutes; a few minutes of delay is normal. |

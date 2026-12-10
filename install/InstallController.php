@@ -36,6 +36,9 @@ use Throwable;
 final class InstallController
 {
     public const STEPS = 8;
+
+    /** Step URLs: /setup/{n}. Not /install/{n}: some hosting firewalls block every /install/ URL. */
+    private const PATH = '/setup/';
     private const STATE = 'install';
 
     public function handle(Request $request): Response
@@ -43,12 +46,12 @@ final class InstallController
         $done = (int) ($this->state()['done'] ?? 0);
         $next = min($done + 1, self::STEPS);
 
-        if (preg_match('#^/install(?:/(\d))?$#', $request->path(), $m) !== 1 || !isset($m[1])) {
-            return Response::redirect('/install/' . $next);
+        if (preg_match('#^/setup/(\d)$#', $request->path(), $m) !== 1) {
+            return Response::redirect(self::PATH . $next);
         }
         $step = (int) $m[1];
         if ($step < 1 || $step > self::STEPS || $step > $next) {
-            return Response::redirect('/install/' . $next);
+            return Response::redirect(self::PATH . $next);
         }
         if (!in_array($request->method(), ['GET', 'HEAD', 'POST'], true)) {
             return Response::text('Method Not Allowed', 405);
@@ -56,7 +59,7 @@ final class InstallController
         if ($request->isPost() && !Csrf::verify($request->input(Csrf::FIELD))) {
             Session::flash('error', t('error.419.message'));
 
-            return Response::redirect('/install/' . $step);
+            return Response::redirect(self::PATH . $step);
         }
 
         return $this->{'step' . $step}($request);
@@ -465,14 +468,14 @@ final class InstallController
             Session::flash('notice', $notice);
         }
 
-        return Response::redirect('/install/' . min($step + 1, self::STEPS));
+        return Response::redirect(self::PATH . min($step + 1, self::STEPS));
     }
 
     private function back(int $step, string $error): Response
     {
         Session::flash('error', $error);
 
-        return Response::redirect('/install/' . $step);
+        return Response::redirect(self::PATH . $step);
     }
 
     /** @param array<string, mixed> $data */
