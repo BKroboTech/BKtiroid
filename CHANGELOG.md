@@ -7,6 +7,20 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [0.7.0] - 2026-12-10
+
+### Eklendi
+- **Doktor sayfası (F27)**: alt menüdeki "Doktor" sekmesi. Güncel ilaç ve doz, bu dozun ve ilacın başlangıcı, doz/ilaç değişiklikleri, seçilen dönemde (30/90/180/365 gün) düzenlilik, alınan ve atlanan gün, en uzun kesinti, son tahliller (son değer, referans, grafik ve doz şeridi), kilo eğilimi, son belgeler ve yaklaşan tahlil/randevular.
+- **PDF rapor (F28)**: tarih aralığı ve dil seçilerek indirilir. İlaç ve doz, değişiklikler, düzenlilik özeti, tahlil tabloları ve grafikleri, kilo, günlük doz tablosu; altbilgide "BKtiroid · by BKroboTech" ve sorumluluk notu. Renkler tasarım değişkenlerinden gelir, harici kaynak yok.
+- **Süreli paylaşım linki (F29)**: 1 / 7 / 30 günlük salt okunur link (`/s/…`), PIN istemez, yalnızca Doktor görünümünü ve o görünümdeki belgeleri açar. Link bir kez gösterilir; kopyala / paylaş. Aktif linkler açılma sayısı ve son açılma zamanıyla listelenir, istendiğinde iptal edilir. Süresi dolan ya da iptal edilen link 410 sayfası gösterir.
+- Geçiş `0007_share_links` (yalnızca token hash'i saklanır).
+- Bağımlılık: `dompdf/dompdf`.
+- PHPUnit: Doktor özeti, rapor aralığı kuralları, PDF üretimi, renklerin tasarım değişkenlerinden okunması, bağımsız SVG grafik; paylaşım linkinde hash saklama, açılma sayısı, süre dolumu, iptal.
+
+### Değişti
+- Kopyala düğmesi ortak `copy.js` dosyasına taşındı (Kestirmeler adresi ve paylaşım linki).
+- Cron, bitişinden 90 gün geçen paylaşım linklerini siler.
+
 ## [0.6.0] - 2026-12-10
 
 ### Eklendi
@@ -140,7 +154,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.6.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.3.0...v0.4.0
