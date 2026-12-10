@@ -2,7 +2,7 @@
     "name": "bkrobotech/bktiroid",
     "description": "BKtiroid - self-hosted thyroid medication tracker (PWA).",
     "type": "project",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Bahadır KONDUR"

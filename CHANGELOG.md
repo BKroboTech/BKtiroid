@@ -7,6 +7,23 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+v1.0.0 hazırlığı. Etiket, geliştiricinin kendi sunucusundaki gerçek kullanım testinden sonra atılacak.
+
+### Eklendi
+- Belgeler (TR / EN / DE): `docs/INSTALL*.md` kurulum rehberi (DirectAdmin, cPanel, Plesk, cron, SSL, güncelleme, sorun giderme) ve `docs/USER_GUIDE*.md` kullanım rehberi.
+- README: üç dilde tanıtım ve örnek veriyle ekran görüntüleri (`docs/screenshots/`).
+- `LICENSE`: MIT.
+- `release.yml`: `v*` etiketinde `vendor/` dahil kurulum zip'i, SHA-256 dosyası ve CHANGELOG'dan sürüm notlarıyla GitHub Release.
+- `deploy.yml`: `main` veya `v*` etiketinde, FTP sırları tanımlıysa FTPS ile yükleme; `config.php`, `install.lock` ve `storage/` asla yüklenmez.
+
+### Değişti
+- İlaç kataloğu üretici ve TİTCK prospektüslerinden kontrol edildi (10 Aralık 2026); Levotiron'a 125, 150, 175 ve 200 mcg eklendi.
+- SPEC'ten geliştiricinin alan adı çıkarıldı.
+
+### Düzeltildi
+- CI, kaldırılan `public/manifest.webmanifest` dosyasını doğrulamaya çalışıyordu.
+- Takvim'deki "Seri" kutusunun yazısı açık temada okunmuyordu (doktor sayfası stilleri genel `.stat` sınıfını eziyordu).
+
 ## [0.9.0] - 2026-12-10
 
 ### Eklendi
