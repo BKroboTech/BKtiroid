@@ -127,7 +127,7 @@ final class LabService
      * @param array<string, mixed> $test
      * @return array<string, mixed>
      */
-    private function series(array $user, array $test): array
+    public function series(array $user, array $test): array
     {
         $uid = (int) $user['id'];
         $rows = [];
@@ -152,7 +152,7 @@ final class LabService
      * @param array<string, mixed> $user
      * @return array<string, mixed>
      */
-    private function weightSeries(array $user): array
+    public function weightSeries(array $user): array
     {
         $rows = [];
         $points = [];

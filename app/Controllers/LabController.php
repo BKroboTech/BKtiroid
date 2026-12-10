@@ -172,15 +172,27 @@ final class LabController
         if ($found === null) {
             return Response::text(t('lab.error.not_found'), 404);
         }
+
+        return self::fileResponse($found, $request->query('download') === '1');
+    }
+
+    /**
+     * Serves a stored document inline (or as a download) with a locked-down CSP.
+     * Also used by the read-only share view.
+     *
+     * @param array{path: string, row: array<string, mixed>} $found
+     */
+    public static function fileResponse(array $found, bool $download): Response
+    {
         $row = $found['row'];
         $name = (string) $row['original_name'];
-        $download = $request->query('download') === '1';
 
         return (new Response((string) file_get_contents($found['path']), 200, [
             'Content-Type' => (string) $row['mime'],
             'Content-Length' => (string) filesize($found['path']),
             'Content-Disposition' => ($download ? 'attachment' : 'inline') . "; filename=\"document\"; filename*=UTF-8''" . rawurlencode($name),
             'Cache-Control' => 'private, no-store',
+            'X-Robots-Tag' => 'noindex, nofollow',
         ]))->withHeader('Content-Security-Policy', "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; object-src 'self'; frame-ancestors 'none'");
     }
 
