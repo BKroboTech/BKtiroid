@@ -158,10 +158,13 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 **F14 — Elle tahlil girişi**
 - Alanlar: tahlil türü (listeden), değer, birim, referans alt/üst, **tahlil tarihi ve saati (kullanıcı girer)**, laboratuvar/hastane (isteğe bağlı), not (isteğe bağlı).
 - Bir tahlil oturumu (aynı tarih/saat, aynı belge) içinde birden fazla değer girilebilmeli.
+- *(v0.5.0)* Bir kayıtta en fazla 8 değer girilir; oturum sayfasından sonradan değer, belge eklenebilir, tarih/laboratuvar/not düzenlenebilir, değer veya oturumun tamamı (belgeleriyle) silinebilir. Değersiz ama belgeli oturum kaydedilebilir. Değer "4,8", "4.8" veya "<0,2" / ">1000" biçiminde girilir (karşılaştırma işareti ayrı saklanır). Tarih ve saat gelecekte olamaz.
+- *(v0.5.0)* Uygulama **varsayılan referans aralığı vermez** (aralıklar laboratuvara göre değişir). Bir tahlil için en son girilen aralık, tercih edilen birime çevrilerek hatırlanır ve sonraki girişte öneri olarak doldurulur. "Aralık dışı" yalnızca o sonuçla birlikte girilen aralığa göre işaretlenir; yorum yapılmaz.
 
 **F15 — Sonuç belgesi ekleme**
 - PDF veya fotoğraf (JPG/PNG/HEIC→JPG) yüklenir ve ilgili tahlil oturumuna bağlanır. Daha sonra görüntülenebilir/indirilebilir.
 - v1.0'da değerler belgeden **otomatik okunmaz**; elle girilir. "PDF'ten oku" seçeneği arayüzde "yakında" olarak görünebilir.
+- *(v0.5.0)* HEIC yalnızca sunucuda Imagick HEIC okuyabiliyorsa JPG'ye çevrilerek kabul edilir; aksi halde kullanıcıdan JPG istenir. Belgeler yalnızca sahibine, `Cache-Control: no-store` ve kısıtlı CSP ile tarayıcıda açılarak servis edilir.
 
 **F16 — Tahlil kataloğu**
 - Hazır liste (Ek A): TSH, Serbest T4, Serbest T3, Tiroglobulin, Anti-Tiroglobulin, Kalsiyum, Parathormon, D Vitamini.
@@ -171,7 +174,7 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 **F17 — Grafik**
 - Her tahlil için zaman serisi grafiği; referans aralığı açık renkli bant olarak; aralık dışı değerler vurgulu.
 - Grafiğin altında aynı zaman ekseninde **doz şeridi** (hangi dönemde kaç mcg kullanıldığı).
-- Grafik kütüphanesi: Chart.js (yerel olarak barındırılır, CDN kullanılmaz).
+- Grafik sunucuda **SVG** olarak çizilir (kütüphane ve JavaScript gerekmez; aynı grafik PDF raporda ve paylaşım görünümünde de kullanılır). *(Karar, 10 Aralık 2026: Chart.js yerine sunucu tarafı SVG.)*
 
 **F18 — Birim eşitleme**
 - Farklı laboratuvarların farklı birimleri (ör. sT4 ng/dL ↔ pmol/L) otomatik dönüştürülür. Grafik her tahlil için tek bir "tercih edilen birim"de çizilir.
@@ -179,6 +182,8 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 
 **F19 — Kilo takibi**
 - Tarih, kilo (kg), isteğe bağlı not. Tahliller sayfasında "Kilo" sekmesi olarak, doz şeridi ile birlikte grafik.
+- *(v0.5.0)* Kilo 20–400 kg aralığında, bir ondalıkla saklanır; saat de girilir. Kayıt silinebilir.
+- *(v0.5.0)* Tahliller ekranındaki yaklaşan randevu kartı (F09) bildirimlerle birlikte v0.6.0'da gelir.
 
 ### E. İlaç ve doz
 **F20 — İlaç seçimi (katalog + elle ekleme)**
@@ -355,7 +360,7 @@ Uygulama genel olarak **PHP ≥ 8.2 + MySQL ≥ 5.7 / MariaDB ≥ 10.4** olan he
 | Sunucu | **Sade PHP 8.2+**, framework yok | Basit, açık klasör yapısı; küçük bir yönlendirici (router) yazılabilir. |
 | Veritabanı | MySQL/MariaDB, **PDO + hazırlanmış ifadeler** | `utf8mb4` |
 | Arayüz | Sunucuda üretilen HTML + **sade JavaScript** (ES modülleri) | Build adımı gerekmez. |
-| Grafik | **Chart.js** (yerel dosya) | |
+| Grafik | **Sunucu tarafı SVG** (kendi kodumuz) | Kütüphane yok; PDF ve paylaşım görünümünde de çalışır. |
 | PDF | **dompdf** (Composer) | Türkçe/Almanca karakterler için gömülü font (Poppins veya DejaVu). |
 | Web push | **minishlink/web-push** (Composer, gmp gerektirir) | VAPID anahtarları kurulumda üretilir. |
 | E-posta | PHP `mail()` veya SMTP (ayardan) — **PHPMailer** (Composer) | |
@@ -370,7 +375,7 @@ Harici CDN, analitik, izleme kodu **kullanılmaz.**
 │  ├─ index.php            # Tek giriş noktası (front controller)
 │  ├─ manifest.webmanifest
 │  ├─ sw.js                # Service worker
-│  ├─ assets/ (css, js, fonts, icons, vendor/chart.js)
+│  ├─ assets/ (css, js, fonts, icons, vendor)
 │  └─ .htaccess            # Yönlendirme + güvenlik başlıkları
 ├─ app/
 │  ├─ Controllers/  Services/  Repositories/  Views/

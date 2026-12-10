@@ -13,7 +13,7 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 
 ## Teknoloji
 - Sade **PHP 8.2+**, framework yok; tek giriş `public/index.php`. **MySQL/MariaDB**, PDO + hazırlanmış ifadeler, `utf8mb4`.
-- Sunucuda üretilen HTML + sade JS (ES modülleri), build adımı yok. Chart.js, dompdf, minishlink/web-push, PHPMailer.
+- Sunucuda üretilen HTML + sade JS (ES modülleri), build adımı yok. Grafikler sunucu tarafı SVG; dompdf, minishlink/web-push, PHPMailer.
 - Hedef: paylaşımlı hosting (DirectAdmin) — **SSH/Composer/Node yok**, `vendor/` CI'da kurulup yüklenir. Cron en sık 15 dk.
 - Zaman damgaları UTC; "gün" hesapları kullanıcının saat dilimindeki yerel tarihe göre (varsayılan `Europe/Istanbul`).
 
@@ -50,5 +50,5 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 
 ## Yol haritası (SPEC §15)
 v0.0.0 iskelet ✔ · v0.1.0 router, DB, geçişler, kurulum sihirbazı, şifre+PIN, CSRF ✔ · v0.2.0 ilaç kataloğu + Bugün ekranı ✔
-· v0.3.0 doz planı, takvim ✔ · v0.4.0 kutu/tedarik ✔ · v0.5.0 tahliller · v0.6.0 push/cron · v0.7.0 doktor/PDF/paylaşım
+· v0.3.0 doz planı, takvim ✔ · v0.4.0 kutu/tedarik ✔ · v0.5.0 tahliller ✔ · v0.6.0 push/cron · v0.7.0 doktor/PDF/paylaşım
 · v0.8.0 yedekleme, tema · v0.9.0 dil, PWA cilası, güvenlik · v1.0.0 belgeler ve release.
