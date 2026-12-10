@@ -54,4 +54,26 @@ final class DeviceRepository
             [$userId]
         );
     }
+
+    /** Forgets one of the user's devices. */
+    public function revokeForUser(int $userId, int $id): bool
+    {
+        $now = Database::now();
+
+        return $this->db->execute(
+            'UPDATE devices SET revoked_at = ?, updated_at = ? WHERE id = ? AND user_id = ? AND revoked_at IS NULL',
+            [$now, $now, $id, $userId]
+        ) > 0;
+    }
+
+    /** Forgets every device of the user except one (e.g. after a password change). */
+    public function revokeOthers(int $userId, ?int $exceptId): int
+    {
+        $now = Database::now();
+
+        return $this->db->execute(
+            'UPDATE devices SET revoked_at = ?, updated_at = ? WHERE user_id = ? AND revoked_at IS NULL AND id <> ?',
+            [$now, $now, $userId, $exceptId ?? 0]
+        );
+    }
 }
