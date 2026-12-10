@@ -6,10 +6,12 @@ use App\Controllers\AppointmentController;
 use App\Controllers\AuthController;
 use App\Controllers\CalendarController;
 use App\Controllers\CronController;
+use App\Controllers\DoctorController;
 use App\Controllers\LabController;
 use App\Controllers\MedicationController;
 use App\Controllers\NotificationController;
 use App\Controllers\SettingsController;
+use App\Controllers\ShareController;
 use App\Controllers\ShortcutController;
 use App\Controllers\SupplyController;
 use App\Controllers\TodayController;
@@ -73,6 +75,12 @@ return static function (Router $r): void {
     $r->post('/labs/weight', [LabController::class, 'addWeight']);
     $r->post('/labs/weight/{id}/delete', [LabController::class, 'deleteWeight']);
 
+    // F27–F29 — doctor view, PDF report, share links.
+    $r->get('/doctor', [DoctorController::class, 'index']);
+    $r->get('/doctor/report', [DoctorController::class, 'report']);
+    $r->post('/doctor/share', [DoctorController::class, 'share']);
+    $r->post('/doctor/share/{id}/revoke', [DoctorController::class, 'revoke']);
+
     // F09 — next lab test and doctor appointments.
     $r->get('/appointments', [AppointmentController::class, 'index']);
     $r->post('/appointments', [AppointmentController::class, 'add']);
@@ -99,6 +107,10 @@ return static function (Router $r): void {
     $r->post('/logout', [AuthController::class, 'logout']);
 
     // Web-cron entry for hosts that can only call URLs (token-authenticated, SPEC §9.2).
+    // F29 — read-only doctor view behind a time-limited link (token-authenticated, SPEC §10.4).
+    $r->get('/s/{token}', [ShareController::class, 'show'], ['access' => 'public', 'csrf' => false]);
+    $r->get('/s/{token}/file/{id}', [ShareController::class, 'file'], ['access' => 'public', 'csrf' => false]);
+
     // F08 — read-only status for the iPhone Shortcuts automation (token-authenticated, SPEC §9.3).
     $r->get('/api/shortcut/status', [ShortcutController::class, 'status'], ['access' => 'public', 'csrf' => false]);
     $r->get('/cron/run', [CronController::class, 'run'], ['access' => 'public', 'csrf' => false]);

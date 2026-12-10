@@ -123,3 +123,4 @@ use App\Support\Csrf;
   </details>
 </section>
 <script type="module" src="<?= e(asset('js/push.js')) ?>"></script>
+<script type="module" src="<?= e(asset('js/copy.js')) ?>"></script>

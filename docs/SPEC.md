@@ -235,16 +235,19 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 **F27 — Doktor sayfası**
 - Tek ekranda: güncel ilaç ve doz + başlangıç tarihi, doz değişikliği geçmişi, seçili dönem (varsayılan son 90 gün) düzenlilik / atlanan gün / en uzun kesinti, son tahliller ve belgeleri, kilo eğilimi, yaklaşan tahlil/randevu.
 - Muayenede telefondan göstermek için tasarlanmıştır (büyük, okunaklı).
+- *(v0.7.0)* Alt menüdeki "Doktor" sekmesi `/doctor`. Dönem seçimi 30 / 90 / 180 / 365 gün (varsayılan 90). Tahlil bölümünde sonucu olan her görünür test için son değer, referans, ölçüm sayısı ve (2+ ölçümde) Tahliller ekranındaki grafik + doz şeridi gösterilir. Belgeler son 10 dosyadır. PDF ve paylaşım işlemleri sayfanın üstündeki "Doktora göster" kartında katlanır bölümlerdir. Uygulama değerleri yorumlamaz.
 
 **F28 — PDF rapor**
 - Seçilen tarih aralığı için PDF: kimlik bölümü (kullanıcının girdiği ad — isteğe bağlı), ilaç/doz ve değişiklikler, günlük doz tablosu, düzenlilik özeti, tahlil tabloları ve grafikleri, kilo, altbilgide "BKtiroid · by BKroboTech" ve sorumluluk notu.
 - Seçilen dilde üretilir. İndirilebilir ve paylaşılabilir (iOS paylaşım menüsü ile WhatsApp vb.).
+- *(v0.7.0)* dompdf ile sunucuda üretilir; yazı tipi pakete gömülü DejaVu Sans (Türkçe/Almanca karakterler), uzak kaynak kapalı. Renkler `tokens.css`'in açık tema değerlerinden okunur. Aralık en fazla 366 gün, bitiş en geç bugün; varsayılan son 90 gün. Ad olarak hesaptaki ad kullanılır (boşsa yazılmaz). Tahlil ve kilo tablolarında yalnızca aralıktaki ölçümler, grafikte tüm geçmiş yer alır. Günlük tablo yeniden eskiye sıralıdır.
 
 **F29 — Süreli paylaşım linki**
 - "Doktorla paylaş" → rastgele, tahmin edilemez bir link üretir (ör. `/s/AbC…`), geçerlilik süresi seçilir (1 / 7 / 30 gün; varsayılan 7).
 - Link **salt okunur** Doktor sayfası görünümünü açar; PIN gerekmez; uygulamanın geri kalanına erişim yoktur.
 - Süre dolunca otomatik kapanır; kullanıcı istediği an **iptal edebilir**. Aktif linkler Doktor sayfasında listelenir.
 - Ayrıntılı güvenlik kuralları: Bölüm 10.4.
+- *(v0.7.0)* Link oluşturulduğunda **yalnızca bir kez** gösterilir (yalnızca hash saklandığı için sonradan görüntülenemez); kopyala ve destekleyen cihazlarda paylaş düğmesi. Paylaşım görünümü hastanın dilinde açılır, dönem seçimi yapılabilir; formlar ve uygulama bağlantıları yoktur.
 
 ### H. Güvenlik, yedek ve düzen
 **F30 — Giriş: şifre + PIN**
@@ -524,6 +527,7 @@ Metinler dil dosyalarından gelir; ilaç adı, doz ve sayılar değişkendir.
 - `noindex, nofollow`, önbelleğe alınmaz.
 - Süre dolunca / iptal edilince 410 yanıtı ve açıklama sayfası.
 - Açılma sayısı ve son açılma zamanı kullanıcıya gösterilir.
+- *(v0.7.0)* Token 192 bit (base64url, 32 karakter), saklanan değer SHA-256 hash'idir. Belge istekleri açılma sayısına eklenmez. Yanıtlar `X-Robots-Tag: noindex, nofollow`, `Cache-Control: no-store, private`, `Referrer-Policy: no-referrer` taşır. Geçersiz token 404, süresi dolmuş/iptal edilmiş link 410 verir. Bitişinden 90 gün geçen link kayıtları cron'da silinir.
 
 ### 10.5 Gizli bilgiler ve depo hijyeni
 - **Hiçbir şifre, anahtar, alan adı veya kişisel veri koda / depoya yazılmaz.** `config/config.php`, `storage/`, `.env` `.gitignore`'dadır.

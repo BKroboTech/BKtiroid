@@ -52,34 +52,11 @@ final class MedicationController
             'effective_from' => is_array($old) ? $old['from'] : $today,
             'plan_note' => is_array($old) ? $old['note'] : '',
             'today' => $today,
-            'events' => self::timeline((int) $user['id'], $db),
+            'events' => \App\Services\MedicationTimeline::events((int) $user['id'], $db),
             'flash' => Session::flash('medication'),
             'error' => Session::flash('medication_error'),
             'nav' => 'settings',
         ]));
-    }
-
-    /**
-     * Change events, newest first. Plans saved before the timeline existed (v0.2.0) get
-     * a start entry built from the earliest plan.
-     *
-     * @return list<array<string, mixed>>
-     */
-    private static function timeline(int $userId, \App\Support\Database $db): array
-    {
-        $events = (new ChangeEventRepository($db))->all($userId);
-        foreach ($events as $ev) {
-            if ($ev['type'] === ChangeEventRepository::PLAN && $ev['old'] === null) {
-                return $events;
-            }
-        }
-        $plans = (new DosePlanRepository($db))->all($userId);
-        if ($plans !== []) {
-            $first = $plans[0];
-            $events[] = ['type' => ChangeEventRepository::PLAN, 'event_date' => $first->effectiveFrom, 'old' => null, 'new' => $first->summary(), 'note' => $first->note];
-        }
-
-        return $events;
     }
 
     /**
