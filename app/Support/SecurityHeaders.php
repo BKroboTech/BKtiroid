@@ -25,8 +25,10 @@ final class SecurityHeaders
 
     public static function apply(Response $response, bool $https): Response
     {
+        if ($response->header('Content-Security-Policy') === null) {
+            $response = $response->withHeader('Content-Security-Policy', self::CSP);
+        }
         $response = $response
-            ->withHeader('Content-Security-Policy', self::CSP)
             ->withHeader('X-Content-Type-Options', 'nosniff')
             ->withHeader('X-Frame-Options', 'DENY')
             ->withHeader('Referrer-Policy', 'no-referrer')

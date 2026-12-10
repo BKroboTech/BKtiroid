@@ -100,3 +100,27 @@ if (!function_exists('money')) {
         return t('money.format', ['symbol' => $symbols[$currency] ?? $currency, 'amount' => $value]);
     }
 }
+
+if (!function_exists('lab_name')) {
+    /**
+     * Display name of a lab test: catalog tests from the lang file, custom tests as typed.
+     *
+     * @param array<string, mixed> $test
+     */
+    function lab_name(array $test, bool $short = false): string
+    {
+        if (($test['code'] ?? null) !== null) {
+            return t(($short ? 'lab.test_short.' : 'lab.test.') . $test['code']);
+        }
+
+        return (string) ($test['name'] ?? '');
+    }
+}
+
+if (!function_exists('num')) {
+    /** Number with the language's decimal separator, trailing zeros removed: 4.80 → "4,8". */
+    function num(float $value, int $decimals = 2): string
+    {
+        return \App\Services\LabRules::format($value, $decimals, t('number.decimal'));
+    }
+}

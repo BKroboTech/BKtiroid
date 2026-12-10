@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Controllers\AuthController;
 use App\Controllers\CalendarController;
 use App\Controllers\CronController;
+use App\Controllers\LabController;
 use App\Controllers\MedicationController;
 use App\Controllers\SettingsController;
 use App\Controllers\SupplyController;
@@ -49,6 +50,24 @@ return static function (Router $r): void {
     $r->post('/supply/stock', [SupplyController::class, 'saveStock']);
     $r->get('/supply/prescription', [SupplyController::class, 'prescriptionForm']);
     $r->post('/supply/prescription', [SupplyController::class, 'savePrescription']);
+
+    // F14–F19 — lab results, documents, chart with dose strip, weight.
+    $r->get('/labs', [LabController::class, 'index']);
+    $r->get('/labs/add', [LabController::class, 'addForm']);
+    $r->post('/labs/add', [LabController::class, 'add']);
+    $r->get('/labs/session/{id}', [LabController::class, 'session']);
+    $r->post('/labs/session/{id}', [LabController::class, 'updateSession']);
+    $r->post('/labs/session/{id}/delete', [LabController::class, 'deleteSession']);
+    $r->post('/labs/session/{id}/results', [LabController::class, 'addResults']);
+    $r->post('/labs/session/{id}/files', [LabController::class, 'addFile']);
+    $r->post('/labs/result/{id}/delete', [LabController::class, 'deleteResult']);
+    $r->get('/labs/file/{id}', [LabController::class, 'download']);
+    $r->post('/labs/file/{id}/delete', [LabController::class, 'deleteFile']);
+    $r->get('/labs/tests', [LabController::class, 'testsForm']);
+    $r->post('/labs/tests', [LabController::class, 'addTest']);
+    $r->post('/labs/tests/{id}/toggle', [LabController::class, 'toggleTest']);
+    $r->post('/labs/weight', [LabController::class, 'addWeight']);
+    $r->post('/labs/weight/{id}/delete', [LabController::class, 'deleteWeight']);
 
     $r->get('/settings', [SettingsController::class, 'index']);
 
