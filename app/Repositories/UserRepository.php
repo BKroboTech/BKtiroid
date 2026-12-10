@@ -24,6 +24,12 @@ final class UserRepository
         return $this->db->first('SELECT * FROM users WHERE email = ?', [self::normalizeEmail($email)]);
     }
 
+    /** @return list<int> */
+    public function ids(): array
+    {
+        return array_map('intval', array_column($this->db->all('SELECT id FROM users ORDER BY id'), 'id'));
+    }
+
     public function count(): int
     {
         return (int) $this->db->scalar('SELECT COUNT(*) FROM users');
