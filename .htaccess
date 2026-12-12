@@ -13,7 +13,7 @@ Options -Indexes -MultiViews
     # install/ holds the wizard's code (its pages are /install and /setup/{n})
     RewriteRule ^install/ - [F,L]
     RewriteRule (^|/)\. - [F,L]
-    RewriteRule ^(composer\.(json|lock)|VERSION|CHANGELOG\.md|README\.md|CLAUDE\.md|LICENSE|phpunit\.xml\.dist)$ - [F,L]
+    RewriteRule ^(composer\.(json|lock)|VERSION|CHANGELOG\.md|README\.md|CLAUDE\.md|LICENSE|SECURITY\.md|phpunit\.xml\.dist)$ - [F,L]
 
     # Forward everything else into public/
     RewriteCond %{REQUEST_URI} !^/public/
