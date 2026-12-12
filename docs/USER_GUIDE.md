@@ -59,18 +59,53 @@ Bildirim izni reddedildiyse telefonun veya tarayıcının ayarlarından açmanı
 ## 5. iPhone Kestirmeler ile sesli son uyarı
 
 Web bildirimleri sessiz kalabilir; iPhone'da son uyarı için **Kestirmeler** otomasyonu kurabilirsiniz.
-Uygulama yalnızca "bugün alındı mı" bilgisini veren kişisel bir durum adresi üretir; adres kişisel veri içermez.
+Telefon her gün son uyarı saatinde BKtiroid'e "bugün kaydedildi mi?" diye sorar; kayıt yoksa sesli uyarı verir.
+Uygulama bunun için yalnızca "bugün alındı mı" bilgisini veren kişisel bir durum adresi üretir; adres kişisel veri içermez.
 
-1. Ayarlar › Hatırlatma ve bildirimler › **Durum adresi oluştur**. Adres yalnızca bir kez gösterilir: **Kopyala**.
-2. **Kestirmeler** uygulamasında: **Otomasyon › Yeni Otomasyon › Günün Saati**.
-3. Saati son uyarı saatiniz yapın, **Her gün** ve **Hemen çalıştır**'ı seçin.
-4. **URL'nin İçeriğini Al** eylemini ekleyin ve durum adresini yapıştırın.
-5. **Sözlük Değerini Al** ekleyin; anahtar: `taken`.
-6. **Eğer** ekleyin: değer `0` ya da `false` ise.
-7. Eğer bloğunun içine **Ses Çal**, **Uyarı Göster** veya **Metni Seslendir** ekleyin.
+Kurulum yaklaşık 5 dakika sürer. Eylem adları iOS sürümüne göre biraz farklı olabilir; aşağıdakiler Türkçe iOS 18 / 26 adlarıdır.
 
-Adres ele geçerse **Yeniden oluştur** ile eskisini geçersiz kılın ve Kestirmeler'deki adresi güncelleyin.
-Ayrıntılı ve güncel adımlar uygulamada aynı sayfadaki "Kestirmeler'de nasıl kurulur?" bölümündedir.
+**Durum adresini alın**
+
+1. BKtiroid › Ayarlar › Hatırlatma ve bildirimler › **Durum adresi oluştur** › **Kopyala**.
+   Adres yalnızca bir kez gösterilir; kaybederseniz **Yeniden oluştur** ile yenisini alın.
+
+**Otomasyonu oluşturun** (Kestirmeler uygulaması)
+
+2. **Otomasyon** sekmesi › **+** › **Günün Saati**. Saat: son uyarı saatiniz · **Her Gün** · **Hemen Çalıştır** · **Bildir** kapalı.
+   **İleri** › **Yeni Boş Otomasyon**.
+3. Alttaki arama kutusundan **URL'nin İçeriğini Al** ekleyin. Mavi **URL** yazısına dokunup durum adresini yapıştırın.
+4. **Sözlük Değerini Al** ekleyin. Mavi **Anahtar** yazısına dokunup `taken` yazın.
+5. **Eğer** ekleyin. Koşuldaki turuncu **Sözlük Değeri** kutusuna dokunun › **Tür** › **Boole**.
+   Koşul "eşittir Evet" olur; **Evet**'e dokunup **Hayır** yapın. (**+** veya "Koşul Ekle" gerekmez.)
+6. **Ses Düzeyini Ayarla** (ör. %100) ve **Metni Seslendir** ekleyin. Yeni eylemler en alta eklenir:
+   ikisini de basılı tutup **Eğer** ile **Aksi Hâlde** arasına sürükleyin (içeri girintili görünür).
+7. Seslendir'e kendiliğinden gelen turuncu kutuya dokunun › **Değişkeni Sil**. Yerine düz metin yazın, örneğin:
+   `İlacını henüz almadın! ... İlacını henüz almadın! ... İlacını henüz almadın!` (`...` kısa duraklama verir).
+
+Bitmiş hali:
+
+```
+URL'nin İçeriğini Al   (https://…/api/shortcut/status?t=…)
+Sözlük Değerini Al     taken
+Eğer  Sözlük Değeri  eşittir  Hayır
+      Ses Düzeyini Ayarla   %100
+      Metni Seslendir       İlacını henüz almadın! …
+Aksi Hâlde
+Son Eğer
+```
+
+**Deneyin:** alttaki **▶** ile çalıştırın. O gün doz kaydı yoksa telefon konuşur, varsa sessiz kalır.
+İlk çalışmada bağlantı izni sorulursa **Her Zaman İzin Ver** deyin.
+
+**İpuçları**
+
+- Turuncu değişken kutularında **Yeniden Adlandır**'ı kullanmayın; yalnızca adını değiştirir, değeri değil.
+- Ses gelmiyor veya çok kısıksa: **Ses Düzeyini Ayarla** eylemini kontrol edin; telefon bir Bluetooth kulaklığa, saate veya
+  araca bağlıysa ses oraya gider.
+- **Metni Seslendir** medya sesiyle çalar; sessiz modda ve Odak/Rahatsız Etme açıkken de genellikle duyulur.
+  Kendi telefonunuzda sessiz moddayken **▶** ile bir kez deneyin.
+- Telefon kapalıysa veya internet yoksa uyarı çıkmaz.
+- Adres ele geçerse **Yeniden oluştur** ile eskisini geçersiz kılın ve Kestirmeler'deki adresi güncelleyin.
 
 ## 6. Takvim ve geçmiş
 
