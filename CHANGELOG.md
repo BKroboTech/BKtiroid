@@ -7,6 +7,19 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [1.0.1] - 2026-12-12
+
+Depo herkese açıldı; belgeler gerçek kurulum deneyimiyle tamamlandı.
+
+### Eklendi
+- `SECURITY.md` (TR / EN / DE): güvenlik açığı bildirimi için iletişim ve kurallar.
+- README: "Kimler için?" ve "Ne kazandırır?" bölümleri (üç dilde), iletişim tablosu (info@bahadirkondur.com, GitHub Issues), rozetler.
+- Kurulum rehberi: CloudLinux PHP Selector için `nd_pdo_mysql` notu, cron'u ilk günlerde log dosyasıyla doğrulama ipucu, "Destek ve iletişim" bölümü, iki yeni sorun giderme satırı.
+- `composer.json`: `support` bilgileri.
+
+### Değişti
+- Kullanım rehberi ve uygulamadaki Kestirmeler adımları gerçek iPhone kurulumuna göre yeniden yazıldı: değeri **Boole** türüne çevirme, "eşittir Hayır" koşulu, ses düzeyini ayarlama, Seslendir'deki değişkeni silme.
+
 ## [1.0.0] - 2026-12-10
 
 İlk kararlı sürüm. Geliştiricinin kendi paylaşımlı hostinginde (DirectAdmin) kurulum rehberi izlenerek kuruldu ve denendi.
@@ -210,7 +223,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.7.0...v0.8.0

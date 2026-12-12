@@ -8,6 +8,12 @@
             "name": "Bahadır KONDUR"
         }
     ],
+    "support": {
+        "email": "info@bahadirkondur.com",
+        "issues": "https://github.com/BKroboTech/BKtiroid/issues",
+        "source": "https://github.com/BKroboTech/BKtiroid",
+        "security": "https://github.com/BKroboTech/BKtiroid/blob/main/SECURITY.md"
+    },
     "require": {
         "php": ">=8.2",
         "ext-json": "*",

@@ -22,6 +22,9 @@ Fehlt eine empfohlene Erweiterung, läuft die Installation trotzdem durch, aber 
 `curl`/`gmp` → Benachrichtigungen, `zip` → Sicherungen, `gd`/`imagick` → Fotobefunde und PDF-Diagramme.
 Der erste Schritt des Assistenten zeigt alles grün, orange oder rot an.
 
+> **Bei Hostern mit CloudLinux „PHP Selector"** (Seite „PHP-Version wählen" in DirectAdmin/cPanel) **`nd_pdo_mysql`**
+> statt `pdo_mysql` anhaken; beide zusammen gehen nicht („conflicting"). Dasselbe gilt für `mysqli` → `nd_mysqli`.
+
 ## 2. Paket herunterladen
 
 Lade `bktiroid-vX.Y.Z.zip` der neuesten Version von der **Releases**-Seite auf GitHub herunter.
@@ -97,6 +100,15 @@ Zur Kontrolle: Kommt die Erinnerung nach der eingestellten Zeit an? Führst du d
 (z. B. „Jetzt ausführen" im Panel), beginnt die Ausgabe mit `ok sent=…`.
 Die Schaltfläche „Testmitteilung senden" (Einstellungen › Erinnerungen und Mitteilungen) zeigt unabhängig von Cron, ob das Gerät Benachrichtigungen empfängt.
 
+**Tipp — Cron in den ersten Tagen prüfen.** Schreibe die Ausgabe statt nach `/dev/null` in eine Datei:
+
+```
+*/15 * * * * /usr/local/bin/php /home/BENUTZER/domains/tiroid.example.com/cron/run.php >> /home/BENUTZER/domains/tiroid.example.com/storage/logs/cron.log 2>&1
+```
+
+Nach 15–20 Minuten sollte `storage/logs/cron.log` Zeilen wie `ok sent=0 delivered=0 links_purged=0 backups=0` enthalten.
+Läuft es einige Tage problemlos, das Ende wieder auf `>/dev/null 2>&1` ändern und `cron.log` löschen.
+
 ## 9. Erste Schritte
 
 Öffne nach der Installation die Adresse auf dem Handy, melde dich an und folge „Erste Schritte" auf dem Heute-Bildschirm:
@@ -126,8 +138,18 @@ Wer aus der eigenen GitHub-Kopie veröffentlicht: `.github/workflows/deploy.yml`
 | Keine Benachrichtigungen | Cron läuft nicht, `curl`/`gmp` fehlt, oder auf dem iPhone wurde die App nicht zum Home-Bildschirm hinzugefügt (iOS 16.4+ nötig). |
 | Benachrichtigungen kommen spät | Cron läuft alle 15 Minuten; ein paar Minuten Verzögerung sind normal. |
 | Keine monatliche Sicherung | Keine E-Mail-Einstellungen, kein Sicherungspasswort, oder der Server kann keine verschlüsselten (AES-)ZIPs erzeugen. Siehe Hinweis unter Einstellungen › Datensicherung. |
+| `pdo_mysql` in der Umgebungsprüfung rot | Im CloudLinux-PHP-Selector `nd_pdo_mysql` statt `pdo_mysql` anhaken (siehe Abschnitt 1). |
+| Kein `cron.log` / Cron läuft nicht | Im Cron-Befehl den vollen PHP-Pfad verwenden (z. B. `/usr/local/bin/php`) und den Ordnerpfad aus Schritt 7 des Assistenten kopieren. |
 | PIN vergessen | Auf dem PIN-Bildschirm „PIN vergessen · mit Passwort anmelden" nutzen, dann unter Einstellungen › Sicherheit eine neue PIN setzen. |
 | Passwort vergessen | v1.0 hat keine Passwort-Zurücksetzung. Bewahre das Passwort in einem Passwortmanager auf. Zum Ändern ist ebenfalls das aktuelle Passwort nötig; für Hilfe ein Issue im Repository eröffnen. |
 
 Fehlerprotokolle liegen in `storage/logs/app-YYYY-MM-DD.log`; E-Mail-Adressen und Datenbankwerte werden vor dem Schreiben maskiert.
 Achte trotzdem darauf, beim Melden eines Problems keine persönlichen Daten weiterzugeben.
+
+## 12. Hilfe und Kontakt
+
+- **Fehlermeldungen und Vorschläge:** die Seite [Issues](https://github.com/BKroboTech/BKtiroid/issues) auf GitHub.
+- **Sicherheitslücken:** kein öffentliches Issue eröffnen; an die Adresse in [SECURITY.md](../SECURITY.md) schreiben.
+- **Andere Fragen:** [info@bahadirkondur.com](mailto:info@bahadirkondur.com)
+
+Schicke in keiner Nachricht Gesundheitsdaten, Passwörter, den Inhalt von `config/config.php` oder deine Cron-/Status-Adressen.

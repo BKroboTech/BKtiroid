@@ -22,6 +22,9 @@ If a recommended extension is missing the installation still completes, but that
 `curl`/`gmp` → notifications, `zip` → backups, `gd`/`imagick` → photo documents and PDF charts.
 The first wizard step shows each of them in green, orange or red.
 
+> **On hosts with CloudLinux "PHP Selector"** (the "Select PHP version" page in DirectAdmin/cPanel) tick **`nd_pdo_mysql`**
+> instead of `pdo_mysql`; the two cannot be selected together ("conflicting"). The same applies to `mysqli` → `nd_mysqli`.
+
 ## 2. Download the package
 
 Download `bktiroid-vX.Y.Z.zip` of the latest version from the **Releases** page on GitHub.
@@ -98,6 +101,15 @@ To check that it works, see whether the reminder arrives after the reminder time
 (e.g. a "Run now" button in the panel), its output starts with `ok sent=…`.
 The "Send a test notification" button (Settings › Reminders and notifications) shows whether the device receives notifications, independent of cron.
 
+**Tip — verify cron during the first days.** Write the output to a file instead of `/dev/null`:
+
+```
+*/15 * * * * /usr/local/bin/php /home/USER/domains/tiroid.example.com/cron/run.php >> /home/USER/domains/tiroid.example.com/storage/logs/cron.log 2>&1
+```
+
+After 15–20 minutes `storage/logs/cron.log` should contain lines like `ok sent=0 delivered=0 links_purged=0 backups=0`.
+Once it has run fine for a few days, change the end back to `>/dev/null 2>&1` and delete `cron.log`.
+
 ## 9. First use
 
 After the installation, open the address on your phone, sign in and follow "Getting started" on the Today screen:
@@ -123,6 +135,8 @@ If you deploy from your own GitHub copy, `.github/workflows/deploy.yml` uploads 
 | Blank page / error 500 | PHP is older than 8.2. Upgrade PHP in the panel. Details: `storage/logs/` |
 | "404" or no CSS | `mod_rewrite` is off, or `.htaccess` was not uploaded (hidden file). Show hidden files in your FTP program. |
 | `/install` or a page shows "403 Forbidden" | The host's firewall (ModSecurity/Imunify) may block some URLs. This is why the wizard uses `/setup/1` … for its steps. If another page shows 403, ask your host which rule blocks it for this domain. |
+| `pdo_mysql` is red in the environment check | In CloudLinux PHP Selector tick `nd_pdo_mysql` instead of `pdo_mysql` (see section 1). |
+| No `cron.log` / cron does not run | Use the full PHP path in the cron command (e.g. `/usr/local/bin/php`) and copy the folder path from wizard step 7. |
 | The wizard keeps coming back | `config/` is not writable; `config.php` and `install.lock` could not be written. |
 | No notifications | Cron is not running, `curl`/`gmp` is missing, or on iPhone the app was not added to the home screen (iOS 16.4+ needed). |
 | Notifications are late | Cron runs every 15 minutes; a few minutes of delay is normal. |
@@ -132,3 +146,11 @@ If you deploy from your own GitHub copy, `.github/workflows/deploy.yml` uploads 
 
 Error logs are in `storage/logs/app-YYYY-MM-DD.log`; e-mail addresses and database values are masked before they are written.
 Still make sure you share no personal data when reporting a problem.
+
+## 12. Support and contact
+
+- **Bug reports and ideas:** the [Issues](https://github.com/BKroboTech/BKtiroid/issues) page on GitHub.
+- **Security vulnerabilities:** do not open a public issue; write to the address in [SECURITY.md](../SECURITY.md).
+- **Other questions:** [info@bahadirkondur.com](mailto:info@bahadirkondur.com)
+
+Never include health data, passwords, the contents of `config/config.php` or your cron/status URLs in any message.
