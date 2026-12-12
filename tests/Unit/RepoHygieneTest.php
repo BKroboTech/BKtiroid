@@ -13,6 +13,9 @@ use PHPUnit\Framework\TestCase;
 final class RepoHygieneTest extends TestCase
 {
     private const ALLOWED_MAIL = '/@(([a-z0-9-]+\.)*example\.(com|org|net)|[a-z0-9.-]+\.test|users\.noreply\.github\.com|anthropic\.com)$/i';
+
+    /** The project's published contact address (README, SECURITY.md, docs). No other real address may appear. */
+    private const PUBLIC_CONTACT = 'info@bahadirkondur.com';
     private const SKIP = '#^(composer\.lock|public/assets/(fonts|icons|brand|vendor)/)#';
 
     /** @return list<string> */
@@ -59,7 +62,7 @@ final class RepoHygieneTest extends TestCase
             }
             if (preg_match_all('/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/', $text, $m)) {
                 foreach (array_unique($m[0]) as $mail) {
-                    if (!preg_match(self::ALLOWED_MAIL, $mail) && !preg_match('/^[a-z0-9-]+@[0-9.]+$/i', $mail)) {
+                    if (strcasecmp($mail, self::PUBLIC_CONTACT) !== 0 && !preg_match(self::ALLOWED_MAIL, $mail) && !preg_match('/^[a-z0-9-]+@[0-9.]+$/i', $mail)) {
                         $problems[] = $f . ': e-mail address ' . $mail;
                     }
                 }
