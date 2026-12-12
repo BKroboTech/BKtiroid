@@ -7,7 +7,9 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
-Depoyu herkese açmaya hazırlık.
+## [1.0.1] - 2026-12-12
+
+Depo herkese açıldı; belgeler gerçek kurulum deneyimiyle tamamlandı.
 
 ### Eklendi
 - `SECURITY.md` (TR / EN / DE): güvenlik açığı bildirimi için iletişim ve kurallar.
@@ -221,7 +223,8 @@ Depoyu herkese açmaya hazırlık.
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.7.0...v0.8.0
