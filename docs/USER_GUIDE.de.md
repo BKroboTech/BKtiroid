@@ -60,18 +60,52 @@ Hast du die Berechtigung abgelehnt, schalte sie in den Einstellungen des Handys 
 ## 5. Gesprochene letzte Warnung mit iPhone-Kurzbefehlen
 
 Web-Mitteilungen können stumm bleiben; auf dem iPhone lässt sich für die letzte Warnung eine **Kurzbefehle**-Automation einrichten.
-Die App erzeugt eine persönliche Status-Adresse, die nur meldet, ob die heutige Dosis genommen wurde; sie enthält keine persönlichen Daten.
+Jeden Tag zur Zeit der letzten Warnung fragt das iPhone bei BKtiroid nach, ob die heutige Einnahme erfasst ist, und spricht sonst eine Warnung.
+Dafür erzeugt die App eine persönliche Status-Adresse, die nur meldet, ob die heutige Dosis genommen wurde; sie enthält keine persönlichen Daten.
 
-1. Einstellungen › Erinnerungen und Mitteilungen › **Status-Adresse erstellen**. Sie wird nur einmal gezeigt: **Kopieren**.
-2. In der App **Kurzbefehle**: **Automation › Neue Automation › Tageszeit**.
-3. Stelle die Zeit der letzten Warnung ein, wähle **Täglich** und **Sofort ausführen**.
-4. Füge **Inhalte von URL abrufen** hinzu und füge die Status-Adresse ein.
-5. Füge **Wörterbuchwert abrufen** mit dem Schlüssel `taken` hinzu.
-6. Füge **Wenn** hinzu: Wert ist `0` oder `false`.
-7. Füge im Wenn-Block **Ton abspielen**, **Warnung anzeigen** oder **Text sprechen** hinzu.
+Die Einrichtung dauert etwa 5 Minuten. Die Namen der Aktionen können je nach iOS-Version leicht abweichen.
 
-Gerät die Adresse in falsche Hände, mache sie mit **Neu erstellen** ungültig und aktualisiere sie in Kurzbefehle.
-Dieselben Schritte zeigt die App auf dieser Seite unter „So richtest du es in Kurzbefehle ein".
+**Status-Adresse holen**
+
+1. BKtiroid › Einstellungen › Erinnerungen und Mitteilungen › **Status-Adresse erstellen** › **Kopieren**.
+   Sie wird nur einmal gezeigt; geht sie verloren, mit **Neu erstellen** eine neue holen.
+
+**Automation anlegen** (App Kurzbefehle)
+
+2. Tab **Automation** › **+** › **Tageszeit**. Zeit: deine letzte Warnung · **Täglich** · **Sofort ausführen** · **Bei Ausführung mitteilen** aus.
+   **Weiter** › **Neue leere Automation**.
+3. Über das Suchfeld unten **Inhalte von URL abrufen** hinzufügen. Auf das blaue **URL** tippen und die Status-Adresse einfügen.
+4. **Wörterbuchwert abrufen** hinzufügen. Auf das blaue **Schlüssel** tippen und `taken` eingeben.
+5. **Wenn** hinzufügen. In der Bedingung auf den orangefarbenen **Wörterbuchwert** tippen › **Typ** › **Boolesch**.
+   Bedingung auf **ist** und Wert auf **Nein** (Falsch) setzen. Weitere Bedingungen sind nicht nötig.
+6. **Lautstärke festlegen** (z. B. 100 %) und **Text sprechen** hinzufügen. Neue Aktionen landen ganz unten:
+   beide gedrückt halten und zwischen **Wenn** und **Sonst** ziehen (sie erscheinen eingerückt).
+7. Auf die orangefarbene Variable tippen, die „Text sprechen" automatisch eingesetzt hat, und sie entfernen (**Variable löschen**).
+   Stattdessen normalen Text schreiben, z. B. `Du hast dein Medikament noch nicht genommen! ... Du hast dein Medikament noch nicht genommen!`
+
+Ergebnis:
+
+```
+Inhalte von URL abrufen   (https://…/api/shortcut/status?t=…)
+Wörterbuchwert abrufen    taken
+Wenn  Wörterbuchwert  ist  Nein
+      Lautstärke festlegen   100 %
+      Text sprechen          Du hast dein Medikament noch nicht genommen! …
+Sonst
+Ende Wenn
+```
+
+**Testen** mit **▶** unten. Ist heute keine Einnahme erfasst, spricht das iPhone; sonst bleibt es still.
+Fragt iOS nach der Erlaubnis zu verbinden, **Immer erlauben** wählen.
+
+**Tipps**
+
+- Bei den orangefarbenen Variablen nicht **Umbenennen** verwenden; das ändert nur den Namen, nicht den Wert.
+- Kein oder sehr leiser Ton: **Lautstärke festlegen** prüfen; ist das iPhone mit Bluetooth-Kopfhörern, einer Uhr oder dem Auto verbunden, geht der Ton dorthin.
+- **Text sprechen** nutzt die Medienlautstärke und ist daher meist auch im Stummmodus und bei aktivem Fokus / Nicht stören zu hören.
+  Probiere es einmal mit **▶** im Stummmodus aus.
+- Ist das iPhone aus oder offline, gibt es keine Warnung.
+- Gerät die Adresse in falsche Hände, mache sie mit **Neu erstellen** ungültig und aktualisiere sie in Kurzbefehle.
 
 ## 6. Kalender und Verlauf
 

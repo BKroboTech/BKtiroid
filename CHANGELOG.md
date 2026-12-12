@@ -7,6 +7,17 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+Depoyu herkese açmaya hazırlık.
+
+### Eklendi
+- `SECURITY.md` (TR / EN / DE): güvenlik açığı bildirimi için iletişim ve kurallar.
+- README: "Kimler için?" ve "Ne kazandırır?" bölümleri (üç dilde), iletişim tablosu (info@bahadirkondur.com, GitHub Issues), rozetler.
+- Kurulum rehberi: CloudLinux PHP Selector için `nd_pdo_mysql` notu, cron'u ilk günlerde log dosyasıyla doğrulama ipucu, "Destek ve iletişim" bölümü, iki yeni sorun giderme satırı.
+- `composer.json`: `support` bilgileri.
+
+### Değişti
+- Kullanım rehberi ve uygulamadaki Kestirmeler adımları gerçek iPhone kurulumuna göre yeniden yazıldı: değeri **Boole** türüne çevirme, "eşittir Hayır" koşulu, ses düzeyini ayarlama, Seslendir'deki değişkeni silme.
+
 ## [1.0.0] - 2026-12-10
 
 İlk kararlı sürüm. Geliştiricinin kendi paylaşımlı hostinginde (DirectAdmin) kurulum rehberi izlenerek kuruldu ve denendi.

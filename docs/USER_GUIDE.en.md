@@ -60,18 +60,52 @@ If you denied the permission, turn it on again in the phone or browser settings.
 ## 5. Spoken final alert with iPhone Shortcuts
 
 Web notifications can stay silent; on iPhone you can set up a **Shortcuts** automation for the final alert.
-The app creates a personal status URL that only tells whether today's dose was taken; it contains no personal data.
+Every day at your final alert time the phone asks BKtiroid "was today's dose logged?" and speaks a warning if not.
+For this the app creates a personal status URL that only tells whether today's dose was taken; it contains no personal data.
 
-1. Settings › Reminders and notifications › **Create status URL**. It is shown only once: **Copy**.
-2. In the **Shortcuts** app: **Automation › New Automation › Time of Day**.
-3. Set your final alert time, choose **Daily** and **Run Immediately**.
-4. Add **Get Contents of URL** and paste the status URL.
-5. Add **Get Dictionary Value** with the key `taken`.
-6. Add **If**: the value is `0` or `false`.
-7. Inside the If block, add **Play Sound**, **Show Alert** or **Speak Text**.
+Setup takes about 5 minutes. Action names can differ slightly between iOS versions.
 
-If the URL leaks, use **Create a new one** to invalidate the old one and update it in Shortcuts.
-The app shows the same steps on that page under "How to set it up in Shortcuts".
+**Get the status URL**
+
+1. BKtiroid › Settings › Reminders and notifications › **Create status URL** › **Copy**.
+   It is shown only once; if you lose it, use **Create a new one**.
+
+**Build the automation** (Shortcuts app)
+
+2. **Automation** tab › **+** › **Time of Day**. Time: your final alert time · **Daily** · **Run Immediately** · **Notify When Run** off.
+   **Next** › **New Blank Automation**.
+3. Add **Get Contents of URL** from the search field at the bottom. Tap the blue **URL** and paste the status URL.
+4. Add **Get Dictionary Value**. Tap the blue **Key** and type `taken`.
+5. Add **If**. Tap the orange **Dictionary Value** in the condition › **Type** › **Boolean**.
+   Set the condition to **is** and the value to **No** (False). No extra conditions are needed.
+6. Add **Set Volume** (e.g. 100 %) and **Speak Text**. New actions are added at the bottom:
+   press and hold each one and drag it between **If** and **Otherwise** (it appears indented).
+7. Tap the orange variable that Speak Text filled in automatically and remove it (**Clear Variable** / delete).
+   Type plain text instead, e.g. `You have not taken your medication yet! ... You have not taken your medication yet!`
+
+Result:
+
+```
+Get Contents of URL    (https://…/api/shortcut/status?t=…)
+Get Dictionary Value   taken
+If  Dictionary Value  is  No
+      Set Volume        100 %
+      Speak Text        You have not taken your medication yet! …
+Otherwise
+End If
+```
+
+**Test it** with **▶** at the bottom. With no dose logged today the phone speaks; otherwise it stays silent.
+If iOS asks for permission to connect, choose **Always Allow**.
+
+**Tips**
+
+- Do not use **Rename** on the orange variables; it changes only the name, not the value.
+- No sound or very quiet: check **Set Volume**; if the phone is connected to Bluetooth headphones, a watch or a car, the sound goes there.
+- **Speak Text** uses the media volume, so it is usually audible in silent mode and with Focus / Do Not Disturb on.
+  Try it once with **▶** while your phone is in silent mode.
+- No alert if the phone is off or offline.
+- If the URL leaks, use **Create a new one** to invalidate the old one and update it in Shortcuts.
 
 ## 6. Calendar and history
 

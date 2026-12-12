@@ -22,6 +22,9 @@ SSH, Composer veya Node.js **gerekmez**: sürüm paketi gereken her şeyi (`vend
 `curl`/`gmp` → bildirimler, `zip` → yedekleme, `gd`/`imagick` → fotoğraf belgeleri ve PDF grafikleri.
 Sihirbazın ilk adımı hepsini yeşil/turuncu/kırmızı olarak gösterir.
 
+> **CloudLinux "PHP Selector" kullanan hostinglerde** (DirectAdmin/cPanel'de "PHP sürümü seç" sayfası) `pdo_mysql` yerine
+> **`nd_pdo_mysql`** işaretleyin; ikisi birlikte seçilemez ("conflicting" uyarısı). Aynısı `mysqli` → `nd_mysqli` için de geçerlidir.
+
 ## 2. Paketi indirin
 
 GitHub'daki **Releases** sayfasından son sürümün `bktiroid-vX.Y.Z.zip` dosyasını indirin.
@@ -99,6 +102,15 @@ Hosting yalnızca bir adres çağırabiliyorsa (veya harici bir cron hizmeti kul
 elle çalıştırırsanız (ör. panelin "Run now" düğmesi) çıktı `ok sent=…` ile başlar.
 "Test bildirimi gönder" düğmesi (Ayarlar › Hatırlatma ve bildirimler) cron'dan bağımsız olarak cihazın bildirim alıp almadığını gösterir.
 
+**İpucu — ilk günlerde cron'u doğrulayın.** Çıktıyı `/dev/null` yerine bir dosyaya yazdırın:
+
+```
+*/15 * * * * /usr/local/bin/php /home/KULLANICI/domains/tiroid.example.com/cron/run.php >> /home/KULLANICI/domains/tiroid.example.com/storage/logs/cron.log 2>&1
+```
+
+15–20 dakika sonra `storage/logs/cron.log` içinde `ok sent=0 delivered=0 links_purged=0 backups=0` gibi satırlar görmelisiniz.
+Birkaç gün sorunsuz çalışınca sonu yeniden `>/dev/null 2>&1` yapın ve `cron.log` dosyasını silin.
+
 ## 9. İlk kullanım
 
 Kurulumdan sonra telefonda adresi açın, giriş yapın ve Bugün ekranındaki "İlk adımlar"ı izleyin:
@@ -124,6 +136,8 @@ otomatik yükleme yapar (depo sırları: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASS
 | Beyaz sayfa / 500 hatası | PHP sürümü 8.2'den eski. Panelden PHP sürümünü yükseltin. Ayrıntı: `storage/logs/` |
 | "404" veya CSS yüklenmiyor | `mod_rewrite` kapalı ya da `.htaccess` yüklenmedi (gizli dosya). FTP programında gizli dosyaları gösterin. |
 | `/install` veya bir sayfa "403 Forbidden" veriyor | Hosting güvenlik duvarı (ModSecurity/Imunify) bazı adresleri engelliyor olabilir. Sihirbaz bu yüzden `/setup/1` … adreslerini kullanır. Başka bir sayfada 403 görürseniz hostinginizden o alan adı için engellenen kuralı sorun. |
+| Ortam kontrolünde `pdo_mysql` kırmızı | CloudLinux PHP Selector'da `pdo_mysql` yerine `nd_pdo_mysql` işaretleyin (bkz. 1. bölüm). |
+| `cron.log` oluşmuyor / cron çalışmıyor | Cron komutunda `php` yerine tam yolu yazın (ör. `/usr/local/bin/php`); klasör yolunu sihirbazın 7. adımından kopyalayın. |
 | Sihirbaz tekrar açılıyor | `config/` yazılabilir değil; `config.php` ve `install.lock` yazılamadı. |
 | Bildirim gelmiyor | Cron çalışmıyor, `curl`/`gmp` eksik, ya da iPhone'da uygulama ana ekrana eklenmedi (iOS 16.4+ gerekir). |
 | Bildirimler gecikiyor | Cron 15 dakikada bir çalışır; birkaç dakikalık gecikme normaldir. |
@@ -133,3 +147,11 @@ otomatik yükleme yapar (depo sırları: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASS
 
 Hata kayıtları `storage/logs/app-YYYY-MM-DD.log` dosyalarındadır; e-posta adresleri ve veritabanı değerleri
 kayıtlara yazılmadan önce maskelenir. Hata bildirirken yine de kişisel veri paylaşmadığınızdan emin olun.
+
+## 12. Destek ve iletişim
+
+- **Hata bildirimi ve öneriler:** GitHub'da [Issues](https://github.com/BKroboTech/BKtiroid/issues) sayfası.
+- **Güvenlik açığı:** herkese açık issue açmayın; [SECURITY.md](../SECURITY.md) dosyasındaki adrese yazın.
+- **Diğer sorular:** [info@bahadirkondur.com](mailto:info@bahadirkondur.com)
+
+Lütfen hiçbir mesajda sağlık verisi, şifre, `config/config.php` içeriği veya cron/durum adresi paylaşmayın.
