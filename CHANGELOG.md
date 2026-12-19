@@ -12,6 +12,9 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 ### Eklendi
 - `docs/GIT_WORKFLOW.md` (+ `.en.md`, `.de.md`): BKroboTech projeleri için ortak dal adı, commit, sürüm ve release notu düzeni.
 
+### Güvenlik
+- `guzzlehttp/guzzle` 7.19.1 ve `guzzlehttp/psr7` 2.13.8'e güncellendi (guzzle güvenlik duyurusu GHSA-jxpx-53gf-mvvw).
+
 ### Değişti
 - CLAUDE.md: dal adlandırma ortak standarda getirildi; tek resmî iletişim adresi gizlilik kuralının bilinçli istisnası olarak yazıldı.
 
