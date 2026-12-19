@@ -7,6 +7,14 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [1.0.2] - 2026-12-20
+
+### Eklendi
+- `docs/GIT_WORKFLOW.md` (+ `.en.md`, `.de.md`): BKroboTech projeleri için ortak dal adı, commit, sürüm ve release notu düzeni.
+
+### Değişti
+- CLAUDE.md: dal adlandırma ortak standarda getirildi; tek resmî iletişim adresi gizlilik kuralının bilinçli istisnası olarak yazıldı.
+
 ## [1.0.1] - 2026-12-12
 
 Depo herkese açıldı; belgeler gerçek kurulum deneyimiyle tamamlandı.
