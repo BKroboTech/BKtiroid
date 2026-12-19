@@ -83,7 +83,7 @@ kişisel bir ilaç ve tahlil defteridir. Reklam yok, abonelik yok, üyelik yok: 
 3. Kurulum sihirbazını izleyin ve cron satırını ekleyin.
 4. Telefonda adresi açıp ana ekrana ekleyin, bildirim izni verin.
 
-Adım adım anlatım: **[Kurulum rehberi](docs/INSTALL.md)** · **[Kullanım rehberi](docs/USER_GUIDE.md)** · [Değişiklikler](CHANGELOG.md)
+Adım adım anlatım: **[Kurulum rehberi](docs/INSTALL.md)** · **[Kullanım rehberi](docs/USER_GUIDE.md)** · [Değişiklikler](CHANGELOG.md) · [Git ve sürüm düzeni](docs/GIT_WORKFLOW.md)
 
 ### Gizlilik
 - Veriler yalnızca sizin sunucunuzda tutulur. Harici CDN, analitik veya izleme kodu yoktur; fontlar ve kütüphaneler yereldir.
@@ -123,7 +123,7 @@ No ads, no subscription, no account: **you install it on your own server, and yo
 **Requirements:** PHP ≥ 8.2, MySQL ≥ 5.7 / MariaDB ≥ 10.4, HTTPS, a cron job every 15 minutes. No SSH, Composer or Node.js needed.
 Download `bktiroid-vX.Y.Z.zip` from [Releases](https://github.com/BKroboTech/BKtiroid/releases/latest) (not "Download ZIP").
 
-**[Installation guide](docs/INSTALL.en.md)** · **[User guide](docs/USER_GUIDE.en.md)**
+**[Installation guide](docs/INSTALL.en.md)** · **[User guide](docs/USER_GUIDE.en.md)** · [Git workflow](docs/GIT_WORKFLOW.en.md)
 
 **Disclaimer:** BKtiroid gives no medical advice, never suggests a dose and does not interpret lab results. Dose and treatment decisions belong to your doctor.
 
@@ -157,7 +157,7 @@ Keine Werbung, kein Abo, kein Konto: **Du installierst es auf deinem eigenen Ser
 **Voraussetzungen:** PHP ≥ 8.2, MySQL ≥ 5.7 / MariaDB ≥ 10.4, HTTPS, ein Cron-Job alle 15 Minuten. Kein SSH, Composer oder Node.js nötig.
 `bktiroid-vX.Y.Z.zip` von [Releases](https://github.com/BKroboTech/BKtiroid/releases/latest) laden (nicht „Download ZIP").
 
-**[Installationsanleitung](docs/INSTALL.de.md)** · **[Bedienungsanleitung](docs/USER_GUIDE.de.md)**
+**[Installationsanleitung](docs/INSTALL.de.md)** · **[Bedienungsanleitung](docs/USER_GUIDE.de.md)** · [Git-Ablauf](docs/GIT_WORKFLOW.de.md)
 
 **Hinweis:** BKtiroid gibt keinen medizinischen Rat, schlägt nie eine Dosis vor und bewertet keine Laborwerte. Entscheidungen über Dosis und Behandlung trifft deine Ärztin oder dein Arzt.
 
