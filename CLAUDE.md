@@ -25,8 +25,8 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 ## Çalışma kuralları (SPEC §16)
 1. Belirsizlikte, geri alınması zor veya kapsamı değiştiren kararlarda **önce sor**.
 2. **Kapsamı genişletme**; yeni fikirleri "öneri" olarak not et.
-3. **Küçük, anlamlı commit'ler**, Conventional Commits, mümkünse özellik no. ile: `feat(F03): çift doz uyarısı`.
-4. **Gizli bilgi yok**: `config/config.php`, `.env`, şifre, FTP bilgisi, alan adı, gerçek sağlık verisi depoya girmez. Testler ve ekran görüntüleri yalnızca örnek veriyle.
+3. **Küçük, anlamlı commit'ler**, Conventional Commits, mümkünse özellik no. ile: `feat(F03): çift doz uyarısı`. Ayrıntılar: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
+4. **Gizli bilgi yok** (tek istisna: README ve `SECURITY.md`'deki resmî iletişim adresi): `config/config.php`, `.env`, şifre, FTP bilgisi, alan adı, gerçek sağlık verisi depoya girmez. Testler ve ekran görüntüleri yalnızca örnek veriyle.
 5. **Arayüz metinleri yalnızca `lang/*.json`**; kodda düz kullanıcı metni bırakma. Eksik anahtar → TR'ye düş + log.
 6. **Renk/ölçü yalnızca `public/assets/css/tokens.css` değişkenleriyle.** Turuncu üstünde beyaz yazı yok (`--on-accent`).
 7. **Harici CDN / analitik / izleme yok**; fontlar (Poppins) ve kütüphaneler yerel.
@@ -44,7 +44,7 @@ Değişiklikler önce SPEC'e işlenir, sonra koda yansıtılır.
 - Görünümler `app/Views/` (kurulum: `install/views/`), metinler `t('anahtar')`, çıktı her zaman `e()` ile.
 
 ## Git ve sürüm
-- Uzak depo: `https://github.com/BKroboTech/BKtiroid.git`. Dallar: `main` (yayındaki), `develop`, `feature/F01-…`.
+- Uzak depo: `https://github.com/BKroboTech/BKtiroid.git`. Dallar: `main` (yayındaki), `develop`, `feature/vX.Y.Z-ad`, `fix/…`, `hotfix/…`; birleşen dallar silinir (bkz. docs/GIT_WORKFLOW.md).
 - SemVer, `v0.0.0`'dan başlar; sürüm tek yerde: `VERSION`. Her taşta git tag (`v0.x.0`).
 - CHANGELOG: Keep a Changelog, Türkçe.
 
