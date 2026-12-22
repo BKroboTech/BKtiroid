@@ -7,6 +7,20 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [1.1.1] - 2026-12-22
+
+Depo BKroboTech GitHub şablonuna göre düzenlendi. Uygulama kodu ve veritabanı değişmedi.
+
+### Değişti
+- README: üç dilde aynı sekiz bölüm (EN ve DE'ye Özellikler, Gizlilik, Sorumluluk notu ve Sık sorulanlar eklendi; TR'ye Sık sorulanlar),
+  başlıkta `icon-512.png`, lisans satırında Poppins OFL.
+- Ekran görüntüleri yeni üst çubukla yeniden alındı: 2 açık tema (Bugün, Takvim), 2 koyu tema (Tahliller, Doktor); tamamen uydurma veri.
+- Kurulum paketinin adı şablona uyduruldu: `bktiroid-x.y.z.zip` (içindeki klasör `bktiroid-x.y.z/`).
+- `docs/GIT_WORKFLOW*.md` (TR/EN/DE): "Yalnızca son release", "README şablonu", "README alt bölümleri", "Uygulama ikonu" bölümleri.
+
+### Eklendi
+- `.gitleaks.toml` (varsayılan kurallar + örnek yapılandırma dosyası istisnası).
+
 ## [1.1.0] - 2026-12-22
 
 Ana sekmelerde ortak üst çubuk. Veritabanı değişikliği yok.
@@ -246,7 +260,8 @@ Depo herkese açıldı; belgeler gerçek kurulum deneyimiyle tamamlandı.
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.0...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.9.0...v1.0.0

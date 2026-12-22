@@ -21,3 +21,4 @@
 /phpunit.xml.dist export-ignore
 /.claude        export-ignore
 /.gitleaksignore export-ignore
+/.gitleaks.toml export-ignore

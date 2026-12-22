@@ -27,7 +27,7 @@ The first wizard step shows each of them in green, orange or red.
 
 ## 2. Download the package
 
-Download `bktiroid-vX.Y.Z.zip` of the latest version from the **Releases** page on GitHub.
+Download `bktiroid-x.y.z.zip` of the latest version from the **Releases** page on GitHub.
 Optionally verify it with the `.sha256` file next to it.
 
 > Do **not** use "Code › Download ZIP" of the repository: it has no `vendor/` folder.
@@ -44,7 +44,7 @@ Optionally verify it with the `.sha256` file next to it.
 
 ## 4. Upload the files
 
-1. Unzip the package on your computer; it contains a `bktiroid-vX.Y.Z/` folder.
+1. Unzip the package on your computer; it contains a `bktiroid-x.y.z/` folder.
 2. Upload the **contents** of that folder (`app/`, `public/`, `config/`, `storage/` …) to the domain's folder
    with FTP or the panel's file manager. If the file manager can extract archives, uploading the zip and
    extracting it on the server is much faster.
