@@ -40,7 +40,8 @@ p { margin: 0 0 var(--space-3); }
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: calc(var(--space-5) + env(safe-area-inset-top)) var(--space-4) calc(var(--space-8) + env(safe-area-inset-bottom));
+  /* The extra --space-2 on top keeps the header clear of the blurred iOS status bar edge (v1.1.2) */
+  padding: calc(var(--space-5) + var(--space-2) + env(safe-area-inset-top)) var(--space-4) calc(var(--space-8) + env(safe-area-inset-bottom));
 }
 .container--narrow { max-width: 480px; }
 .container--wide { max-width: 720px; }
