@@ -17,17 +17,14 @@ $statusLabel = static fn (string $status): string => t('calendar.status.' . $sta
 $circ = 289.03; // 2πr for r = 46
 $pct = (int) ($sum['regularity'] ?? 0);
 ?>
-<header class="page-head">
-  <div>
-    <h1 class="h1"><?= e(t('nav.calendar')) ?></h1>
-    <p class="muted small page-head__sub"><?= e($label) ?></p>
-  </div>
+<?php $topTitle = t('nav.calendar'); $topSub = e($label); require __DIR__ . '/../partials/topbar.php'; ?>
+<div class="page-head page-head--end">
   <nav class="segmented" aria-label="<?= e(t('calendar.view_label')) ?>">
     <?php foreach (['week', 'month', 'year'] as $v): ?>
       <a class="segmented__item<?= $view === $v ? ' is-active' : '' ?>" href="<?= e($url($v, $cal['anchor'])) ?>"<?= $view === $v ? ' aria-current="page"' : '' ?>><?= e(t('calendar.view.' . $v)) ?></a>
     <?php endforeach; ?>
   </nav>
-</header>
+</div>
 
 <section class="card cal" aria-labelledby="cal-title">
   <div class="cal__nav">
