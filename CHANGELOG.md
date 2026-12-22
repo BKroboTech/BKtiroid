@@ -7,6 +7,14 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+### Eklendi
+- Ortak üst çubuk (Bugün, Takvim, Tahliller, Doktor): dil seçici (TR/EN/DE), üç düğmeli tema grubu (Sistem / Açık / Koyu) ve yazılı **Ayarlar** düğmesi. Tema sayfa yenilenmeden uygulanır ve hesaba kaydedilir; dil seçilince aynı sayfa yeni dilde açılır, saat dilimi korunur.
+- `POST /settings/language` (yalnızca dil) ve tema isteğinde aynı sayfaya dönüş; dönüş adresi yalnızca site içi yollarla sınırlı.
+
+### Değişti
+- Ayarlar simgesi gerçek bir çark simgesiyle değiştirildi; eski simge güneşe benzediği için tema düğmesiyle karışıyordu.
+- Sekme başlıkları üst çubuğa taşındı; Takvim'in hafta/ay/yıl seçimi ve Tahliller'in "Tahlil ekle" düğmesi üst çubuğun altında.
+
 ## [1.0.2] - 2026-12-20
 
 ### Eklendi

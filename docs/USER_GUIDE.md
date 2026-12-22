@@ -165,6 +165,7 @@ Ayarlar › **Yedekleme**:
 
 ## 11. Dil, saat dilimi, tema ve güvenlik
 
+- **Üst çubuk** (Bugün, Takvim, Tahliller, Doktor): sağ üstte dil seçici (TR/EN/DE) ve tema düğmeleri (🖥 Sistem · ☀ Açık · 🌙 Koyu); altında **⚙ Ayarlar** düğmesi. Tema anında değişir ve tüm cihazlarınızda geçerli olur.
 - **Dil ve bölge** (Ayarlar): Türkçe, English, Deutsch ve saat dilimi. "Gün" hesapları bu saat dilimine göre yapılır.
 - **Tema** (Ayarlar): Otomatik (telefonun ayarına göre), Açık, Koyu.
 - **Güvenlik** (Ayarlar › Güvenlik): şifre ve PIN değiştirme, hatırlanan cihazlar. Şifreyi değiştirdiğinizde

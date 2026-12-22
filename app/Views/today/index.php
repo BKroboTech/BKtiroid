@@ -13,14 +13,12 @@ $card = $state['card'];
 $circ = 163.36; // 2πr for r = 26
 $dash = round($circ * $state['progress'] / 100, 2);
 ?>
-<header class="topbar">
-  <img class="topbar__icon" src="/assets/icons/icon-192.png" width="44" height="44" alt="">
-  <div class="topbar__text">
-    <h1 class="topbar__greeting"><?= e($name !== '' ? t('today.greeting.' . $greeting . '_name', ['name' => $name]) : t('today.greeting.' . $greeting)) ?></h1>
-    <p class="topbar__sub"><?= e(format_date($state['today'], 'long')) ?><?php if ($state['streak'] > 0): ?> · <span class="topbar__streak"><?= e(t('today.streak', ['count' => $state['streak']])) ?></span><?php endif; ?></p>
-  </div>
-  <a class="icon-btn" href="/settings" aria-label="<?= e(t('nav.settings')) ?>"><?= icon('gear') ?></a>
-</header>
+<?php
+$topTitle = $name !== '' ? t('today.greeting.' . $greeting . '_name', ['name' => $name]) : t('today.greeting.' . $greeting);
+$topSub = e(format_date($state['today'], 'long'))
+    . ($state['streak'] > 0 ? ' · <span class="topbar__streak">' . e(t('today.streak', ['count' => $state['streak']])) . '</span>' : '');
+require __DIR__ . '/../partials/topbar.php';
+?>
 
 <?php if ($flash): ?>
   <p class="alert alert--ok" role="status"><?= e(t($flash)) ?></p>
