@@ -269,13 +269,15 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 
 **F34 — Tema**
 - Otomatik (sistem ayarı) / Açık / Koyu. Elle seçim kalıcıdır.
-- *(v0.8.0)* Ayarlar ana ekranında "Görünüm" kartı; seçim hesapta (`users.theme`) saklanır, tüm cihazlarda geçerlidir. Giriş/PIN ekranları koyu, paylaşım görünümü sistem ayarını izler.
+- *(v0.8.0)* Ayarlar ana ekranında "Görünüm" kartı; seçim hesapta (`users.theme`) saklanır, tüm cihazlarda geçerlidir. Giriş/PIN ekranları koyu (v1.2.0'da değişti), paylaşım görünümü sistem ayarını izler.
 - *(v1.1.0)* Tema ayrıca ana sekmelerin üst çubuğundaki üç düğmeli grupla seçilir: Sistem (🖥) · Açık (☀) · Koyu (🌙). Seçili düğme dolgulu görünür; dokununca sayfa yenilenmeden uygulanır ve `users.theme`'e kaydedilir. JavaScript yoksa form gönderilir ve aynı sayfaya dönülür. Ayarlar'daki "Görünüm" kartı yerinde kalır.
+- *(v1.2.0)* Aynı üç düğme giriş (e-posta + şifre) ve PIN ekranlarında da bulunur. Bu ekranlar artık sabit koyu değildir: hatırlanan cihazda hesabın teması, tanınmayan cihazda çerezdeki son seçim (`bkt_theme`), o da yoksa sistem ayarı kullanılır. Giriş yapılmadan hesaba yazılmaz; seçim oturumda bekler, doğru şifre veya PIN'den sonra `users.theme`'e kaydedilir.
 
 **F35 — Dil**
 - TR / EN / DE. Tarih, saat, ondalık ayracı ve sayı biçimleri dile göre.
 - *(v0.9.0)* Ayarlar ana ekranında "Dil ve bölge" kartı: dil (hesapta `users.locale`) ve saat dilimi (`users.timezone`, IANA listesi). Giriş ve PIN ekranlarında TR/EN/DE seçici (çerez). Uygulama manifesti de kullanıcının dilinde üretilir.
 - *(v1.1.0)* Ana sekmelerin üst çubuğunda TR/EN/DE dil seçici: seçilince yalnızca `users.locale` değişir (saat dilimi korunur) ve aynı sayfa yeni dilde yeniden açılır. Ayarlar'daki "Dil ve bölge" kartı yerinde kalır.
+- *(v1.2.0)* Giriş ve PIN ekranlarında TR/EN/DE bağlantılarının yerini üst çubuktaki dil seçici alır. Hatırlanan cihazda hesabın diliyle açılır; seçim doğru şifre veya PIN'den sonra `users.locale`'e kaydedilir.
 
 **F36 — PWA**
 - Manifest, simgeler, tam ekran açılış, servis çalışanı (service worker) ile temel önbellek. Çevrimdışıyken uygulama açılır ve "çevrimdışısın" der; çevrimdışı kayıt **v1.0'da yok** (bkz. Bölüm 17).
@@ -301,6 +303,7 @@ Görsel taslaklar (geliştirici referansı): https://claude.ai/artifact/6sABbADg
 - 2. satır: solda alt bilgi (Bugün'de tarih ve seri, diğer sekmelerde sekmenin kendi alt bilgisi); sağda yazılı **⚙ Ayarlar** düğmesi. Önceki tek dişli simgesi tema düğmesiyle karıştığı için kaldırıldı.
 - Üst boşluk (v1.1.2): tüm uygulama sayfalarının içeriği, iPhone durum çubuğunun altındaki puslu geçişe girmemek için güvenli alanın 28 px altından başlar (önceden 20 px).
 - Sekmeye özgü düğmeler (Takvim hafta/ay/yıl, Tahliller "Tahlil ekle") üst çubuğun altında kalır. Veritabanı değişmez; tema ve dil hesaptaki mevcut alanlara yazılır.
+- Giriş ve PIN ekranları (v1.2.0): sağ üstte dil seçici ve tema grubu bulunur, Ayarlar düğmesi bulunmaz (giriş yapılmadan açılamaz).
 
 | # | Ekran | İçerik |
 |---|---|---|
@@ -312,7 +315,7 @@ Görsel taslaklar (geliştirici referansı): https://claude.ai/artifact/6sABbADg
 | 6 | **İlacım · Kutu ve tedarik** | Doz başına kalan adet + uyarı limiti + ≈gün; "Tedarik ekle"; ilaç raporu (başlangıç → bitiş, kalan gün); son tedarikler (tarih, saat, eczane, fiyat). |
 | 7 | **Doktor** | Özet kartı; tahliller + belgeler; yaklaşan tahlil/randevu; "PDF rapor al"; "Doktorla paylaş"; aktif paylaşım linkleri + "İptal et". Paylaşım linkinin açtığı salt okunur görünüm bu ekranın sadeleştirilmiş halidir. |
 | 8 | **Ayarlar** | Hatırlatma (bildirim saati, son uyarı saati, erteleme süresi, kahvaltı bekleme süresi); Kestirmeler kurulum bilgisi (kişisel durum adresi + kopyala + yeniden oluştur); güvenlik (PIN, şifre, hatırlanan cihazlar); görünüm (Otomatik/Açık/Koyu); dil; yedekleme (aylık e-posta yedeği, yedek şifresi, dışa aktar, içe aktar, **Excel'e aktar**); Hakkında (sürüm, "by BKroboTech", lisans, sorumluluk notu). |
-| 9 | **Giriş (PIN)** | Koyu zemin; simge; "BKtiroid · Tiroid Takip Defteri · by BKroboTech"; 4 nokta; tuş takımı; "PIN'i unuttum · şifreyle gir". |
+| 9 | **Giriş (PIN)** | Sağ üstte dil seçici ve tema düğmeleri (v1.2.0); simge; "BKtiroid · Tiroid Takip Defteri · by BKroboTech"; 4 nokta; tuş takımı; "PIN'i unuttum · şifreyle gir". |
 
 Ek ekranlar: ilk kurulum sihirbazı, şifre ile giriş, ilk kullanım karşılama (ilaç seçimi + tablet seçimi + saatler + bildirim izni + ana ekrana ekleme rehberi).
 
@@ -647,6 +650,7 @@ Her adım sonunda: çalışır durumda `develop`, CHANGELOG güncel, tag. Her ta
 | v0.9.x | Geliştiricinin kendi telefonunda gerçek kullanım testi, hata düzeltmeleri. |
 | **v1.0.0** | Belgeler (README, INSTALL, USER_GUIDE — TR/EN/DE), örnek veriyle ekran görüntüleri, release zip, GitHub Release. |
 | v1.1.0 | Ana sekmelerde ortak üst çubuk: dil seçici, tema düğmeleri, yazılı Ayarlar düğmesi (F34, F35, Bölüm 4). |
+| v1.2.0 | Giriş ve PIN ekranlarında dil seçici ve tema düğmeleri (F34, F35). |
 
 *v1.0.0 notu (10 Aralık 2026):* Belgeler, `LICENSE`, `release.yml` ve `deploy.yml` v0.9.x ile birlikte `develop`'a girer. Geliştirici INSTALL'u izleyerek kendi sunucusuna kurar ve telefonda dener; bulunan hatalar v0.9.x olarak düzeltilir. **v1.0.0 etiketi ve GitHub Release bu testten ve ilaç kataloğu doğrulamasından sonra** atılır; ardından `develop` → `main` birleştirilir.
 

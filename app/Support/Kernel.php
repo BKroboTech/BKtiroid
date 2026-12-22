@@ -87,7 +87,7 @@ final class Kernel
             if ($user !== null) {
                 App::i18n()->setLocale((string) $user['locale']);
             } else {
-                $this->applyGuestLocale($request);
+                $this->applyGuestLocale($request, self::deviceUser($request));
             }
             if ($access === 'user' && $user === null) {
                 return Response::redirect($auth->device($request) !== null ? '/pin' : '/login');
@@ -118,11 +118,20 @@ final class Kernel
         return new AuthService(new UserRepository($db), new DeviceRepository($db), new SettingsRepository($db));
     }
 
-    private function applyGuestLocale(Request $request): void
+    /** @return array<string, mixed>|null account of this browser's remembered device; it is not signed in */
+    public static function deviceUser(Request $request): ?array
+    {
+        $device = self::auth()->device($request);
+
+        return $device !== null ? (new UserRepository(App::db()))->find((int) $device['user_id']) : null;
+    }
+
+    /** @param array<string, mixed>|null $deviceUser */
+    private function applyGuestLocale(Request $request, ?array $deviceUser = null): void
     {
         $candidates = [
             $request->query('lang'),
-            $request->cookie(self::LANG_COOKIE),
+            SignInPrefs::current('locale', $request, $deviceUser),
             (string) App::config()->get('app.locale', I18n::FALLBACK),
         ];
         foreach ($candidates as $locale) {

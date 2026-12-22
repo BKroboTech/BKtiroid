@@ -11,6 +11,7 @@ use App\Support\Kernel;
 use App\Support\Request;
 use App\Support\Response;
 use App\Support\Session;
+use App\Support\SignInPrefs;
 use App\Support\Version;
 use App\Support\View;
 
@@ -41,6 +42,7 @@ final class SettingsController
         if ($user !== null && I18n::isSupported($locale) && in_array($zone, \DateTimeZone::listIdentifiers(), true)) {
             App::db()->execute('UPDATE users SET locale = ?, timezone = ?, updated_at = ? WHERE id = ?', [$locale, $zone, Database::now(), (int) $user['id']]);
             App::i18n()->setLocale($locale);
+            SignInPrefs::remember('locale', $locale, $request);
             Session::flash('settings', 'settings.locale.saved');
         }
 
@@ -58,6 +60,7 @@ final class SettingsController
         if ($user !== null && I18n::isSupported($locale)) {
             App::db()->execute('UPDATE users SET locale = ?, updated_at = ? WHERE id = ?', [$locale, Database::now(), (int) $user['id']]);
             App::i18n()->setLocale($locale);
+            SignInPrefs::remember('locale', $locale, $request);
         }
 
         return Response::redirect(self::backPath($request) ?? '/settings');
@@ -75,6 +78,7 @@ final class SettingsController
         $ok = $user !== null && in_array($theme, self::THEMES, true);
         if ($ok) {
             App::db()->execute('UPDATE users SET theme = ?, updated_at = ? WHERE id = ?', [$theme, Database::now(), (int) $user['id']]);
+            SignInPrefs::remember('theme', $theme, $request);
         }
         if (str_contains((string) $request->server('HTTP_ACCEPT'), 'application/json')) {
             return Response::json(['ok' => $ok, 'theme' => $ok ? $theme : null], $ok ? 200 : 422);
