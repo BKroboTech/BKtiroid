@@ -12,6 +12,7 @@ use App\Support\LoginThrottle;
 use App\Support\Request;
 use App\Support\Response;
 use App\Support\Session;
+use App\Support\SignInPrefs;
 use App\Support\View;
 
 /**
@@ -26,6 +27,7 @@ final class AuthController
             'error' => Session::flash('error'),
             'notice' => Session::flash('notice'),
             'email' => Session::flash('email') ?? '',
+            'theme' => SignInPrefs::current('theme', $request, Kernel::deviceUser($request)),
         ], 'layouts/auth'));
     }
 
@@ -59,7 +61,7 @@ final class AuthController
         return Response::html(View::render('auth/pin', [
             'title' => t('auth.pin.title'),
             'error' => Session::flash('error'),
-            'theme' => 'dark',
+            'theme' => SignInPrefs::current('theme', $request, $user),
         ], 'layouts/auth'));
     }
 
@@ -94,6 +96,26 @@ final class AuthController
         Session::flash('notice', t('auth.logout.done'));
 
         return Response::redirect('/login');
+    }
+
+    /** F35 — language on the sign-in and PIN screens (v1.2.0). */
+    public function language(Request $request): Response
+    {
+        SignInPrefs::choose('locale', (string) $request->input('locale'), $request);
+
+        return Response::redirect(SettingsController::backPath($request) ?? '/login');
+    }
+
+    /** F34 — theme on the sign-in and PIN screens (v1.2.0); JSON when the script applies it in place. */
+    public function theme(Request $request): Response
+    {
+        $theme = (string) $request->input('theme');
+        $ok = SignInPrefs::choose('theme', $theme, $request);
+        if (str_contains((string) $request->server('HTTP_ACCEPT'), 'application/json')) {
+            return Response::json(['ok' => $ok, 'theme' => $ok ? $theme : null], $ok ? 200 : 422);
+        }
+
+        return Response::redirect(SettingsController::backPath($request) ?? '/login');
     }
 
     private function backToPin(string $message): Response

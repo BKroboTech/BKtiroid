@@ -7,6 +7,16 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [1.2.0] - 2026-12-22
+
+Giriş ve PIN ekranlarında dil ve tema seçimi. Veritabanı değişikliği yok.
+
+### Eklendi
+- Giriş (e-posta + şifre) ve PIN ekranlarının sağ üstünde dil seçici (TR/EN/DE) ve üç düğmeli tema grubu (Sistem / Açık / Koyu). Seçim hemen uygulanır, doğru şifre veya PIN'den sonra hesaba kaydedilir.
+
+### Değişti
+- PIN ekranı artık her zaman koyu değil; hesabın temasıyla ve diliyle açılır.
+
 ## [1.1.2] - 2026-12-22
 
 Veritabanı değişikliği yok.
@@ -267,7 +277,8 @@ Depo herkese açıldı; belgeler gerçek kurulum deneyimiyle tamamlandı.
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.2...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.1...v1.1.0

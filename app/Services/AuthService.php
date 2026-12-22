@@ -11,6 +11,7 @@ use App\Support\LoginThrottle;
 use App\Support\Passwords;
 use App\Support\Request;
 use App\Support\Session;
+use App\Support\SignInPrefs;
 
 /**
  * Password + PIN authentication with remembered devices (F30, SPEC §10.2).
@@ -177,6 +178,8 @@ final class AuthService
     {
         Session::regenerate();
         $_SESSION['auth'] = ['uid' => $userId, 'last' => time()];
+        // Language / theme picked on the sign-in or PIN screen (v1.2.0).
+        $this->users->updatePreferences($userId, SignInPrefs::take());
     }
 
     private function rememberDevice(int $userId, Request $request): void

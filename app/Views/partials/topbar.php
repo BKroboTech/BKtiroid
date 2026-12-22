@@ -8,38 +8,19 @@
  */
 
 use App\Controllers\SettingsController;
-use App\Support\App;
-use App\Support\I18n;
 use App\Support\Kernel;
 
 $topUser = Kernel::auth()->user();
-$topTheme = in_array($topUser['theme'] ?? 'auto', SettingsController::THEMES, true) ? (string) $topUser['theme'] : 'auto';
-$topLocale = App::i18n()->locale();
-$topBack = (string) ($_SERVER['REQUEST_URI'] ?? '/');
-$topIcons = ['auto' => 'monitor', 'light' => 'sun', 'dark' => 'moon'];
+$prefsTheme = in_array($topUser['theme'] ?? 'auto', SettingsController::THEMES, true) ? (string) $topUser['theme'] : 'auto';
+$prefsBase = '/settings';
+$prefsBack = (string) ($_SERVER['REQUEST_URI'] ?? '/');
 ?>
 <header class="topbar topbar--tabs">
   <div class="topbar__row">
     <img class="topbar__icon" src="/assets/icons/icon-192.png" width="44" height="44" alt="">
     <h1 class="topbar__greeting"><?= e($topTitle) ?></h1>
     <div class="topbar__tools">
-      <form class="lang-pick" method="post" action="/settings/language">
-        <?= csrf_field() ?>
-        <input type="hidden" name="back" value="<?= e($topBack) ?>">
-        <select class="lang-pick__select" name="locale" aria-label="<?= e(t('common.language')) ?>" data-autosubmit>
-          <?php foreach (I18n::LOCALES as $code): ?>
-            <option value="<?= e($code) ?>" lang="<?= e($code) ?>"<?= $code === $topLocale ? ' selected' : '' ?>><?= e(strtoupper($code)) ?></option>
-          <?php endforeach; ?>
-        </select>
-        <noscript><button class="btn btn--small" type="submit"><?= e(t('common.save')) ?></button></noscript>
-      </form>
-      <form class="theme-switch" method="post" action="/settings/theme" role="group" aria-label="<?= e(t('settings.theme.title')) ?>" data-theme-switch>
-        <?= csrf_field() ?>
-        <input type="hidden" name="back" value="<?= e($topBack) ?>">
-        <?php foreach (SettingsController::THEMES as $theme): ?>
-          <button class="theme-switch__btn" type="submit" name="theme" value="<?= e($theme) ?>" aria-pressed="<?= $theme === $topTheme ? 'true' : 'false' ?>" aria-label="<?= e(t('settings.theme.' . $theme)) ?>" title="<?= e(t('settings.theme.' . $theme)) ?>"><?= icon($topIcons[$theme]) ?></button>
-        <?php endforeach; ?>
-      </form>
+      <?php require __DIR__ . '/prefs.php'; ?>
     </div>
   </div>
   <div class="topbar__row topbar__row--sub">
