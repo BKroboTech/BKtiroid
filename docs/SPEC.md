@@ -299,6 +299,7 @@ Görsel taslaklar (geliştirici referansı): https://claude.ai/artifact/6sABbADg
 **Üst çubuk (v1.1.0, 22 Aralık 2026):** Bugün, Takvim, Tahliller ve Doktor sekmelerinde aynı üst çubuk bulunur.
 - 1. satır: solda uygulama simgesi ve başlık (Bugün'de selamlama, diğer sekmelerde sekmenin adı); sağda dil seçici (TR/EN/DE, F35) ve üç düğmeli tema grubu (F34).
 - 2. satır: solda alt bilgi (Bugün'de tarih ve seri, diğer sekmelerde sekmenin kendi alt bilgisi); sağda yazılı **⚙ Ayarlar** düğmesi. Önceki tek dişli simgesi tema düğmesiyle karıştığı için kaldırıldı.
+- Üst boşluk (v1.1.2): tüm uygulama sayfalarının içeriği, iPhone durum çubuğunun altındaki puslu geçişe girmemek için güvenli alanın 28 px altından başlar (önceden 20 px).
 - Sekmeye özgü düğmeler (Takvim hafta/ay/yıl, Tahliller "Tahlil ekle") üst çubuğun altında kalır. Veritabanı değişmez; tema ve dil hesaptaki mevcut alanlara yazılır.
 
 | # | Ekran | İçerik |
