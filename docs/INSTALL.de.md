@@ -27,7 +27,7 @@ Der erste Schritt des Assistenten zeigt alles grün, orange oder rot an.
 
 ## 2. Paket herunterladen
 
-Lade `bktiroid-vX.Y.Z.zip` der neuesten Version von der **Releases**-Seite auf GitHub herunter.
+Lade `bktiroid-x.y.z.zip` der neuesten Version von der **Releases**-Seite auf GitHub herunter.
 Optional mit der `.sha256`-Datei daneben prüfen.
 
 > **Nicht** „Code › Download ZIP" des Repositorys verwenden: Dort fehlt der Ordner `vendor/`.
@@ -44,7 +44,7 @@ Optional mit der `.sha256`-Datei daneben prüfen.
 
 ## 4. Dateien hochladen
 
-1. Entpacke das Paket auf deinem Computer; es enthält einen Ordner `bktiroid-vX.Y.Z/`.
+1. Entpacke das Paket auf deinem Computer; es enthält einen Ordner `bktiroid-x.y.z/`.
 2. Lade den **Inhalt** dieses Ordners (`app/`, `public/`, `config/`, `storage/` …) per FTP oder Dateimanager
    in den Ordner der Domain. Kann der Dateimanager Archive entpacken, ist Hochladen und Entpacken auf dem Server viel schneller.
 3. `storage/` und `config/` müssen für PHP **beschreibbar** sein (meist passen die Standardrechte; sonst 755 für Ordner).

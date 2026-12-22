@@ -353,9 +353,9 @@ Erişilebilirlik: metin kontrastı en az 4.5:1 (büyük metinde 3:1). Durumlar y
   - `icon.svg` — ana vektör kaynak (yazılı)
   - `favicon.ico` (16/32/48), `favicon.svg` — tarayıcı sekmesi (yazısız sade sürüm)
   - `apple-touch-icon.png` (180×180, köşesiz; iOS köşeleri kendisi yuvarlar) — iPhone "Ana Ekrana Ekle"
-  - `icon-192.png`, `icon-512.png` — manifest, `purpose: "any"`
+  - `icon-192.png`, `icon-512.png` — manifest, `purpose: "any"`; `icon-512.png` README başlığında da kullanılır (BKroboTech README şablonu, v1.1.1)
   - `icon-maskable-192.png`, `icon-maskable-512.png`, `icon-maskable.svg` — manifest, `purpose: "maskable"` (içerik güvenli alanda, %80)
-  - `icon-1024.png` — README, tanıtım görselleri
+  - `icon-1024.png` — tanıtım görselleri
   - Manifest: `theme_color` `#0B72B9`, `background_color` `#EEF5FB`, `display: "standalone"`, `name` "BKtiroid", `short_name` "BKtiroid". iOS için `apple-mobile-web-app-title` = "BKtiroid".
 - Marka logosu: `public/assets/brand/bkrobotech-logo.png` (v0.0.0'da `assets/brand/`'dan taşındı) — yalnızca Hakkında sayfası, açılış ekranı imzası ve README'de "by BKroboTech" için; uygulama simgesi olarak kullanılmaz.
 
