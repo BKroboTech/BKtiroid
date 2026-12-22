@@ -92,6 +92,7 @@ return static function (Router $r): void {
     $r->get('/settings', [SettingsController::class, 'index']);
     $r->post('/settings/theme', [SettingsController::class, 'theme']);
     $r->post('/settings/locale', [SettingsController::class, 'locale']);
+    $r->post('/settings/language', [SettingsController::class, 'language']);
 
     // SPEC §10.2 — password, PIN, remembered devices.
     $r->get('/settings/security', [SecurityController::class, 'index']);
