@@ -7,6 +7,13 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [1.1.2] - 2026-12-22
+
+Veritabanı değişikliği yok.
+
+### Düzeltildi
+- iPhone'da sayfa başlığı durum çubuğunun altındaki puslu alana giriyordu; tüm uygulama sayfalarının içeriği 8 px aşağıdan başlıyor.
+
 ## [1.1.1] - 2026-12-22
 
 Depo BKroboTech GitHub şablonuna göre düzenlendi. Uygulama kodu ve veritabanı değişmedi.
@@ -260,7 +267,8 @@ Depo herkese açıldı; belgeler gerçek kurulum deneyimiyle tamamlandı.
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.1...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...v1.0.1
