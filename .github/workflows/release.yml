@@ -30,7 +30,7 @@ jobs:
 
       - name: Build package
         run: |
-          NAME="bktiroid-${GITHUB_REF_NAME}"
+          NAME="bktiroid-${GITHUB_REF_NAME#v}"
           mkdir -p "build/${NAME}"
           # export-ignore in .gitattributes keeps tests, CI and dev notes out
           git archive HEAD | tar -x -C "build/${NAME}"

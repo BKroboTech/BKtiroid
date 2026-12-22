@@ -27,7 +27,7 @@ Sihirbazın ilk adımı hepsini yeşil/turuncu/kırmızı olarak gösterir.
 
 ## 2. Paketi indirin
 
-GitHub'daki **Releases** sayfasından son sürümün `bktiroid-vX.Y.Z.zip` dosyasını indirin.
+GitHub'daki **Releases** sayfasından son sürümün `bktiroid-x.y.z.zip` dosyasını indirin.
 İsterseniz yanındaki `.sha256` dosyasıyla bütünlüğünü kontrol edin.
 
 > Depodaki "Code › Download ZIP" dosyasını **kullanmayın**: içinde `vendor/` klasörü yoktur.
@@ -44,7 +44,7 @@ GitHub'daki **Releases** sayfasından son sürümün `bktiroid-vX.Y.Z.zip` dosya
 
 ## 4. Dosyaları yükleyin
 
-1. Zip'i bilgisayarınızda açın; içinden `bktiroid-vX.Y.Z/` klasörü çıkar.
+1. Zip'i bilgisayarınızda açın; içinden `bktiroid-x.y.z/` klasörü çıkar.
 2. Bu klasörün **içindekileri** (`app/`, `public/`, `config/`, `storage/` …) FTP veya panelin
    dosya yöneticisiyle alan adının klasörüne yükleyin.
    Dosya yöneticisi zip açabiliyorsa zip'i yükleyip sunucuda açmak çok daha hızlıdır.
