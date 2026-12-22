@@ -8,10 +8,10 @@ $s = $p['series'];
 $sel = $p['selected'];
 $unit = $p['weight'] ? t('weight.unit') : (string) $s['unit'];
 ?>
-<header class="page-head">
-  <h1 class="h1"><?= e(t('nav.labs')) ?></h1>
+<?php $topTitle = t('nav.labs'); $topSub = ''; require __DIR__ . '/../partials/topbar.php'; ?>
+<div class="page-head page-head--end">
   <a class="btn btn--accent btn--small" href="/labs/add<?= $sel !== null ? '?test=' . e((string) $sel['id']) : '' ?>"><?= icon('plus') ?><span><?= e(t('lab.add.title')) ?></span></a>
-</header>
+</div>
 
 <?php if ($flash): ?><p class="alert alert--ok" role="status"><?= e(t($flash)) ?></p><?php endif; ?>
 <?php if ($error): ?><p class="alert alert--error" role="alert"><?= e(t($error)) ?></p><?php endif; ?>

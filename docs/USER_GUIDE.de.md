@@ -165,6 +165,7 @@ Einstellungen › **Datensicherung**:
 
 ## 11. Sprache, Zeitzone, Darstellung und Sicherheit
 
+- **Obere Leiste** (Heute, Kalender, Laborwerte, Arzt): oben rechts Sprachauswahl (TR/EN/DE) und Design-Schaltflächen (🖥 System · ☀ Hell · 🌙 Dunkel), darunter die Schaltfläche **⚙ Einstellungen**. Das Design wechselt sofort und gilt auf allen deinen Geräten.
 - **Sprache und Region** (Einstellungen): Türkçe, English, Deutsch und die Zeitzone. „Tage" werden in dieser Zeitzone gezählt.
 - **Darstellung** (Einstellungen): Automatisch (wie das Handy), Hell, Dunkel.
 - **Sicherheit** (Einstellungen › Sicherheit): Passwort und PIN ändern, gemerkte Geräte. Eine Passwortänderung vergisst

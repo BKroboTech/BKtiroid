@@ -251,6 +251,35 @@ legend { font-size: var(--fs-13); font-weight: var(--fw-semibold); margin-bottom
 .topbar__text { flex: 1; min-width: 0; }
 .topbar__sub { font-size: var(--fs-12); color: var(--muted); margin: 0; }
 .topbar__streak { color: var(--primary-ink); font-weight: var(--fw-bold); }
+.topbar__icon { flex: none; }
+
+/* Shared top bar of the main tabs (v1.1.0): title, language, theme, Settings */
+.topbar--tabs { display: block; margin-bottom: var(--space-4); }
+.topbar__row { display: flex; align-items: center; gap: var(--space-3); }
+.topbar--tabs .topbar__greeting { flex: 1; min-width: 0; font-size: var(--fs-18); line-height: 1.2; overflow-wrap: anywhere; }
+.topbar__row--sub { justify-content: space-between; margin-top: var(--space-2); }
+.topbar__row--sub .topbar__sub { flex: 1; min-width: 0; }
+.topbar__tools { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+.lang-pick { margin: 0; display: flex; gap: var(--space-1); }
+.lang-pick__select {
+  min-height: 40px; padding: 0 var(--space-2); border: 2px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-13); font-weight: var(--fw-bold); cursor: pointer;
+}
+.theme-switch { display: flex; gap: 2px; padding: 3px; margin: 0; border-radius: 12px; background: var(--line); }
+.theme-switch__btn {
+  width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 9px; background: transparent; color: var(--muted); cursor: pointer;
+}
+.theme-switch__btn .icon { width: 18px; height: 18px; }
+.theme-switch__btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.topbar__settings {
+  flex: none; display: inline-flex; align-items: center; gap: var(--space-1); min-height: 36px; padding: 0 var(--space-3);
+  border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-card);
+  color: var(--ink); font-size: var(--fs-13); font-weight: var(--fw-semibold); text-decoration: none;
+}
+.topbar__settings .icon { width: 18px; height: 18px; }
+.lang-pick__select:focus-visible, .theme-switch__btn:focus-visible, .topbar__settings:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.page-head--end { justify-content: flex-end; }
 .icon-btn {
   width: var(--tap-min); height: var(--tap-min); flex: none;
   display: inline-grid; place-items: center;

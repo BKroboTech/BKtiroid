@@ -13,9 +13,7 @@ $fileUrl = static fn (int $id): string => '/labs/file/' . $id;
 $periodUrl = static fn (int $days): string => '/doctor?days=' . $days;
 $locale = \App\Support\App::i18n()->locale();
 ?>
-<header class="page-head">
-  <h1 class="h1"><?= e(t('nav.doctor')) ?></h1>
-</header>
+<?php $topTitle = t('nav.doctor'); $topSub = ''; require __DIR__ . '/../partials/topbar.php'; ?>
 <?php if ($flash): ?><p class="alert alert--ok" role="status"><?= e(t($flash)) ?></p><?php endif; ?>
 <?php if ($error): ?><p class="alert alert--error" role="alert"><?= e(t($error)) ?></p><?php endif; ?>
 

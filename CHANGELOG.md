@@ -7,6 +7,18 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayınlanmamış]
 
+## [1.1.0] - 2026-12-22
+
+Ana sekmelerde ortak üst çubuk. Veritabanı değişikliği yok.
+
+### Eklendi
+- Ortak üst çubuk (Bugün, Takvim, Tahliller, Doktor): dil seçici (TR/EN/DE), üç düğmeli tema grubu (Sistem / Açık / Koyu) ve yazılı **Ayarlar** düğmesi. Tema sayfa yenilenmeden uygulanır ve hesaba kaydedilir; dil seçilince aynı sayfa yeni dilde açılır, saat dilimi korunur.
+- `POST /settings/language` (yalnızca dil) ve tema isteğinde aynı sayfaya dönüş; dönüş adresi yalnızca site içi yollarla sınırlı.
+
+### Değişti
+- Ayarlar simgesi gerçek bir çark simgesiyle değiştirildi; eski simge güneşe benzediği için tema düğmesiyle karışıyordu.
+- Sekme başlıkları üst çubuğa taşındı; Takvim'in hafta/ay/yıl seçimi ve Tahliller'in "Tahlil ekle" düğmesi üst çubuğun altında.
+
 ## [1.0.2] - 2026-12-20
 
 ### Eklendi
@@ -234,7 +246,8 @@ Depo herkese açıldı; belgeler gerçek kurulum deneyimiyle tamamlandı.
 - CI iskeleti (`.github/workflows/ci.yml`): composer doğrulama, PHP sözdizimi, JSON doğrulama, testler, gitleaks gizli bilgi taraması.
 - `README.md` taslağı, `CLAUDE.md`, `docs/SPEC.md` (proje planı), `VERSION`.
 
-[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.1...HEAD
+[Yayınlanmamış]: https://github.com/BKroboTech/BKtiroid/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/BKroboTech/BKtiroid/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.9.0...v1.0.0
 [0.9.0]: https://github.com/BKroboTech/BKtiroid/compare/v0.8.0...v0.9.0

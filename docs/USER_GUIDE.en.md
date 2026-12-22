@@ -165,6 +165,7 @@ Settings › **Backup**:
 
 ## 11. Language, time zone, theme and security
 
+- **Top bar** (Today, Calendar, Lab tests, Doctor): language picker (TR/EN/DE) and theme buttons (🖥 System · ☀ Light · 🌙 Dark) at the top right, with a **⚙ Settings** button below. The theme changes instantly and applies on all your devices.
 - **Language and region** (Settings): Türkçe, English, Deutsch and the time zone. "Days" are counted in this time zone.
 - **Appearance** (Settings): Automatic (follows the phone), Light, Dark.
 - **Security** (Settings › Security): change password and PIN, remembered devices. Changing the password forgets

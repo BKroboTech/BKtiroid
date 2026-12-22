@@ -270,10 +270,12 @@ Her özellik bir kimlik numarası taşır (F01…). Commit mesajlarında ve CHAN
 **F34 — Tema**
 - Otomatik (sistem ayarı) / Açık / Koyu. Elle seçim kalıcıdır.
 - *(v0.8.0)* Ayarlar ana ekranında "Görünüm" kartı; seçim hesapta (`users.theme`) saklanır, tüm cihazlarda geçerlidir. Giriş/PIN ekranları koyu, paylaşım görünümü sistem ayarını izler.
+- *(v1.1.0)* Tema ayrıca ana sekmelerin üst çubuğundaki üç düğmeli grupla seçilir: Sistem (🖥) · Açık (☀) · Koyu (🌙). Seçili düğme dolgulu görünür; dokununca sayfa yenilenmeden uygulanır ve `users.theme`'e kaydedilir. JavaScript yoksa form gönderilir ve aynı sayfaya dönülür. Ayarlar'daki "Görünüm" kartı yerinde kalır.
 
 **F35 — Dil**
 - TR / EN / DE. Tarih, saat, ondalık ayracı ve sayı biçimleri dile göre.
 - *(v0.9.0)* Ayarlar ana ekranında "Dil ve bölge" kartı: dil (hesapta `users.locale`) ve saat dilimi (`users.timezone`, IANA listesi). Giriş ve PIN ekranlarında TR/EN/DE seçici (çerez). Uygulama manifesti de kullanıcının dilinde üretilir.
+- *(v1.1.0)* Ana sekmelerin üst çubuğunda TR/EN/DE dil seçici: seçilince yalnızca `users.locale` değişir (saat dilimi korunur) ve aynı sayfa yeni dilde yeniden açılır. Ayarlar'daki "Dil ve bölge" kartı yerinde kalır.
 
 **F36 — PWA**
 - Manifest, simgeler, tam ekran açılış, servis çalışanı (service worker) ile temel önbellek. Çevrimdışıyken uygulama açılır ve "çevrimdışısın" der; çevrimdışı kayıt **v1.0'da yok** (bkz. Bölüm 17).
@@ -293,6 +295,11 @@ Görsel taslaklar (geliştirici referansı): https://claude.ai/artifact/6sABbADg
 - Taslaklarda henüz olmayan F09, F19, F22, F33 bu belgedeki tariflere göre eklenecek. Taslaklardaki tüm değerler örnek veridir.
 
 **Alt menü:** beyaz, yuvarlatılmış ve gölgeli şerit: Bugün · Takvim · **ortada büyük turuncu "+" (hızlı ekle: doz, tedarik, tahlil, kilo)** · Tahliller · Doktor. İlacım ve Ayarlar'a üst sağdaki dişli simgesinden ve "+" menüsünden ulaşılır.
+
+**Üst çubuk (v1.1.0, 22 Aralık 2026):** Bugün, Takvim, Tahliller ve Doktor sekmelerinde aynı üst çubuk bulunur.
+- 1. satır: solda uygulama simgesi ve başlık (Bugün'de selamlama, diğer sekmelerde sekmenin adı); sağda dil seçici (TR/EN/DE, F35) ve üç düğmeli tema grubu (F34).
+- 2. satır: solda alt bilgi (Bugün'de tarih ve seri, diğer sekmelerde sekmenin kendi alt bilgisi); sağda yazılı **⚙ Ayarlar** düğmesi. Önceki tek dişli simgesi tema düğmesiyle karıştığı için kaldırıldı.
+- Sekmeye özgü düğmeler (Takvim hafta/ay/yıl, Tahliller "Tahlil ekle") üst çubuğun altında kalır. Veritabanı değişmez; tema ve dil hesaptaki mevcut alanlara yazılır.
 
 | # | Ekran | İçerik |
 |---|---|---|
@@ -638,6 +645,7 @@ Her adım sonunda: çalışır durumda `develop`, CHANGELOG güncel, tag. Her ta
 | v0.9.0 | Dil desteği EN + DE tamamlama (F35), PWA cilası (F36), erişilebilirlik ve performans geçişi, güvenlik gözden geçirmesi. |
 | v0.9.x | Geliştiricinin kendi telefonunda gerçek kullanım testi, hata düzeltmeleri. |
 | **v1.0.0** | Belgeler (README, INSTALL, USER_GUIDE — TR/EN/DE), örnek veriyle ekran görüntüleri, release zip, GitHub Release. |
+| v1.1.0 | Ana sekmelerde ortak üst çubuk: dil seçici, tema düğmeleri, yazılı Ayarlar düğmesi (F34, F35, Bölüm 4). |
 
 *v1.0.0 notu (10 Aralık 2026):* Belgeler, `LICENSE`, `release.yml` ve `deploy.yml` v0.9.x ile birlikte `develop`'a girer. Geliştirici INSTALL'u izleyerek kendi sunucusuna kurar ve telefonda dener; bulunan hatalar v0.9.x olarak düzeltilir. **v1.0.0 etiketi ve GitHub Release bu testten ve ilaç kataloğu doğrulamasından sonra** atılır; ardından `develop` → `main` birleştirilir.
 
