@@ -13,6 +13,7 @@ use App\Support\Migrator;
 use App\Support\Passwords;
 use App\Support\Paths;
 use App\Support\Request;
+use App\Support\SignInPrefs;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -85,6 +86,41 @@ final class AuthFlowTest extends TestCase
         self::assertSame(1, (int) $this->db->scalar('SELECT COUNT(*) FROM devices WHERE revoked_at IS NULL'));
         $tokenHash = (string) $this->db->scalar('SELECT token_hash FROM devices LIMIT 1');
         self::assertSame(64, strlen($tokenHash));
+    }
+
+    public function testSignInScreenChoicesReachTheAccountOnlyAfterACorrectPin(): void
+    {
+        $cookie = $this->signInAndGetDeviceCookie();
+        $this->auth->lock();
+        $request = $this->request($cookie);
+        $device = $this->auth->device($request);
+        self::assertNotNull($device);
+        $before = $this->users->find($this->userId);
+
+        self::assertTrue(SignInPrefs::choose('locale', 'de', $request));
+        self::assertTrue(SignInPrefs::choose('theme', 'light', $request));
+        self::assertFalse(SignInPrefs::choose('theme', 'pink', $request));
+        self::assertSame('light', SignInPrefs::current('theme', $request, $before));
+
+        self::assertSame(AuthService::INVALID, $this->auth->attemptPin($device, '0000')['status']);
+        self::assertSame($before['theme'], $this->users->find($this->userId)['theme']);
+        self::assertSame('tr', $this->users->find($this->userId)['locale']);
+
+        self::assertSame(AuthService::OK, $this->auth->attemptPin($device, self::PIN)['status']);
+        $after = $this->users->find($this->userId);
+        self::assertSame('light', $after['theme']);
+        self::assertSame('de', $after['locale']);
+        self::assertSame($before['timezone'], $after['timezone']);
+        self::assertSame([], SignInPrefs::take());
+    }
+
+    public function testSignInScreensFollowTheRememberedAccountThenTheCookie(): void
+    {
+        $request = new Request('GET', '/login', [], [], [], [SignInPrefs::THEME_COOKIE => 'dark', 'bkt_lang' => 'en']);
+        self::assertSame('light', SignInPrefs::current('theme', $request, ['theme' => 'light']));
+        self::assertSame('dark', SignInPrefs::current('theme', $request, null));
+        self::assertSame('en', SignInPrefs::current('locale', $request, null));
+        self::assertNull(SignInPrefs::current('theme', $this->request(), null));
     }
 
     public function testWrongPasswordAndUnknownEmailAreIndistinguishable(): void

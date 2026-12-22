@@ -108,4 +108,14 @@ final class UserRepository
     {
         return mb_strtolower(trim($email));
     }
+
+    /** @param array{locale?: string, theme?: string} $prefs already validated; missing keys stay as they are */
+    public function updatePreferences(int $id, array $prefs): void
+    {
+        foreach (['locale', 'theme'] as $column) {
+            if (isset($prefs[$column])) {
+                $this->db->execute("UPDATE users SET {$column} = ?, updated_at = ? WHERE id = ?", [$prefs[$column], Database::now(), $id]);
+            }
+        }
+    }
 }

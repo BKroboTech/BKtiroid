@@ -123,6 +123,9 @@ return static function (Router $r): void {
     $r->post('/login', [AuthController::class, 'login'], ['access' => 'guest']);
     $r->get('/pin', [AuthController::class, 'showPin'], ['access' => 'device']);
     $r->post('/pin', [AuthController::class, 'pin'], ['access' => 'device']);
+    // F34, F35 — language and theme before signing in (v1.2.0).
+    $r->post('/guest/language', [AuthController::class, 'language'], ['access' => 'guest']);
+    $r->post('/guest/theme', [AuthController::class, 'theme'], ['access' => 'guest']);
     $r->post('/lock', [AuthController::class, 'lock']);
     $r->post('/logout', [AuthController::class, 'logout']);
 
